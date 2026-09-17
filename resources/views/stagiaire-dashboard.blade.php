@@ -1,0 +1,1 @@
+y:<h1>Bienvenue sur votre espace stagiaire</h1>

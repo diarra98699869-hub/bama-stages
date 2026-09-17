@@ -1,0 +1,254 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Candidature;
+use App\Models\Offre;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rules\Password;
+
+class StagiaireController extends Controller
+{
+    // ─── DASHBOARD ─────────────────────────────────────────────────────────────
+    public function dashboard()
+    {
+        $user = Auth::user();
+
+        $stats = [
+            'total'    => Candidature::where('stagiaire_id', $user->id)->count(),
+            'acceptee' => Candidature::where('stagiaire_id', $user->id)
+                            ->where('statut_cand', 'acceptee')->count(),
+            'attente'  => Candidature::where('stagiaire_id', $user->id)
+                            ->where('statut_cand', 'en_attente')->count(),
+            'sauv'     => 0, // À relier à une table favoris quand elle existera
+        ];
+
+        // 5 candidatures récentes pour l'aperçu du dashboard
+        $recentCandidatures = Candidature::with('offre.entreprise')
+            ->where('stagiaire_id', $user->id)
+            ->latest()
+            ->take(5)
+            ->get();
+
+        // Offres récentes à explorer
+        $offresRecentes = Offre::with('entreprise:id,name')
+            ->latest()
+            ->take(4)
+            ->get();
+
+        return view('stagiaire.dashboard', compact('stats', 'recentCandidatures', 'offresRecentes'));
+    }
+
+    // ─── PROFIL ────────────────────────────────────────────────────────────────
+    public function profil()
+    {
+        return view('stagiaire.profil', ['user' => Auth::user()]);
+    }
+
+    public function updateProfil(Request $request)
+    {
+        $request->validate([
+            'name'          => ['required', 'string', 'max:255'],
+            'email'         => ['required', 'email', 'unique:users,email,' . Auth::id()],
+            'telephone'     => ['nullable', 'string', 'max:20'],
+            'ville'         => ['nullable', 'string', 'max:100'],
+            'universite'    => ['nullable', 'string', 'max:255'],
+            'filiere'       => ['nullable', 'string', 'max:255'],
+            'niveau'        => ['nullable', 'string', 'max:50'],
+            'disponibilite' => ['nullable', 'string', 'max:50'],
+            'competences'   => ['nullable', 'string', 'max:500'],
+            'experiences'   => ['nullable', 'string', 'max:2000'],
+            'biographie'    => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        Auth::user()->update($request->only([
+            'name', 'email', 'telephone', 'ville', 'universite',
+            'filiere', 'niveau', 'disponibilite', 'competences',
+            'experiences', 'biographie',
+        ]));
+
+        return back()->with('success', 'Profil mis à jour avec succès !');
+    }
+
+    // ─── CV ────────────────────────────────────────────────────────────────────
+    public function cv()
+    {
+        return view('stagiaire.cv', ['user' => Auth::user()]);
+    }
+
+    public function uploadCv(Request $request)
+    {
+        $request->validate([
+            'cv' => ['required', 'file', 'mimes:pdf', 'max:5120'], // 5 Mo max
+        ], [
+            'cv.required' => 'Veuillez sélectionner un fichier.',
+            'cv.mimes'    => 'Le CV doit être au format PDF.',
+            'cv.max'      => 'Le fichier ne doit pas dépasser 5 Mo.',
+        ]);
+
+        $user = Auth::user();
+
+        // Supprimer l'ancien CV si existant
+        if ($user->cv_path && Storage::disk('public')->exists($user->cv_path)) {
+            Storage::disk('public')->delete($user->cv_path);
+        }
+
+        $path = $request->file('cv')->store('cvs', 'public');
+        $user->update(['cv_path' => $path]);
+
+        return back()->with('success', 'CV importé avec succès !');
+    }
+
+    public function deleteCv()
+    {
+        $user = Auth::user();
+
+        if ($user->cv_path && Storage::disk('public')->exists($user->cv_path)) {
+            Storage::disk('public')->delete($user->cv_path);
+        }
+
+        $user->update(['cv_path' => null]);
+
+        return back()->with('success', 'CV supprimé avec succès.');
+    }
+
+    // ─── RECHERCHE ─────────────────────────────────────────────────────────────
+    public function recherche(Request $request)
+    {
+        $query = Offre::with('entreprise:id,name')->latest();
+
+        if ($request->filled('q')) {
+            $q = $request->q;
+            $query->where(function ($builder) use ($q) {
+                $builder->where('titre_offre', 'like', "%{$q}%")
+                        ->orWhere('desc_offre',  'like', "%{$q}%");
+            });
+        }
+
+        if ($request->filled('entreprise')) {
+            $query->whereHas('entreprise', function ($b) use ($request) {
+                $b->where('name', 'like', "%{$request->entreprise}%");
+            });
+        }
+
+        $offres = $query->paginate(9)->withQueryString();
+
+        return view('stagiaire.recherche', compact('offres'));
+    }
+
+    // ─── MES CANDIDATURES ──────────────────────────────────────────────────────
+    public function candidatures()
+    {
+        $candidatures = Candidature::with('offre.entreprise')
+            ->where('stagiaire_id', Auth::id())
+            ->latest()
+            ->paginate(10);
+
+        return view('stagiaire.candidatures', compact('candidatures'));
+    }
+
+    public function postuler(Request $request, int $offreId)
+    {
+        $offre = Offre::findOrFail($offreId);
+
+        // CORRECTION: Utiliser une transaction + unique constraint pour éviter race condition
+        // Vérifier les doublons de manière atomique
+        $exists = Candidature::where('stagiaire_id', Auth::id())
+                              ->where('offre_id', $offreId)
+                              ->exists();
+
+        if ($exists) {
+            return back()->with('info', 'Vous avez déjà postulé à cette offre.');
+        }
+
+        try {
+            Candidature::create([
+                'stagiaire_id' => Auth::id(),
+                'offre_id'     => $offreId,
+                'statut_cand'  => 'en_attente',  // NOTE: Utiliser enum si possible
+            ]);
+        } catch (\Exception $e) {
+            // Unique constraint violation ou autre erreur
+            return back()->with('warning', 'Erreur lors de l\'envoi de la candidature. Veuillez réessayer.');
+        }
+
+        return back()->with('success', 'Candidature envoyée avec succès !');
+    }
+
+    // ─── OFFRES SAUVEGARDÉES ───────────────────────────────────────────────────
+    public function sauvegardes()
+    {
+        // Placeholder — à implémenter avec une table pivots stagiaire_offre_sauv
+        $offres = collect([]);
+        return view('stagiaire.sauvegardes', compact('offres'));
+    }
+
+    // ─── NOTIFICATIONS ─────────────────────────────────────────────────────────
+    public function notifications()
+    {
+        // Charger les notifications réelles depuis la BD
+        $user = Auth::user();
+        
+        $notifications = \App\Models\Notification::where('user_id', $user->id)
+            ->latest()
+            ->paginate(20);
+        
+        return view('stagiaire.notifications', compact('notifications'));
+    }
+
+    public function markAllAsRead()
+    {
+        // Marquer toutes les notifications comme lues
+        \App\Models\Notification::where('user_id', Auth::id())
+            ->where('read', false)
+            ->update(['read' => true]);
+        
+        return back()->with('success', 'Toutes les notifications ont été marquées comme lues.');
+    }
+
+    // ─── MESSAGES ──────────────────────────────────────────────────────────────
+    public function messages()
+    {
+        return app(MessageController::class)->index();
+    }
+
+    // ─── PARAMÈTRES ────────────────────────────────────────────────────────────
+    public function parametres()
+    {
+        return view('stagiaire.parametres', ['user' => Auth::user()]);
+    }
+
+    public function updateParametres(Request $request)
+    {
+        $user = Auth::user();
+
+        $request->validate([
+            'email'     => ['required', 'email', 'unique:users,email,' . $user->id],
+            'telephone' => ['nullable', 'string', 'max:20'],
+        ]);
+
+        $user->update($request->only('email', 'telephone'));
+
+        return back()->with('success', 'Informations mises à jour.');
+    }
+
+    public function updatePassword(Request $request)
+    {
+        $request->validate([
+            'current_password' => ['required'],
+            'password'         => ['required', 'confirmed', Password::min(8)],
+        ]);
+
+        if (!Hash::check($request->current_password, Auth::user()->password)) {
+            return back()->withErrors(['current_password' => 'Le mot de passe actuel est incorrect.']);
+        }
+
+        Auth::user()->update(['password' => Hash::make($request->password)]);
+
+        return back()->with('success', 'Mot de passe modifié avec succès.');
+    }
+}

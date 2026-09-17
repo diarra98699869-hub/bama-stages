@@ -1,0 +1,141 @@
+@extends('layouts.admin')
+@php $pageTitle = 'Modifier l\'utilisateur'; @endphp
+@section('title', 'Modifier un utilisateur')
+
+@section('content')
+<div class="d-flex align-items-center justify-content-between gap-3 mb-4" data-sp-animate>
+    <div>
+        <h4 style="font-family:'Poppins',sans-serif;font-weight:800;font-size:1.4rem;color:#0f172a;margin-bottom:.2rem">
+            Modifier l'utilisateur
+        </h4>
+        <p style="color:#64748b;font-size:.875rem;margin:0">{{ $user->email }}</p>
+    </div>
+    <a href="{{ route('admin.utilisateurs') }}" class="sp-btn sp-btn-ghost sp-btn-sm">
+        <i class="bi bi-arrow-left"></i> Retour
+    </a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7" data-sp-animate>
+        <div class="sp-card">
+            <div class="sp-card-header">
+                <h6 class="sp-card-title"><i class="bi bi-pencil-fill me-2" style="color:#dc2626"></i>Modifier les informations</h6>
+            </div>
+            <div class="sp-card-body">
+                @if($errors->any())
+                <div style="background:#fee2e2;border:1px solid #fecaca;border-radius:10px;
+                            padding:.85rem 1rem;margin-bottom:1.25rem;font-size:.82rem;color:#dc2626">
+                    <ul class="mb-0 ps-3">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
+                </div>
+                @endif
+
+                <form method="POST" action="{{ route('admin.utilisateurs.update', $user->id) }}">
+                    @csrf @method('PATCH')
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label class="sp-form-label">Nom complet *</label>
+                            <input type="text" name="name" class="sp-form-control"
+                                   value="{{ old('name', $user->name) }}" required
+                                   style="{{ $errors->has('name') ? 'border-color:#dc2626' : '' }}">
+                            @error('name')
+                            <div style="font-size:.72rem;color:#dc2626;margin-top:.3rem;display:flex;align-items:center;gap:.3rem">
+                                <i class="bi bi-exclamation-circle-fill"></i>{{ $message }}
+                            </div>
+                            @enderror
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="sp-form-label">Email *</label>
+                            <input type="email" name="email" class="sp-form-control"
+                                   value="{{ old('email', $user->email) }}" required
+                                   style="{{ $errors->has('email') ? 'border-color:#dc2626' : '' }}">
+                            @error('email')
+                            <div style="font-size:.72rem;color:#dc2626;margin-top:.3rem;display:flex;align-items:center;gap:.3rem">
+                                <i class="bi bi-exclamation-circle-fill"></i>{{ $message }}
+                            </div>
+                            @enderror
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="sp-form-label">Rôle *</label>
+                        <select name="role_user" class="sp-form-control" required>
+                            @foreach(['Stagiaire','Entreprise','Admin'] as $r)
+                            <option value="{{ $r }}" {{ old('role_user', $user->role_user) === $r ? 'selected' : '' }}>{{ $r }}</option>
+                            @endforeach
+                        </select>
+                        @error('role_user')
+                        <div style="font-size:.72rem;color:#dc2626;margin-top:.3rem">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="d-flex gap-2 justify-content-end">
+                        <a href="{{ route('admin.utilisateurs') }}" class="sp-btn sp-btn-ghost">
+                            <i class="bi bi-arrow-left"></i> Annuler
+                        </a>
+                        <button type="submit" class="sp-btn sp-btn-red">
+                            <i class="bi bi-check2-circle"></i> Enregistrer les modifications
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {{-- Infos utilisateur à droite --}}
+    <div class="col-lg-5" data-sp-animate data-delay="100">
+        <div class="sp-card">
+            <div class="sp-card-header">
+                <h6 class="sp-card-title">
+                    <i class="bi bi-person-circle me-2" style="color:#1447e6"></i>Informations actuelles
+                </h6>
+            </div>
+            <div class="sp-card-body">
+                <div class="d-flex flex-column gap-3">
+                    @php
+                    $roleMap = [
+                        'Stagiaire'  => ['#fdf4ff','#9333ea','bi-mortarboard-fill'],
+                        'Entreprise' => ['#fff7ed','#f97316','bi-building-fill'],
+                        'Admin'      => ['#fee2e2','#dc2626','bi-shield-fill'],
+                    ];
+                    [$rb,$rc,$ri] = $roleMap[$user->role_user] ?? ['#f1f5f9','#64748b','bi-person-fill'];
+                    @endphp
+                    <div style="display:flex;align-items:center;gap:.85rem">
+                        <div style="width:48px;height:48px;border-radius:50%;
+                                    background:{{ $rc }}20;color:{{ $rc }};
+                                    font-weight:800;font-size:1rem;
+                                    display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                            {{ strtoupper(substr($user->name, 0, 2)) }}
+                        </div>
+                        <div>
+                            <div style="font-weight:700;font-size:.9rem;color:var(--a-text)">{{ $user->name }}</div>
+                            <div style="font-size:.75rem;color:var(--a-text-muted)">{{ $user->email }}</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;
+                                padding:.75rem;background:var(--a-surface2);border-radius:10px">
+                        <span style="font-size:.8rem;color:var(--a-text-soft)">Rôle actuel</span>
+                        <span style="background:{{ $rb }};color:{{ $rc }};font-size:.72rem;font-weight:700;
+                                     padding:.2rem .7rem;border-radius:99px;
+                                     display:inline-flex;align-items:center;gap:.3rem">
+                            <i class="bi {{ $ri }}"></i> {{ $user->role_user }}
+                        </span>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;
+                                padding:.75rem;background:var(--a-surface2);border-radius:10px">
+                        <span style="font-size:.8rem;color:var(--a-text-soft)">Inscrit le</span>
+                        <span style="font-size:.8rem;font-weight:600;color:var(--a-text-mid)">
+                            {{ $user->created_at->format('d/m/Y à H:i') }}
+                        </span>
+                    </div>
+                    @if($user->cv_path)
+                    <div style="display:flex;align-items:center;justify-content:space-between;
+                                padding:.75rem;background:var(--a-green-lt);border-radius:10px">
+                        <span style="font-size:.8rem;color:var(--a-green)">
+                            <i class="bi bi-file-earmark-check-fill me-1"></i>CV importé
+                        </span>
+                    </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection

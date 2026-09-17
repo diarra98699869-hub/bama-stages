@@ -1,0 +1,29 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#A855F7;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0EA5E9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#EC4899;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0EA5E9;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="95" fill="url(#bgGradient)" opacity="0.1"/>
+  
+  <!-- BS Letters -->
+  <text x="100" y="120" font-size="80" font-weight="900" font-family="Arial, sans-serif" text-anchor="middle" fill="url(#textGradient)">BS</text>
+  
+  <!-- Graduation cap -->
+  <g transform="translate(140, 60)">
+    <!-- Cap top -->
+    <path d="M 0 -5 L -20 0 L -15 8 L 15 8 L 20 0 Z" fill="#0EA5E9" stroke="#ffffff" stroke-width="1"/>
+    <!-- Cap board -->
+    <rect x="-22" y="0" width="44" height="6" fill="#0EA5E9"/>
+    <!-- Tassel -->
+    <line x1="0" y1="6" x2="0" y2="20" stroke="#EC4899" stroke-width="2"/>
+    <circle cx="0" cy="22" r="3" fill="#EC4899"/>
+  </g>
+</svg>
