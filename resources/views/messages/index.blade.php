@@ -13,8 +13,7 @@ $layout = match($role) {
 @php $pageTitle = 'Messages'; @endphp
 @section('title', 'Messages')
 
-@section('content')
-
+@section('page-css')
 <style>
 .msg-wrapper {
     display: flex;
@@ -140,6 +139,9 @@ $layout = match($role) {
     .msg-wrapper { height: calc(100vh - 120px); }
 }
 </style>
+@endsection
+
+@section('content')
 
 <div class="d-flex align-items-center justify-content-between gap-3 mb-3" data-sp-animate>
     <div>

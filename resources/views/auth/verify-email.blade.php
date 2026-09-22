@@ -250,7 +250,7 @@
     {{-- Pied de page --}}
     <p style="text-align:center;font-size:.72rem;color:#334155;margin-top:1.5rem;line-height:1.6">
         Un problème ? Contactez-nous à
-        <a href="mailto:BamaStage@gmail.com" style="color:#60a5fa;text-decoration:none">BamaStage@gmail.com</a><br>
+        <a href="mailto:bamastages@gmail.com" style="color:#60a5fa;text-decoration:none">bamastages@gmail.com</a><br>
         © {{ date('Y') }} BamaStages · Tous droits réservés
     </p>
 

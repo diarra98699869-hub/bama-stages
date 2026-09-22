@@ -181,9 +181,24 @@ class EntrepriseController extends Controller
     public function accepterCandidature(int $id)
     {
         // CORRECTION: Eager load la relation pour éviter N+1 queries
-        $c = Candidature::with('offre')->findOrFail($id);
+        $c = Candidature::with('offre', 'stagiaire')->findOrFail($id);
         abort_if($c->offre->entreprise_id !== Auth::id(), 403);
         $c->update(['statut_cand' => 'acceptee']);
+        
+        // NOUVEAU: Créer automatiquement un premier message pour initier la conversation
+        // Vérifier qu'aucun message n'existe déjà pour cette candidature
+        $existingMessage = \App\Models\Message::where('candidature_id', $c->id)->exists();
+        
+        if (!$existingMessage) {
+            \App\Models\Message::create([
+                'sender_id'      => Auth::id(),  // L'entreprise (qui accepte)
+                'receiver_id'    => $c->stagiaire_id,  // Le stagiaire (candidat)
+                'candidature_id' => $c->id,
+                'content'        => "Votre candidature a été acceptée ! Nous avons hâte de discuter avec vous pour les détails du stage.",
+                'read'           => false,
+            ]);
+        }
+        
         return back()->with('success', 'Candidature acceptée !');
     }
 

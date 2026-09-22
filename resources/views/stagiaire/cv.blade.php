@@ -69,13 +69,12 @@
 
                 {{-- Actions fichier existant --}}
                 <div class="d-flex flex-column gap-2">
-                    <a href="{{ Storage::url($user->cv_path) }}"
+                    <a href="{{ route('stagiaire.viewCv') }}"
                        target="_blank"
                        class="sp-btn sp-btn-primary justify-content-center">
                         <i class="bi bi-eye-fill"></i> Voir le CV
                     </a>
-                    <a href="{{ Storage::url($user->cv_path) }}"
-                       download
+                    <a href="{{ route('stagiaire.downloadCv') }}"
                        class="sp-btn sp-btn-outline justify-content-center">
                         <i class="bi bi-download"></i> Télécharger
                     </a>
@@ -186,19 +185,19 @@
                 <h6 class="sp-card-title">
                     <i class="bi bi-eye-fill me-2" style="color:#9333ea"></i>Aperçu du CV
                 </h6>
-                <a href="{{ Storage::url($user->cv_path) }}"
+                <a href="{{ route('stagiaire.viewCv') }}"
                    target="_blank"
                    class="sp-btn sp-btn-ghost sp-btn-sm">
                     <i class="bi bi-arrow-up-right-square"></i> Ouvrir
                 </a>
             </div>
             <div class="sp-card-body p-0">
-                <iframe src="{{ Storage::url($user->cv_path) }}"
+                <iframe src="{{ route('stagiaire.viewCv') }}"
                         style="width:100%;height:520px;border:none;border-radius:0 0 20px 20px"
                         title="Aperçu du CV">
                     <p style="padding:1rem;color:#64748b;font-size:.875rem">
                         Votre navigateur ne supporte pas l'aperçu PDF.
-                        <a href="{{ Storage::url($user->cv_path) }}" target="_blank"
+                        <a href="{{ route('stagiaire.downloadCv') }}"
                            style="color:#1447e6">Téléchargez-le ici.</a>
                     </p>
                 </iframe>

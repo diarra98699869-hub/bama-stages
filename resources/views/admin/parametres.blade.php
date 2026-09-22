@@ -69,7 +69,7 @@ $tabs = [
                         <div class="col-sm-6">
                             <label class="sp-form-label">Email de contact *</label>
                             <input type="email" name="contact_email" class="sp-form-control"
-                                   value="{{ old('contact_email', $settings->contact_email ?? 'BamaStage@gmail.com') }}" required>
+                                   value="{{ old('contact_email', $settings->contact_email ?? 'bamastages@gmail.com') }}" required>
                         </div>
                     </div>
                     <div class="row g-3 mb-3">

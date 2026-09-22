@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use App\Models\Offre;
 
 class OffreController extends Controller
@@ -34,5 +35,24 @@ class OffreController extends Controller
         $offre->save();
 
         return redirect()->back()->with('success', '✅ Offre publiée avec succès !');
+    }
+
+    /**
+     * Afficher l'image d'une offre
+     * Route: GET /offres/{offre}/image
+     */
+    public function getImage(Offre $offre)
+    {
+        if (!$offre->affiche_path) {
+            abort(404, 'Image non trouvée');
+        }
+
+        $path = storage_path('app/public/' . $offre->affiche_path);
+
+        if (!file_exists($path)) {
+            abort(404, 'Fichier non trouvé');
+        }
+
+        return response()->file($path);
     }
 }

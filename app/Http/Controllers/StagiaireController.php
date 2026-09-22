@@ -116,6 +116,43 @@ class StagiaireController extends Controller
         return back()->with('success', 'CV supprimé avec succès.');
     }
 
+    public function viewCv()
+    {
+        $user = Auth::user();
+
+        if (!$user->cv_path) {
+            abort(404, 'Aucun CV trouvé.');
+        }
+
+        $path = storage_path('app/public/' . $user->cv_path);
+
+        if (!file_exists($path)) {
+            abort(404, 'Le fichier CV n\'existe pas.');
+        }
+
+        return response()->file($path, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="cv.pdf"',
+        ]);
+    }
+
+    public function downloadCv()
+    {
+        $user = Auth::user();
+
+        if (!$user->cv_path) {
+            abort(404, 'Aucun CV trouvé.');
+        }
+
+        $path = storage_path('app/public/' . $user->cv_path);
+
+        if (!file_exists($path)) {
+            abort(404, 'Le fichier CV n\'existe pas.');
+        }
+
+        return response()->download($path, 'cv.pdf');
+    }
+
     // ─── RECHERCHE ─────────────────────────────────────────────────────────────
     public function recherche(Request $request)
     {
@@ -137,7 +174,14 @@ class StagiaireController extends Controller
 
         $offres = $query->paginate(9)->withQueryString();
 
-        return view('stagiaire.recherche', compact('offres'));
+        // Données pour les filtres (pas de données réelles en BD pour ces champs)
+        // À implémenter: ajouter colonnes ville, duree, domaine aux offres si nécessaire
+        $villes  = ['Bamako','Sikasso','Mopti','Ségou','Kayes','Gao'];
+        $durees  = ['1 mois','2 mois','3 mois','4 mois','6 mois','1 an'];
+        $domaines = ['Informatique','Finance','Marketing','Ressources Humaines',
+                     'Génie civil','Communication','Santé','Juridique','Commerce'];
+
+        return view('stagiaire.recherche', compact('offres', 'villes', 'durees', 'domaines'));
     }
 
     // ─── MES CANDIDATURES ──────────────────────────────────────────────────────

@@ -227,7 +227,7 @@
 
     <p class="footer-note">
         Une question ? Contactez-nous à
-        <a href="mailto:BamaStage@gmail.com">BamaStage@gmail.com</a><br>
+        <a href="mailto:bamastages@gmail.com">bamastages@gmail.com</a><br>
         © {{ date('Y') }} BamaStages · Tous droits réservés
     </p>
 

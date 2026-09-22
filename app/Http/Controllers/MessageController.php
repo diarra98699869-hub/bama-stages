@@ -183,8 +183,9 @@ class MessageController extends Controller
             return null;
         }
         
-        // Trouver la candidature
+        // CORRECTION: Chercher une candidature ACCEPTÉE (pas juste la première)
         return Candidature::where('stagiaire_id', $stagiaire->id)
+            ->where('statut_cand', 'acceptee')  // ← NOUVEAU: Filtre sur acceptée
             ->whereHas('offre', function($query) use ($entreprise) {
                 $query->where('entreprise_id', $entreprise->id);
             })

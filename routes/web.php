@@ -23,9 +23,20 @@ Route::get('/', function () {
     return view('welcome', compact('offres'));
 });
 
-// Dashboard générique par défaut
+// Dashboard générique par défaut - redirige vers le bon espace selon le rôle
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    if (!Auth::check()) {
+        return redirect('/');
+    }
+    
+    $role = Auth::user()->role_user;
+    
+    return match($role) {
+        'Stagiaire' => redirect()->route('stagiaire.dashboard'),
+        'Entreprise' => redirect()->route('entreprise.dashboard'),
+        'Admin' => redirect()->route('admin.dashboard'),
+        default => redirect('/'),
+    };
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 // Routes d'authentification
@@ -62,6 +73,10 @@ Route::middleware(['auth', 'verified', 'stagiaire.only'])
              ->name('uploadCv');
         Route::delete('/cv',          [StagiaireController::class, 'deleteCv'])
              ->name('deleteCv');
+        Route::get('/cv/view',        [StagiaireController::class, 'viewCv'])
+             ->name('viewCv');
+        Route::get('/cv/download',    [StagiaireController::class, 'downloadCv'])
+             ->name('downloadCv');
 
         // ── Recherche de stage ────────────────────────────────────
         Route::get('/recherche',      [StagiaireController::class, 'recherche'])
@@ -253,6 +268,13 @@ Route::middleware(['auth', 'verified', 'admin.approved'])
 
 // Routes d'authentification de Breeze
 require __DIR__.'/auth.php';
+
+// ═══════════════════════════════════════════════════════════════
+//  IMAGES OFFRES
+//  Route publique pour afficher les images d'offres
+// ═══════════════════════════════════════════════════════════════
+Route::get('/offres/{offre}/image', [OffreController::class, 'getImage'])
+     ->name('offres.image');
 
 // ═══════════════════════════════════════════════════════════════
 //  MESSAGERIE

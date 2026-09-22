@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('admin_settings', function (Blueprint $table) {
             $table->id();
             $table->string('site_name', 100)->default('BamaStages');
-            $table->string('contact_email', 100)->default('BamaStage@gmail.com');
+            $table->string('contact_email', 100)->default('bamastages@gmail.com');
             $table->string('contact_phone', 20)->nullable()->default('+223 73 50 50 18');
             $table->string('site_url', 255)->nullable()->default('https://www.bamastages.ml');
             $table->timestamps();
@@ -20,7 +20,7 @@ return new class extends Migration
         // Insérer les valeurs par défaut
         \DB::table('admin_settings')->insert([
             'site_name' => 'BamaStages',
-            'contact_email' => 'BamaStage@gmail.com',
+            'contact_email' => 'bamastages@gmail.com',
             'contact_phone' => '+223 73 50 50 18',
             'site_url' => 'https://www.bamastages.ml',
             'created_at' => now(),

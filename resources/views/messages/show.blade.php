@@ -17,6 +17,14 @@ $currentUser = Auth::user();
 
 @section('content')
 
+{{-- Variables utiles pour toute la vue --}}
+@php
+$initials = strtoupper(substr($otherUser->name ?? 'U', 0, 2));
+$colors = ['#1447e6', '#f97316', '#16a34a', '#0ea5e9', '#f59e0b', '#9333ea'];
+$colorIdx = ($otherUser->id) % count($colors);
+$color = $colors[$colorIdx];
+@endphp
+
 <style>
 .msg-wrapper {
     display: flex;

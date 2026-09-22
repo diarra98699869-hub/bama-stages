@@ -119,8 +119,7 @@
                         <select name="domaine" class="sp-form-control"
                                 onchange="this.form.submit()">
                             <option value="">Tous les domaines</option>
-                            @foreach(['Informatique','Finance','Marketing','Ressources Humaines',
-                                      'Génie civil','Communication','Santé','Juridique','Commerce'] as $d)
+                            @foreach($domaines as $d)
                             <option value="{{ $d }}"
                                     {{ request('domaine') === $d ? 'selected' : '' }}>
                                 {{ $d }}
@@ -135,7 +134,7 @@
                         <select name="ville" class="sp-form-control"
                                 onchange="this.form.submit()">
                             <option value="">Toutes les villes</option>
-                            @foreach(['Bamako','Sikasso','Mopti','Ségou','Kayes','Gao'] as $v)
+                            @foreach($villes as $v)
                             <option value="{{ $v }}"
                                     {{ request('ville') === $v ? 'selected' : '' }}>
                                 {{ $v }}
@@ -150,7 +149,7 @@
                         <select name="duree" class="sp-form-control"
                                 onchange="this.form.submit()">
                             <option value="">Toutes durées</option>
-                            @foreach(['1 mois','2 mois','3 mois','4 mois','6 mois','1 an'] as $dur)
+                            @foreach($durees as $dur)
                             <option value="{{ $dur }}"
                                     {{ request('duree') === $dur ? 'selected' : '' }}>
                                 {{ $dur }}
@@ -231,9 +230,6 @@
             ['#d97706','#fef3c7'], ['#9333ea','#fdf4ff'],
             ['#0ea5e9','#e0f2fe'], ['#ef4444','#fee2e2'],
         ];
-        $villes  = ['Bamako','Bamako, ACI 2000','Bamako, Hippodrome','Bamako, Hamdallaye','Sikasso'];
-        $durees  = ['3 mois','4 mois','6 mois','2 mois','1 an'];
-        $domaines = ['Informatique','Finance','Marketing','RH','Communication','Génie civil'];
         @endphp
 
         <div class="row g-3">
@@ -242,12 +238,19 @@
             [$ic, $bg] = $palettes[$idx % count($palettes)];
             $nom = $offre->entreprise->name ?? 'Entreprise';
             $init = strtoupper(substr($nom, 0, 2));
-            $ville  = $villes[$idx % count($villes)];
-            $duree  = $durees[$idx % count($durees)];
-            $domaine = $domaines[$idx % count($domaines)];
         @endphp
         <div class="col-md-6" data-sp-animate data-delay="{{ ($idx % 4) * 80 }}">
             <div class="offre-search-card">
+                {{-- Image offre (si existe) --}}
+                @if($offre->affiche_path)
+                <div style="margin-bottom:1rem;border-radius:12px;overflow:hidden;
+                            background:#f1f5f9;height:140px">
+                    <img src="{{ route('offres.image', $offre) }}"
+                         alt="{{ $offre->titre_offre }}"
+                         style="width:100%;height:100%;object-fit:cover">
+                </div>
+                @endif
+
                 {{-- Header --}}
                 <div class="d-flex align-items-start gap-3 mb-2">
                     <div class="offre-logo" style="background:{{ $ic }}">{{ $init }}</div>
@@ -274,17 +277,19 @@
                     {{ Str::limit($offre->desc_offre, 110) }}
                 </p>
 
-                {{-- Tags --}}
+                {{-- Tags - AFFICHAGE RÉEL (pas de données fictives) --}}
                 <div class="d-flex flex-wrap gap-1 mb-3">
                     <span class="offre-tag" style="background:#f1f5f9;color:#475569">
-                        <i class="bi bi-geo-alt"></i>{{ $ville }}
+                        <i class="bi bi-building"></i>{{ $offre->entreprise->name ?? 'Entreprise' }}
                     </span>
                     <span class="offre-tag" style="background:#f1f5f9;color:#475569">
-                        <i class="bi bi-clock"></i>{{ $duree }}
+                        <i class="bi bi-calendar3"></i>{{ $offre->created_at->format('d M Y') }}
                     </span>
-                    <span class="offre-tag" style="background:{{ $bg }};color:{{ $ic }}">
-                        {{ $domaine }}
+                    @if($offre->affiche_path)
+                    <span class="offre-tag" style="background:#dcfce7;color:#16a34a">
+                        <i class="bi bi-image"></i>Avec affiche
                     </span>
+                    @endif
                 </div>
 
                 {{-- Date + actions --}}
@@ -308,13 +313,16 @@
                         </button>
 
                         {{-- Voir --}}
-                        <button style="background:#f1f5f9;color:#334155;border:1.5px solid #e2e8f5;
-                                       border-radius:8px;padding:.3rem .8rem;font-size:.78rem;
-                                       font-weight:600;cursor:pointer;transition:all .2s"
-                                onmouseover="this.style.background='#eff6ff';this.style.color='#1447e6';this.style.borderColor='#1447e6'"
-                                onmouseout="this.style.background='#f1f5f9';this.style.color='#334155';this.style.borderColor='#e2e8f5'">
+                        <a href="#" 
+                           onclick="alert('{{ addslashes($offre->desc_offre) }}'); return false;"
+                           style="background:#f1f5f9;color:#334155;border:1.5px solid #e2e8f5;
+                                   border-radius:8px;padding:.3rem .8rem;font-size:.78rem;
+                                   font-weight:600;cursor:pointer;transition:all .2s;
+                                   text-decoration:none;display:inline-flex;align-items:center"
+                           onmouseover="this.style.background='#eff6ff';this.style.color='#1447e6';this.style.borderColor='#1447e6'"
+                           onmouseout="this.style.background='#f1f5f9';this.style.color='#334155';this.style.borderColor='#e2e8f5'">
                             Voir
-                        </button>
+                        </a>
 
                         {{-- Postuler --}}
                         <form method="POST" action="{{ route('stagiaire.postuler', $offre->id) }}">

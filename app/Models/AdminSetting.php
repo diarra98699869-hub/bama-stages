@@ -22,7 +22,7 @@ class AdminSetting extends Model
     {
         return self::first() ?? self::create([
             'site_name' => 'BamaStages',
-            'contact_email' => 'BamaStage@gmail.com',
+            'contact_email' => 'bamastages@gmail.com',
             'contact_phone' => '+223 73 50 50 18',
             'site_url' => 'https://www.bamastages.ml',
         ]);
