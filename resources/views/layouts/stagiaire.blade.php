@@ -7,6 +7,9 @@
     <meta name="description" content="BamaStages – Espace Stagiaire">
     <title>@yield('title', 'Espace Stagiaire') — BamaStages</title>
 
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+
     {{-- Bootstrap 5 CSS --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     {{-- Bootstrap Icons --}}

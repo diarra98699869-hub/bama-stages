@@ -6,6 +6,9 @@
     <meta name="description" content="BamaStages – La plateforme N°1 de mise en relation stagiaires et entreprises au Mali.">
     <title>@yield('title', 'BamaStages – Trouvez votre stage idéal au Mali')</title>
 
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+
     {{-- Bootstrap 5 --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     {{-- Bootstrap Icons --}}
