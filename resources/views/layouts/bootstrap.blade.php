@@ -384,7 +384,9 @@
 
         {{-- Logo --}}
         <a class="navbar-brand" href="{{ url('/') }}">
-            <div class="brand-logo-box">BS</div>
+            <img src="{{ asset('favicon.png') }}" 
+                 alt="BamaStages" 
+                 style="width:40px;height:40px;border-radius:10px;object-fit:contain">
             <span class="brand-name">Bama<span>Stages</span></span>
         </a>
 
@@ -431,7 +433,9 @@
             {{-- Colonne marque --}}
             <div class="col-lg-4">
                 <div class="d-flex align-items-center gap-2 mb-1">
-                    <div class="brand-logo-box" style="background:var(--primary)">BS</div>
+                    <img src="{{ asset('favicon.png') }}" 
+                         alt="BamaStages" 
+                         style="width:40px;height:40px;border-radius:10px;background:var(--primary);padding:4px;object-fit:contain">
                     <span class="ft-logo-name">Bama<span>Stages</span></span>
                 </div>
                 <div class="ft-badge-country">

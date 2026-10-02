@@ -3,6 +3,21 @@
 @section('title', 'Offres de stage')
 
 @section('content')
+
+{{-- ── Bouton retour au tableau de bord ──────────────────── --}}
+<div style="margin-bottom:1.5rem">
+    <a href="{{ route('admin.dashboard') }}"
+       style="display:inline-flex;align-items:center;gap:.5rem;
+              padding:.5rem 1rem;border-radius:10px;
+              background:#f8fafc;color:#dc2626;text-decoration:none;
+              font-size:.85rem;font-weight:600;
+              transition:all .2s;border:1px solid #e2e8f5"
+       onmouseover="this.style.background='#fee2e2';this.style.borderColor='#dc2626'"
+       onmouseout="this.style.background='#f8fafc';this.style.borderColor='#e2e8f5'">
+        <i class="bi bi-arrow-left"></i> Retour au tableau de bord
+    </a>
+</div>
+
 <div class="d-flex align-items-center justify-content-between gap-3 mb-4" data-sp-animate>
     <div>
         <h4 style="font-family:'Poppins',sans-serif;font-weight:800;font-size:1.4rem;color:#0f172a;margin-bottom:.2rem">

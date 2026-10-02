@@ -29,14 +29,11 @@
            style="display:flex;align-items:center;gap:.65rem;text-decoration:none;min-width:0">
 
             {{-- Logo mark --}}
-            <div style="width:34px;height:34px;flex-shrink:0;
-                        background:linear-gradient(135deg,#e11d48,#f43f5e);
-                        border-radius:9px;
-                        display:flex;align-items:center;justify-content:center;
-                        font-size:.8rem;font-weight:900;color:#fff;letter-spacing:-.5px;
+            <img src="{{ asset('favicon.png') }}" 
+                 alt="BamaStages" 
+                 style="width:34px;height:34px;flex-shrink:0;border-radius:9px;
+                        object-fit:contain;padding:2px;background:linear-gradient(135deg,#e11d48,#f43f5e);
                         box-shadow:0 4px 12px rgba(225,29,72,.4)">
-                BS
-            </div>
 
             <div style="min-width:0">
                 <div style="font-weight:800;font-size:.95rem;color:#f1f5f9;

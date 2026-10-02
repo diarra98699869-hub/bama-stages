@@ -22,9 +22,9 @@
                 <!-- Logo -->
                 <a href="/" class="flex items-center">
 
-                    <img src="{{ asset('images/logo.png') }}"
+                    <img src="{{ asset('favicon.png') }}"
                          class="h-12 w-auto"
-                         alt="Logo">
+                         alt="BamaStages Logo">
 
                     <span class="ml-3 text-2xl font-bold text-blue-700">
                         BamaStage

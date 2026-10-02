@@ -5,6 +5,20 @@
 
 @section('content')
 
+{{-- ── Bouton retour au tableau de bord ──────────────────── --}}
+<div style="margin-bottom:1.5rem">
+    <a href="{{ route('stagiaire.dashboard') }}"
+       style="display:inline-flex;align-items:center;gap:.5rem;
+              padding:.5rem 1rem;border-radius:10px;
+              background:#f8fafc;color:#1447e6;text-decoration:none;
+              font-size:.85rem;font-weight:600;
+              transition:all .2s;border:1px solid #e2e8f5"
+       onmouseover="this.style.background='#eff6ff';this.style.borderColor='#1447e6'"
+       onmouseout="this.style.background='#f8fafc';this.style.borderColor='#e2e8f5'">
+        <i class="bi bi-arrow-left"></i> Retour au tableau de bord
+    </a>
+</div>
+
 <div class="mb-4" data-sp-animate>
     <h4 style="font-family:'Poppins',sans-serif;font-weight:800;font-size:1.4rem;
                color:#0f172a;margin-bottom:.2rem">Paramètres</h4>
