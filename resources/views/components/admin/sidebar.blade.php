@@ -79,7 +79,13 @@
                 <span style="width:6px;height:6px;border-radius:50%;
                              background:#4ade80;display:inline-block;flex-shrink:0"></span>
                 <span style="font-size:.65rem;font-weight:600;color:#e11d48;
-                             text-transform:uppercase;letter-spacing:.08em">Super Admin</span>
+                             text-transform:uppercase;letter-spacing:.08em">
+                    @if(Auth::user()->isSuperAdmin())
+                        Super Administrateur
+                    @else
+                        Modérateur
+                    @endif
+                </span>
             </div>
         </div>
 

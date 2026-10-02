@@ -15,10 +15,10 @@
          style="border-bottom:1px solid rgba(255,255,255,.07)">
         <a href="{{ route('entreprise.dashboard') }}"
            class="d-flex align-items-center gap-2 text-decoration-none">
-            <div style="width:38px;height:38px;background:#1447e6;border-radius:10px;
-                        display:flex;align-items:center;justify-content:center;
-                        font-family:'Poppins',sans-serif;font-weight:900;
-                        font-size:1rem;color:#fff;flex-shrink:0">BS</div>
+            <img src="{{ asset('favicon.png') }}" 
+                 alt="BamaStages" 
+                 style="width:38px;height:38px;border-radius:10px;object-fit:contain;
+                        background:#1447e6;padding:4px;flex-shrink:0">
             <span style="font-family:'Poppins',sans-serif;font-weight:800;
                          font-size:1.1rem;color:#f1f5f9;letter-spacing:-.3px">
                 Bama<span style="color:#4ade80">Stages</span>
