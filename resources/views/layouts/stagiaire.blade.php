@@ -347,20 +347,60 @@
 
     /* ── Responsive & Ultra-Responsive Smartphone Polish ── */
     @media (max-width: 991.98px) {
-        .sp-content { padding: 1.1rem .85rem 5.5rem; }
+        .sp-content { padding: 1.05rem .85rem 5.5rem; }
+        .sp-settings-tabs {
+            display: flex !important;
+            flex-direction: row !important;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            gap: .4rem;
+            padding: .45rem !important;
+            scrollbar-width: none;
+        }
+        .sp-settings-tabs::-webkit-scrollbar { display: none; }
+        .sp-settings-tabs a {
+            flex-shrink: 0;
+            white-space: nowrap;
+            margin-bottom: 0 !important;
+            padding: .55rem .85rem !important;
+            font-size: .82rem !important;
+        }
+        .sp-settings-tabs .bi-chevron-right { display: none; }
     }
     @media (max-width: 767.98px) {
         html, body { overflow-x: clip !important; -webkit-tap-highlight-color: transparent; }
         input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+        .sp-content h4 { font-size: 1.2rem !important; }
+        .sp-content .d-flex.align-items-center.justify-content-between { flex-wrap: wrap; row-gap: .75rem; }
+        .sp-card { border-radius: 16px; }
         .sp-card-header { flex-wrap: wrap; padding: .9rem 1rem; gap: .6rem; }
         .sp-card-body { padding: 1rem; }
-        .sp-stat-card { padding: 1rem; gap: .9rem; }
-        .sp-stat-card .icon-wrap { width: 44px; height: 44px; font-size: 1.15rem; }
-        .sp-stat-card .stat-num { font-size: 1.5rem; }
-        .sp-btn { min-height: 40px; }
+        .sp-stat-card {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: .95rem;
+            gap: .55rem;
+            border-radius: 16px;
+            height: 100%;
+        }
+        .sp-stat-card .icon-wrap { width: 42px; height: 42px; font-size: 1.15rem; border-radius: 12px; }
+        .sp-stat-card .stat-num { font-size: 1.55rem; }
+        .sp-stat-card .stat-label { font-size: .76rem; line-height: 1.3; }
+        .sp-btn { min-height: 42px; justify-content: center; }
         .sp-toast { left: .75rem; right: .75rem; bottom: 4.75rem; min-width: 0; }
         .msg-bubble { max-width: 86%; }
-        table.table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .table-responsive th, .table-responsive td {
+            padding-left: .8rem !important;
+            padding-right: .8rem !important;
+            font-size: .82rem;
+        }
+        .offre-search-card { padding: 1.1rem; border-radius: 16px; }
+        .sp-search-hero { padding: 1.35rem 1.1rem !important; border-radius: 16px !important; }
+        .sp-search-form > div,
+        .sp-search-form > button,
+        .sp-search-form > a { width: 100% !important; min-width: 0 !important; justify-content: center; }
+        .sp-cv-iframe { height: 360px !important; }
     }
     .bs-mobile-nav { display: none; }
     @media (max-width: 991.98px) {

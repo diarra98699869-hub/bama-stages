@@ -4,13 +4,13 @@
 --}}
 @props(['pageTitle' => 'Tableau de bord'])
 
-<header style="
+<header class="sp-topbar" style="
     background: #fff;
     border-bottom: 1px solid #e2e8f5;
     padding: .75rem 1.5rem;
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: .85rem;
     position: sticky;
     top: 0;
     z-index: 1030;
@@ -18,19 +18,19 @@
 ">
 
     {{-- ── Burger mobile ─────────────────────────────────────────── --}}
-    <button class="btn d-lg-none p-1 me-1"
+    <button class="btn d-lg-none p-1"
             onclick="openSidebar()"
-            style="color:#334155;border:none;background:none;font-size:1.3rem"
+            style="color:#334155;border:1px solid #e2e8f5;border-radius:10px;background:#f8fafc;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0"
             aria-label="Ouvrir le menu">
         <i class="bi bi-list"></i>
     </button>
 
-    {{-- ── Titre de page ──────────────────────────────────────────── --}}
-    <div class="d-none d-md-block">
-        <h6 style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;color:#0f172a;margin:0;line-height:1.2">
+    {{-- ── Titre de page (visible sur mobile et desktop) ─────────── --}}
+    <div style="min-width:0">
+        <h6 class="text-truncate" style="font-family:'Poppins',sans-serif;font-weight:700;font-size:.98rem;color:#0f172a;margin:0;line-height:1.2">
             {{ $pageTitle }}
         </h6>
-        <div style="font-size:.72rem;color:#94a3b8;margin-top:1px">
+        <div class="d-none d-md-block" style="font-size:.72rem;color:#94a3b8;margin-top:1px">
             BamaStages &rsaquo; {{ $pageTitle }}
         </div>
     </div>
@@ -187,5 +187,8 @@
     background: #ef4444;
     border-radius: 50%;
     border: 1.5px solid #fff;
+}
+@media (max-width: 767.98px) {
+    .sp-topbar { padding: .6rem .85rem !important; gap: .6rem !important; }
 }
 </style>

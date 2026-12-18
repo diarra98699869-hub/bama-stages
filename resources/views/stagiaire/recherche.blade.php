@@ -20,7 +20,7 @@
 </div>
 
 {{-- ── En-tête + Hero recherche ────────────────────────────── --}}
-<div style="background:linear-gradient(135deg,#0d1b2a 0%,#1447e6 100%);
+<div class="sp-search-hero" style="background:linear-gradient(135deg,#0d1b2a 0%,#1447e6 100%);
             border-radius:20px;padding:2.5rem;margin-bottom:1.75rem;
             position:relative;overflow:hidden" data-sp-animate>
     <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;
@@ -38,7 +38,7 @@
 
         {{-- Barre de recherche principale --}}
         <form method="GET" action="{{ route('stagiaire.recherche') }}"
-              class="d-flex gap-2 flex-wrap">
+              class="d-flex gap-2 flex-wrap sp-search-form">
             <div style="flex:1;min-width:200px;position:relative">
                 <i class="bi bi-search"
                    style="position:absolute;left:.9rem;top:50%;

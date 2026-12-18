@@ -32,7 +32,7 @@
     {{-- ── Colonne gauche : nav paramètres ────────────────── --}}
     <div class="col-lg-3" data-sp-animate>
         <div class="sp-card">
-            <div class="sp-card-body p-2">
+            <div class="sp-card-body p-2 sp-settings-tabs">
                 @php
                 $tabs = [
                     ['compte',        'bi-person-fill',    'Compte',           '#1447e6','#eff6ff'],

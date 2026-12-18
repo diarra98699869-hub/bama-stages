@@ -207,6 +207,7 @@
             </div>
             <div class="sp-card-body p-0">
                 <iframe src="{{ route('stagiaire.viewCv') }}"
+                        class="sp-cv-iframe"
                         style="width:100%;height:520px;border:none;border-radius:0 0 20px 20px"
                         title="Aperçu du CV">
                     <p style="padding:1rem;color:#64748b;font-size:.875rem">

@@ -1,83 +1,85 @@
 @component('mail::message')
 
-{{--
-  Template email d'annonce administrative — BamaStages
-  Envoyé par l'administrateur via le panneau Admin > Notifications
---}}
+{{-- En-tête professionnel avec le vrai logo BamaStages --}}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-bottom:1px solid #e2e8f5;padding-bottom:20px;margin-bottom:24px;">
+    <tr>
+        <td align="center">
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin:0 auto;">
+                <tr>
+                    <td style="vertical-align:middle;padding-right:12px;">
+                        <img src="{{ asset('favicon.png') }}" alt="BamaStages" width="44" height="44" style="width:44px;height:44px;border-radius:10px;display:block;border:0;">
+                    </td>
+                    <td style="vertical-align:middle;text-align:left;">
+                        <div style="font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:800;color:#0f172a;line-height:1.1;letter-spacing:-0.3px;">
+                            Bama<span style="color:#1447e6;">Stages</span>
+                        </div>
+                        <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:0.08em;margin-top:3px;">
+                            Plateforme de stages au Mali
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
 
-{{-- ══ HEADER ══ --}}
-<div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border-radius:14px;padding:28px 24px 22px;margin:-16px -16px 28px;text-align:center;">
-    <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin:0 auto 12px;">
-        <tr>
-            <td style="vertical-align:middle;padding-right:10px;">
-                <div style="width:44px;height:44px;background:linear-gradient(135deg,#e11d48,#f43f5e);border-radius:11px;text-align:center;line-height:44px;">
-                    <span style="font-family:Arial Black,Arial,sans-serif;font-weight:900;font-size:.95rem;color:#fff;display:table-cell;vertical-align:middle;width:44px;height:44px;">BS</span>
-                </div>
-            </td>
-            <td style="vertical-align:middle;">
-                <span style="font-family:Arial Black,Arial,sans-serif;font-weight:900;font-size:1.4rem;color:#f1f5f9;letter-spacing:-.5px;">Bama<span style="color:#f43f5e;">Stages</span></span>
-            </td>
-        </tr>
-    </table>
-    <p style="font-family:Arial,sans-serif;font-size:.7rem;color:#475569;text-transform:uppercase;letter-spacing:.14em;margin:0;">
-        🇲🇱 &nbsp;Plateforme de stages au Mali
-    </p>
-</div>
-
-{{-- ══ BADGE TYPE ══ --}}
 @php
 $typeConfig = [
-    'info'    => ['bg'=>'#eff6ff','border'=>'#bfdbfe','color'=>'#1d4ed8','emoji'=>'📢','label'=>'Information'],
-    'success' => ['bg'=>'#f0fdf4','border'=>'#bbf7d0','color'=>'#15803d','emoji'=>'✅','label'=>'Bonne nouvelle'],
-    'warning' => ['bg'=>'#fffbeb','border'=>'#fde68a','color'=>'#b45309','emoji'=>'⚠️','label'=>'Important'],
-    'danger'  => ['bg'=>'#fef2f2','border'=>'#fecaca','color'=>'#dc2626','emoji'=>'🚨','label'=>'Urgent'],
+    'info'    => ['bg'=>'#eff6ff','border'=>'#bfdbfe','color'=>'#1447e6','label'=>'Information'],
+    'success' => ['bg'=>'#f0fdf4','border'=>'#bbf7d0','color'=>'#15803d','label'=>'Bonne nouvelle'],
+    'warning' => ['bg'=>'#fffbeb','border'=>'#fde68a','color'=>'#b45309','label'=>'Important'],
+    'danger'  => ['bg'=>'#fef2f2','border'=>'#fecaca','color'=>'#dc2626','label'=>'Urgent'],
 ];
 $cfg = $typeConfig[$type] ?? $typeConfig['info'];
 @endphp
 
-<div style="background:{{ $cfg['bg'] }};border:1.5px solid {{ $cfg['border'] }};border-radius:10px;padding:10px 16px;margin:0 0 22px 0;display:inline-block;">
-    <span style="font-family:Arial,sans-serif;font-size:.78rem;font-weight:700;color:{{ $cfg['color'] }};">
-        {{ $cfg['emoji'] }} &nbsp;{{ $cfg['label'] }}
+<div style="margin:0 0 18px 0;">
+    <span style="display:inline-block;background-color:{{ $cfg['bg'] }};border:1px solid {{ $cfg['border'] }};color:{{ $cfg['color'] }};border-radius:99px;padding:5px 14px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">
+        {{ $cfg['label'] }}
     </span>
 </div>
 
-{{-- ══ SALUTATION ══ --}}
-<p style="font-family:Arial,sans-serif;font-size:1rem;font-weight:700;color:#0f172a;margin:0 0 8px 0;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:#0f172a;margin:0 0 8px 0;">
     Bonjour {{ $destinataire->name }},
 </p>
 
-{{-- ══ TITRE ══ --}}
-<p style="font-family:Arial,sans-serif;font-size:1.15rem;font-weight:800;color:#0f172a;margin:0 0 16px 0;line-height:1.35;">
+<h1 style="font-family:Arial,Helvetica,sans-serif;font-size:19px;font-weight:700;color:#0f172a;margin:0 0 16px 0;line-height:1.35;">
     {{ $titre }}
-</p>
+</h1>
 
-{{-- ══ CORPS DU MESSAGE ══ --}}
-<div style="background:#f8fafc;border-left:4px solid {{ $cfg['color'] }};border-radius:0 10px 10px 0;padding:16px 20px;margin:0 0 26px 0;">
-    <p style="font-family:Arial,sans-serif;font-size:.9rem;color:#334155;line-height:1.8;margin:0;white-space:pre-line;">{{ $corps }}</p>
-</div>
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color:#f8fafc;border:1px solid #e2e8f5;border-left:4px solid {{ $cfg['color'] }};border-radius:8px;margin:0 0 26px 0;">
+    <tr>
+        <td style="padding:16px 20px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#334155;line-height:1.75;white-space:pre-line;">{{ $corps }}</td>
+    </tr>
+</table>
 
-{{-- ══ BOUTON CTA ══ --}}
-@component('mail::button', ['url' => url('/'), 'color' => 'primary'])
-Accéder à BamaStages →
-@endcomponent
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 24px 0;">
+    <tr>
+        <td align="center">
+            <a href="{{ url('/') }}" target="_blank" style="display:inline-block;background-color:#1447e6;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;text-decoration:none;padding:13px 30px;border-radius:10px;">
+                Accéder à BamaStages →
+            </a>
+        </td>
+    </tr>
+</table>
 
-{{-- ══ DIVIDER ══ --}}
-<div style="border-top:1px solid #e2e8f0;margin:26px 0 20px;"></div>
-
-{{-- ══ SIGNATURE ══ --}}
-<p style="font-family:Arial,sans-serif;font-size:.85rem;color:#334155;margin:0 0 4px 0;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#334155;margin:0 0 4px 0;">
     Cordialement,
 </p>
-<p style="font-family:Arial,sans-serif;font-size:.88rem;font-weight:700;color:#0f172a;margin:0 0 14px 0;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;color:#0f172a;margin:0 0 20px 0;">
     {{ $sender }}<br>
     <span style="font-weight:400;color:#64748b;">Équipe BamaStages</span>
 </p>
 
-<p style="font-family:Arial,sans-serif;font-size:.73rem;color:#94a3b8;margin:0;line-height:1.6;">
-    Cet email a été envoyé par l'équipe administrative de BamaStages.<br>
-    <a href="mailto:bamastages2@gmail.com" style="color:#2563eb;text-decoration:none;">bamastages2@gmail.com</a>
-    &nbsp;·&nbsp;
-    <a href="{{ url('/') }}" style="color:#2563eb;text-decoration:none;">bamastages.ml</a>
-</p>
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-top:1px solid #e2e8f5;padding-top:18px;margin-top:8px;">
+    <tr>
+        <td align="center" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#94a3b8;line-height:1.6;">
+            Cet email a été envoyé par l'équipe administrative de BamaStages.<br>
+            <a href="mailto:assistant@bama-stages.danayaplus.com" style="color:#1447e6;text-decoration:none;">assistant@bama-stages.danayaplus.com</a>
+            &nbsp;·&nbsp;
+            <a href="{{ url('/') }}" style="color:#1447e6;text-decoration:none;">bama-stages.danayaplus.com</a>
+        </td>
+    </tr>
+</table>
 
 @endcomponent
