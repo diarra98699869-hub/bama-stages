@@ -137,6 +137,49 @@ $tabs = [
         </div>
 
         @elseif($activeTab === 'securite')
+        <div class="sp-card mb-4">
+            <div class="sp-card-header">
+                <h6 class="sp-card-title"><i class="bi bi-key-fill me-2" style="color:#dc2626"></i>Modifier mon mot de passe</h6>
+            </div>
+            <div class="sp-card-body">
+                @if (session('status') === 'password-updated')
+                    <div class="alert alert-success py-2 px-3 mb-3" style="font-size:.85rem;border-radius:10px">
+                        <i class="bi bi-check-circle-fill me-1"></i> Votre mot de passe a été mis à jour avec succès.
+                    </div>
+                @endif
+                <form method="POST" action="{{ route('password.update') }}" class="row g-3">
+                    @csrf
+                    @method('PUT')
+                    <div class="col-12">
+                        <label for="update_password_current_password" class="sp-form-label">Mot de passe actuel</label>
+                        <input id="update_password_current_password" name="current_password" type="password" class="sp-form-control" autocomplete="current-password" required>
+                        @error('current_password', 'updatePassword')
+                            <div class="text-danger mt-1" style="font-size:.78rem">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="col-md-6">
+                        <label for="update_password_password" class="sp-form-label">Nouveau mot de passe</label>
+                        <input id="update_password_password" name="password" type="password" class="sp-form-control" autocomplete="new-password" required>
+                        @error('password', 'updatePassword')
+                            <div class="text-danger mt-1" style="font-size:.78rem">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="col-md-6">
+                        <label for="update_password_password_confirmation" class="sp-form-label">Confirmer le nouveau mot de passe</label>
+                        <input id="update_password_password_confirmation" name="password_confirmation" type="password" class="sp-form-control" autocomplete="new-password" required>
+                        @error('password_confirmation', 'updatePassword')
+                            <div class="text-danger mt-1" style="font-size:.78rem">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="sp-btn sp-btn-red">
+                            <i class="bi bi-shield-check"></i> Mettre à jour le mot de passe
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
         <div class="sp-card">
             <div class="sp-card-header">
                 <h6 class="sp-card-title"><i class="bi bi-shield-lock-fill me-2" style="color:#dc2626"></i>Sécurité</h6>
