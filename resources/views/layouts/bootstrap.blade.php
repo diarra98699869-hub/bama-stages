@@ -407,7 +407,7 @@
         <div class="collapse navbar-collapse" id="navMenu">
             <ul class="navbar-nav mx-auto gap-1">
                 <li class="nav-item"><a class="nav-link active-link" href="{{ url('/') }}">Accueil</a></li>
-                <li class="nav-item"><a class="nav-link" href="#about">À propos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#why">À propos</a></li>
                 <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
                 <li class="nav-item"><a class="nav-link" href="#offres">Offres</a></li>
                 <li class="nav-item"><a class="nav-link" href="#temoignages">Témoignages</a></li>
@@ -426,7 +426,7 @@
 @yield('content')
 
 {{-- ═══════════════════════ FOOTER ═══════════════════════ --}}
-<footer id="site-footer" id="contact">
+<footer id="site-footer">
     <div class="container" style="padding-top:4rem;padding-bottom:1rem">
         <div class="row g-5">
 
@@ -460,7 +460,7 @@
                 <p class="ft-heading">Plateforme</p>
                 <ul class="ft-links">
                     <li><a href="{{ url('/') }}"><i class="bi bi-chevron-right" style="font-size:.65rem"></i>Accueil</a></li>
-                    <li><a href="#about"><i class="bi bi-chevron-right" style="font-size:.65rem"></i>À propos</a></li>
+                    <li><a href="#why"><i class="bi bi-chevron-right" style="font-size:.65rem"></i>À propos</a></li>
                     <li><a href="#services"><i class="bi bi-chevron-right" style="font-size:.65rem"></i>Nos services</a></li>
                     <li><a href="#offres"><i class="bi bi-chevron-right" style="font-size:.65rem"></i>Offres de stage</a></li>
                     <li><a href="#partenaires"><i class="bi bi-chevron-right" style="font-size:.65rem"></i>Partenaires</a></li>
