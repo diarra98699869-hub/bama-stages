@@ -205,20 +205,32 @@ class AdminController extends Controller
     {
         $this->requireAdmin();
 
-        $query = User::whereIn('role_user', ['Stagiaire', 'Entreprise'])->latest();
+        $query = User::whereIn('role_user', ['Stagiaire', 'Entreprise'])
+            ->withCount(['offres', 'candidatures'])
+            ->latest();
 
         if ($request->filled('q')) {
             $q = $request->q;
             $query->where(fn($b) => $b->where('name', 'like', "%$q%")
-                                       ->orWhere('email', 'like', "%$q%"));
+                                       ->orWhere('email', 'like', "%$q%")
+                                       ->orWhere('telephone', 'like', "%$q%")
+                                       ->orWhere('ville', 'like', "%$q%")
+                                       ->orWhere('secteur', 'like', "%$q%")
+                                       ->orWhere('universite', 'like', "%$q%"));
         }
-        if ($request->filled('role')) {
+        if ($request->filled('role') && in_array($request->role, ['Stagiaire', 'Entreprise'], true)) {
             $query->where('role_user', $request->role);
         }
 
         $users = $query->paginate(15)->withQueryString();
 
-        return view('admin.utilisateurs', compact('users'));
+        $roleCounts = [
+            'all'        => User::whereIn('role_user', ['Stagiaire', 'Entreprise'])->count(),
+            'Entreprise' => User::where('role_user', 'Entreprise')->count(),
+            'Stagiaire'  => User::where('role_user', 'Stagiaire')->count(),
+        ];
+
+        return view('admin.utilisateurs', compact('users', 'roleCounts'));
     }
 
     public function createUser(): \Illuminate\View\View
@@ -266,7 +278,7 @@ class AdminController extends Controller
     public function editUser(int $id): \Illuminate\View\View
     {
         $this->requireAdmin();
-        $user = User::findOrFail($id);
+        $user = User::withCount(['offres', 'candidatures'])->findOrFail($id);
         return view('admin.edit-user', compact('user'));
     }
 

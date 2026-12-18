@@ -32,6 +32,33 @@
     </a>
 </div>
 
+{{-- Onglets rapides par rôle --}}
+<div class="d-flex flex-wrap gap-2 mb-3" data-sp-animate>
+    @php
+    $curRole = request('role', '');
+    $quickTabs = [
+        ['',           'Tous',        $roleCounts['all'] ?? $users->total(),        'bi-people-fill',      '#1447e6'],
+        ['Entreprise', 'Entreprises', $roleCounts['Entreprise'] ?? 0,               'bi-building-fill',    '#f97316'],
+        ['Stagiaire',  'Stagiaires',  $roleCounts['Stagiaire'] ?? 0,                'bi-mortarboard-fill', '#9333ea'],
+    ];
+    @endphp
+    @foreach($quickTabs as [$val, $lbl, $cnt, $ico, $col])
+    @php $isAct = $curRole === $val; @endphp
+    <a href="{{ route('admin.utilisateurs', array_filter(['role' => $val, 'q' => request('q')])) }}"
+       style="display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .95rem;border-radius:99px;
+              font-size:.82rem;font-weight:700;text-decoration:none;transition:all .18s;
+              border:1.5px solid {{ $isAct ? $col : 'var(--a-border)' }};
+              background:{{ $isAct ? $col : 'var(--a-surface)' }};
+              color:{{ $isAct ? '#ffffff' : 'var(--a-text-mid)' }}">
+        <i class="bi {{ $ico }}"></i>
+        <span>{{ $lbl }}</span>
+        <span style="padding:.1rem .48rem;border-radius:99px;font-size:.72rem;
+                     background:{{ $isAct ? 'rgba(255,255,255,.22)' : 'var(--a-surface2)' }};
+                     color:{{ $isAct ? '#ffffff' : 'var(--a-text-soft)' }}">{{ $cnt }}</span>
+    </a>
+    @endforeach
+</div>
+
 {{-- Filtres --}}
 <div class="sp-card mb-4" data-sp-animate>
     <div class="sp-card-body">
@@ -43,7 +70,7 @@
                     <div class="adm-search-wrap">
                         <i class="bi bi-search adm-search-icon"></i>
                         <input type="text" name="q" value="{{ request('q') }}"
-                               placeholder="Nom, email…"
+                               placeholder="Nom, email, téléphone, ville, secteur…"
                                style="max-width:100%;border:1px solid #e2e8f0;
                                       border-radius:10px;font-size:.875rem;color:#334155;
                                       outline:none;width:100%;background:#fff;
@@ -58,7 +85,7 @@
                 <select name="role" class="sp-form-control" style="min-width:150px"
                         onchange="this.form.submit()">
                     <option value="">Tous les rôles</option>
-                    @foreach(['Stagiaire','Entreprise','Admin'] as $r)
+                    @foreach(['Entreprise','Stagiaire'] as $r)
                     <option value="{{ $r }}" {{ request('role') === $r ? 'selected' : '' }}>{{ $r }}</option>
                     @endforeach
                 </select>
@@ -81,10 +108,10 @@
         <table class="adm-table">
             <thead>
                 <tr>
-                    <th class="ps-4" style="width:40%">Utilisateur</th>
+                    <th class="ps-4" style="width:36%">Utilisateur / Coordonnées</th>
                     <th>Rôle</th>
+                    <th class="d-none d-lg-table-cell">Détails &amp; Activité</th>
                     <th class="d-none d-md-table-cell">Inscrit le</th>
-                    <th class="d-none d-lg-table-cell">CV</th>
                     <th class="text-end pe-4">Actions</th>
                 </tr>
             </thead>
@@ -108,6 +135,13 @@
                         <div>
                             <div style="font-weight:600;color:#0f172a;font-size:.875rem">{{ $u->name }}</div>
                             <div style="font-size:.75rem;color:#94a3b8">{{ $u->email }}</div>
+                            @if($u->telephone || $u->ville)
+                            <div style="font-size:.72rem;color:#64748b;margin-top:2px">
+                                @if($u->telephone)<i class="bi bi-telephone me-1"></i>{{ $u->telephone }}@endif
+                                @if($u->telephone && $u->ville) · @endif
+                                @if($u->ville)<i class="bi bi-geo-alt me-1"></i>{{ $u->ville }}@endif
+                            </div>
+                            @endif
                         </div>
                     </div>
                 </td>
@@ -118,18 +152,36 @@
                         <i class="bi {{ $ri }}"></i> {{ $u->role_user }}
                     </span>
                 </td>
+                <td class="d-none d-lg-table-cell">
+                    @if($u->role_user === 'Entreprise')
+                        <div class="d-flex flex-wrap gap-1 align-items-center">
+                            <span style="background:#eff6ff;color:#1447e6;font-size:.7rem;font-weight:700;padding:.2rem .6rem;border-radius:99px">
+                                <i class="bi bi-briefcase-fill me-1"></i>{{ $u->offres_count ?? 0 }} offre(s)
+                            </span>
+                            @if($u->secteur)
+                            <span style="background:#f1f5f9;color:#475569;font-size:.7rem;font-weight:600;padding:.2rem .6rem;border-radius:99px">
+                                {{ $u->secteur }}
+                            </span>
+                            @endif
+                        </div>
+                    @else
+                        <div class="d-flex flex-wrap gap-1 align-items-center">
+                            <span style="background:#fdf4ff;color:#9333ea;font-size:.7rem;font-weight:700;padding:.2rem .6rem;border-radius:99px">
+                                <i class="bi bi-send-fill me-1"></i>{{ $u->candidatures_count ?? 0 }} cand.
+                            </span>
+                            @if($u->cv_path)
+                            <span style="background:#dcfce7;color:#15803d;font-size:.7rem;font-weight:700;padding:.2rem .6rem;border-radius:99px">
+                                <i class="bi bi-file-earmark-check-fill me-1"></i>CV
+                            </span>
+                            @endif
+                            @if($u->universite)
+                            <span style="font-size:.7rem;color:#64748b">{{ \Illuminate\Support\Str::limit($u->universite, 24) }}</span>
+                            @endif
+                        </div>
+                    @endif
+                </td>
                 <td class="d-none d-md-table-cell" style="color:#94a3b8;font-size:.78rem">
                     {{ $u->created_at->format('d/m/Y') }}
-                </td>
-                <td class="d-none d-lg-table-cell">
-                    @if($u->cv_path)
-                    <span style="background:#dcfce7;color:#15803d;font-size:.7rem;font-weight:700;
-                                 padding:.2rem .65rem;border-radius:99px">
-                        <i class="bi bi-file-earmark-check-fill me-1"></i>CV
-                    </span>
-                    @else
-                    <span style="color:#94a3b8;font-size:.78rem">—</span>
-                    @endif
                 </td>
                 <td class="text-end pe-4">
                     <div class="d-flex justify-content-end gap-1 flex-wrap">

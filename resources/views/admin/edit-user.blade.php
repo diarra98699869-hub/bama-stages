@@ -144,15 +144,90 @@
                     </div>
                     <div style="display:flex;align-items:center;justify-content:space-between;
                                 padding:.75rem;background:var(--a-surface2);border-radius:10px">
+                        <span style="font-size:.8rem;color:var(--a-text-soft)">Statut du compte</span>
+                        @if($user->email_verified_at)
+                        <span style="background:#dcfce7;color:#15803d;font-size:.72rem;font-weight:700;padding:.2rem .65rem;border-radius:99px">
+                            <i class="bi bi-check-circle-fill me-1"></i>Actif / Vérifié
+                        </span>
+                        @else
+                        <span style="background:#fef3c7;color:#b45309;font-size:.72rem;font-weight:700;padding:.2rem .65rem;border-radius:99px">
+                            <i class="bi bi-clock-fill me-1"></i>Non vérifié / Inactif
+                        </span>
+                        @endif
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;
+                                padding:.75rem;background:var(--a-surface2);border-radius:10px">
                         <span style="font-size:.8rem;color:var(--a-text-soft)">Inscrit le</span>
                         <span style="font-size:.8rem;font-weight:600;color:var(--a-text-mid)">
                             {{ $user->created_at->format('d/m/Y à H:i') }}
                         </span>
                     </div>
+
+                    @if($user->role_user === 'Entreprise')
+                        <div style="border-top:1px solid var(--a-border);padding-top:.75rem;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--a-text-muted)">
+                            Fiche Entreprise
+                        </div>
+                        @foreach([
+                            ['Offres publiées', ($user->offres_count ?? 0) . ' offre(s)'],
+                            ['Secteur d\'activité', $user->secteur],
+                            ['Téléphone', $user->telephone],
+                            ['Ville', $user->ville],
+                            ['Adresse', $user->adresse],
+                            ['Effectif', $user->nb_employes],
+                        ] as [$kLabel, $kVal])
+                        @if(!empty($kVal))
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.65rem .75rem;background:var(--a-surface2);border-radius:10px">
+                            <span style="font-size:.78rem;color:var(--a-text-soft)">{{ $kLabel }}</span>
+                            <span style="font-size:.8rem;font-weight:600;color:var(--a-text);text-align:right">{{ $kVal }}</span>
+                        </div>
+                        @endif
+                        @endforeach
+                        @if($user->site_web)
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.65rem .75rem;background:var(--a-surface2);border-radius:10px">
+                            <span style="font-size:.78rem;color:var(--a-text-soft)">Site web</span>
+                            <a href="{{ $user->site_web }}" target="_blank" rel="noopener" style="font-size:.8rem;font-weight:600;color:#2563eb;word-break:break-all">
+                                {{ $user->site_web }} <i class="bi bi-box-arrow-up-right ms-1"></i>
+                            </a>
+                        </div>
+                        @endif
+                        @if($user->description)
+                        <div style="padding:.75rem;background:var(--a-surface2);border-radius:10px">
+                            <div style="font-size:.75rem;font-weight:700;color:var(--a-text-soft);margin-bottom:.35rem">Description</div>
+                            <div style="font-size:.8rem;color:var(--a-text-mid);line-height:1.55">{{ $user->description }}</div>
+                        </div>
+                        @endif
+                    @elseif($user->role_user === 'Stagiaire')
+                        <div style="border-top:1px solid var(--a-border);padding-top:.75rem;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--a-text-muted)">
+                            Fiche Stagiaire
+                        </div>
+                        @foreach([
+                            ['Candidatures', ($user->candidatures_count ?? 0) . ' envoyée(s)'],
+                            ['Téléphone', $user->telephone],
+                            ['Ville', $user->ville],
+                            ['Université', $user->universite],
+                            ['Filière', $user->filiere],
+                            ['Niveau', $user->niveau],
+                            ['Disponibilité', $user->disponibilite],
+                        ] as [$kLabel, $kVal])
+                        @if(!empty($kVal))
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.65rem .75rem;background:var(--a-surface2);border-radius:10px">
+                            <span style="font-size:.78rem;color:var(--a-text-soft)">{{ $kLabel }}</span>
+                            <span style="font-size:.8rem;font-weight:600;color:var(--a-text);text-align:right">{{ $kVal }}</span>
+                        </div>
+                        @endif
+                        @endforeach
+                        @if($user->competences)
+                        <div style="padding:.75rem;background:var(--a-surface2);border-radius:10px">
+                            <div style="font-size:.75rem;font-weight:700;color:var(--a-text-soft);margin-bottom:.35rem">Compétences</div>
+                            <div style="font-size:.8rem;color:var(--a-text-mid);line-height:1.5">{{ $user->competences }}</div>
+                        </div>
+                        @endif
+                    @endif
+
                     @if($user->cv_path)
                     <div style="display:flex;align-items:center;justify-content:space-between;
                                 padding:.75rem;background:var(--a-green-lt);border-radius:10px">
-                        <span style="font-size:.8rem;color:var(--a-green)">
+                        <span style="font-size:.8rem;color:var(--a-green);font-weight:600">
                             <i class="bi bi-file-earmark-check-fill me-1"></i>CV importé
                         </span>
                     </div>
