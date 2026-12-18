@@ -495,10 +495,96 @@
         .bs-mobile-nav a.active { color: #f43f5e }
     }
 
-    /* ── Dark mode scrollbar ── */
+    /* ── Dark mode scrollbar & Comprehensive Dark Mode Contrast Fixes ── */
     [data-theme="dark"] ::-webkit-scrollbar { width: 6px; height: 6px }
     [data-theme="dark"] ::-webkit-scrollbar-track { background: var(--a-sidebar-bg) }
     [data-theme="dark"] ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px }
+
+    /* Fix hardcoded light-mode inline colors across ALL admin views in dark mode */
+    [data-theme="dark"] .adm-page h1,
+    [data-theme="dark"] .adm-page h2,
+    [data-theme="dark"] .adm-page h3,
+    [data-theme="dark"] .adm-page h4,
+    [data-theme="dark"] .adm-page h5,
+    [data-theme="dark"] .adm-page h6 {
+        color: #f1f5f9 !important;
+    }
+    [data-theme="dark"] .adm-page [style*="color:#0f172a"],
+    [data-theme="dark"] .adm-page [style*="color: #0f172a"],
+    [data-theme="dark"] .adm-page [style*="color:#1e293b"],
+    [data-theme="dark"] .adm-page [style*="color: #1e293b"],
+    [data-theme="dark"] .adm-page [style*="color:#334155"],
+    [data-theme="dark"] .adm-page [style*="color: #334155"] {
+        color: #f1f5f9 !important;
+    }
+    [data-theme="dark"] .adm-page [style*="color:#475569"],
+    [data-theme="dark"] .adm-page [style*="color: #475569"],
+    [data-theme="dark"] .adm-page [style*="color:#64748b"],
+    [data-theme="dark"] .adm-page [style*="color: #64748b"] {
+        color: #94a3b8 !important;
+    }
+    [data-theme="dark"] .adm-page [style*="background:#fff"],
+    [data-theme="dark"] .adm-page [style*="background: #fff"],
+    [data-theme="dark"] .adm-page [style*="background:#ffffff"],
+    [data-theme="dark"] .adm-page [style*="background: #ffffff"],
+    [data-theme="dark"] .adm-page [style*="background:#f8fafc"],
+    [data-theme="dark"] .adm-page [style*="background: #f8fafc"],
+    [data-theme="dark"] .adm-page [style*="background:#f1f5f9"],
+    [data-theme="dark"] .adm-page [style*="background: #f1f5f9"] {
+        background: var(--a-surface2) !important;
+        color: #e2e8f0 !important;
+        border-color: var(--a-border2) !important;
+    }
+    [data-theme="dark"] .adm-page [style*="border-bottom:1px solid #f1f5f9"],
+    [data-theme="dark"] .adm-page [style*="border-bottom: 1px solid #f1f5f9"],
+    [data-theme="dark"] .adm-page [style*="border-top:1px solid #f1f5f9"],
+    [data-theme="dark"] .adm-page [style*="border:1px solid #e2e8f5"],
+    [data-theme="dark"] .adm-page [style*="border: 1px solid #e2e8f5"],
+    [data-theme="dark"] .adm-page [style*="border:1px solid #e2e8f0"],
+    [data-theme="dark"] .adm-page [style*="border-color:#e2e8f5"] {
+        border-color: var(--a-border) !important;
+    }
+    [data-theme="dark"] .adm-page .table {
+        --bs-table-bg: transparent;
+        --bs-table-color: #cbd5e1;
+        --bs-table-border-color: #1e293b;
+        --bs-table-hover-bg: rgba(255,255,255,.03);
+        color: #cbd5e1 !important;
+    }
+    [data-theme="dark"] .adm-page .page-link {
+        background: var(--a-surface2);
+        border-color: var(--a-border2);
+        color: #e2e8f0;
+    }
+    [data-theme="dark"] .adm-page .page-item.active .page-link {
+        background: var(--a-red);
+        border-color: var(--a-red);
+        color: #fff;
+    }
+    [data-theme="dark"] .adm-page .page-item.disabled .page-link {
+        background: var(--a-surface);
+        color: #475569;
+    }
+    [data-theme="dark"] .adm-page .form-control,
+    [data-theme="dark"] .adm-page .form-select,
+    [data-theme="dark"] .adm-page select option {
+        background-color: var(--a-surface2) !important;
+        border-color: var(--a-border2) !important;
+        color: #f1f5f9 !important;
+    }
+    [data-theme="dark"] .modal-content,
+    [data-theme="dark"] .dropdown-menu {
+        background: var(--a-surface) !important;
+        border-color: var(--a-border2) !important;
+        color: #f1f5f9 !important;
+    }
+    [data-theme="dark"] .dropdown-item {
+        color: #cbd5e1 !important;
+    }
+    [data-theme="dark"] .dropdown-item:hover {
+        background: var(--a-surface2) !important;
+        color: #fff !important;
+    }
 
     /* ════════════════════════════════════════════════════════════
        COUCHE DE COMPATIBILITÉ — Alias des anciennes classes SP

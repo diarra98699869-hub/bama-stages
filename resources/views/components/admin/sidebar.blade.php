@@ -31,9 +31,9 @@
             {{-- Logo mark --}}
             <img src="{{ asset('favicon.png') }}" 
                  alt="BamaStages" 
-                 style="width:34px;height:34px;flex-shrink:0;border-radius:9px;
-                        object-fit:contain;padding:2px;background:linear-gradient(135deg,#e11d48,#f43f5e);
-                        box-shadow:0 4px 12px rgba(225,29,72,.4)">
+                 style="width:36px;height:36px;flex-shrink:0;border-radius:9px;
+                        object-fit:cover;display:block;
+                        box-shadow:0 4px 12px rgba(0,0,0,.35)">
 
             <div style="min-width:0">
                 <div style="font-weight:800;font-size:.95rem;color:#f1f5f9;
@@ -100,14 +100,14 @@
 
         $menu = [
             'Vue d\'ensemble' => [
-                ['admin.dashboard',    'bi-squares-fill',      'Tableau de bord', false],
+                ['admin.dashboard',    'bi-grid-1x2-fill',     'Tableau de bord', false],
                 ['admin.statistiques', 'bi-graph-up-arrow',    'Statistiques',    false],
             ],
             'Gestion' => [
                 ['admin.utilisateurs', 'bi-people-fill',       'Utilisateurs',    false],
                 ['admin.offres',       'bi-briefcase-fill',    'Offres de stage', false],
                 ['admin.candidatures', 'bi-send-fill',         'Candidatures',    false],
-                ['admin.demandes',     'bi-shield-person-fill','Demandes admin',
+                ['admin.demandes',     'bi-shield-check',      'Demandes admin',
                     Auth::user()->isSuperAdmin()
                         ? \App\Models\User::where('role_user','Admin')->where('admin_status','pending')->count()
                         : null
