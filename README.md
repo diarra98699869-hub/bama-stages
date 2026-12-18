@@ -1,67 +1,156 @@
-# BamaStages — Plateforme de Gestion de Stages au Mali
+<div align="center">
 
-**BamaStages** est une plateforme web développée avec **Laravel 12** qui met en relation les étudiants/stagiaires et les entreprises de référence au Mali (Bamako et régions).
+<img src="public/favicon.png" alt="Logo BamaStages" width="96" height="96" style="border-radius: 20px;" />
 
-- **Site en ligne :** https://bama-stages.danayaplus.com
+# BamaStages
 
----
+### Plateforme digitale de mise en relation Stages & Entreprises au Mali
 
-## Espaces disponibles
+[![Production](https://img.shields.io/badge/Production-bama--stages.danayaplus.com-1447e6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://bama-stages.danayaplus.com)
+[![Laravel](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com)
+[![Responsive](https://img.shields.io/badge/Mobile-Ultra_Responsive-16a34a?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://bama-stages.danayaplus.com)
 
-- **Espace Stagiaire :** recherche et sauvegarde d'offres de stage, dépôt de candidatures (CV / lettre), suivi des entretiens, messagerie et gestion du profil.
-- **Espace Entreprise :** publication et gestion des offres de stage, suivi des candidatures reçues, planification d'entretiens, messagerie et notifications.
-- **Espace Administration & Super Administrateur :** tableau de bord analytique, validation des demandes d'administrateurs, gestion des utilisateurs, offres, candidatures, journal d'activité, mode nuit et paramètres de sécurité.
+<p align="center">
+  <a href="#-présentation-du-projet">Présentation</a> •
+  <a href="#-architecture--stack-technique">Stack Technique</a> •
+  <a href="#-espaces--fonctionnalités">Fonctionnalités</a> •
+  <a href="#-améliorations--optimisations-majeures">Améliorations</a> •
+  <a href="#-installation--déploiement">Installation</a>
+</p>
 
----
-
-## Journal des améliorations et corrections récentes
-
-### 1. Déploiement & Stabilité technique
-- Préparation complète pour l'hébergement en production cPanel (`.htaccess`, `.cpanel.yml`, assets Vite compilés dans `public/build`).
-- Correction de l'encodage UTF-16 LE → UTF-8 du modèle `Candidature.php` et correction des caractères accentués.
-- Nettoyage de la racine du projet et configuration de l'envoi d'emails SMTP synchrone.
-
-### 2. Données de démonstration (Soutenance)
-- Ajout du seeder `database/seeders/DemoSoutenanceSeeder.php` avec des données réalistes de Bamako :
-  - **4 entreprises** (Orange Mali SA, TechMali Solutions, BDM-SA Mali, Moov Africa Malitel)
-  - **5 stagiaires**, **8 offres de stage**, **10 candidatures** (acceptées, en attente, refusées), **3 entretiens programmés**, messages et notifications.
-
-### 3. Ultra-responsivité Smartphone & Corrections UX
-- Ajout d'une **barre de navigation mobile fixe en bas d'écran** dans les 3 espaces (Admin, Entreprise, Stagiaire).
-- Champs de saisie optimisés mobile (`16px`, hauteur `48px`) pour éviter le zoom automatique sur iOS et Android.
-- Correction du blocage de défilement (`overflow: hidden`) sur la page de connexion mobile.
-- Correction du bouton de fermeture inversé et des badges dans le menu latéral Admin mobile.
-- Correction des liens **« À propos »** (redirigés vers `#why`) et suppression d'un attribut `id` dupliqué sur le pied de page.
-
-### 4. Identité visuelle, Logos partenaires & Design classique professionnel
-- Intégration des **7 logos officiels** de partenaires au Mali (`Orange Mali`, `Bramali`, `Moov Africa / Sotelma`, `BMS`, `EDM-SA`, `Afribone`, `UNICEF`) dans la bande de confiance, la section Partenaires et les cartes d'offres récentes sur l'accueil.
-- Refonte des pages d'authentification (**Connexion**, **Inscription**, **Vérification Email**) selon une charte graphique classique, claire et professionnelle (`#f4f7ff`, cartes blanches, bleu `#1447e6`, logo officiel BamaStages).
-- Suppression du double cadre bleu autour du logo `favicon.png` dans tous les layouts, menus latéraux et pages d'authentification.
-
-### 5. Sécurité & Vérification d'email anti-bots
-- Activation de la **vérification d'email obligatoire** (`MustVerifyEmail`) pour tout nouveau compte créé afin de bloquer les bots et fausses inscriptions.
-- Envoi immédiat de l'email de vérification à l'inscription et compteur anti-spam de 60 secondes sur le bouton de renvoi.
-
-### 6. Pouvoirs du Super Administrateur & Mots de passe
-- **Impersonation (« Se connecter en tant que »)** : le Super Admin peut prendre la main sur n'importe quel compte (Stagiaire, Entreprise ou Admin) avec un bandeau fixe permettant de revenir en un clic à son compte Super Admin.
-- **Activation / Désactivation** d'un compte en un clic depuis la liste des utilisateurs.
-- **Modification directe du mot de passe** d'un utilisateur dans la fiche Admin + **réinitialisation avec envoi réel par email**.
-- **Changement de mot de passe personnel** disponible dans les paramètres de sécurité du compte Admin (en plus des espaces Stagiaire et Entreprise).
-
-### 7. Mode Nuit & Icônes Admin
-- Correction complète du **contraste en mode nuit** sur toutes les pages de gestion Admin (titres, textes, tableaux, formulaires, modales, journal d'activité).
-- Remplacement des icônes Bootstrap manquantes dans le menu latéral Admin (*Tableau de bord* et *Demandes admin*).
+</div>
 
 ---
 
-## Installation locale
+## 🎯 Présentation du projet
+
+**BamaStages** est une plateforme web professionnelle conçue pour fluidifier, centraliser et digitaliser le recrutement de stagiaires au **Mali** (Bamako et régions).  
+Elle offre une expérience fluide sur ordinateur comme sur smartphone, réunissant en un seul écosystème les **étudiants/stagiaires**, les **entreprises partenaires** et l'**équipe d'administration**.
+
+- **URL de production :** [https://bama-stages.danayaplus.com](https://bama-stages.danayaplus.com)
+- **Public cible :** Étudiants, jeunes diplômés, DRH / recruteurs d'entreprises maliennes et administrateurs de la plateforme.
+
+---
+
+## 🏗️ Architecture & Stack Technique
+
+| Couche | Technologies utilisées |
+| :--- | :--- |
+| **Backend** | Laravel 12 (PHP 8.2+), Architecture MVC, Eloquent ORM, Policies & Middlewares |
+| **Frontend** | Blade, Bootstrap 5, Bootstrap Icons, Vite, CSS moderne responsive (`100dvh`, Mobile-First) |
+| **Base de données** | MySQL (production cPanel) / SQLite (développement local) |
+| **Authentification & Sécurité** | Laravel Breeze, Vérification d'email obligatoire (`MustVerifyEmail`), Protection CSRF, Hachage Bcrypt |
+| **Emails & Notifications** | SMTP SSL/TLS sécurisé (port 465), notifications synchrones instantanées & notifications in-app |
+| **Déploiement** | cPanel / o2switch (`.cpanel.yml`, `.htaccess`, assets Vite précompilés dans `public/build`) |
+
+```mermaid
+flowchart LR
+    A[Visiteur / Candidat] -->|Inscription + Vérification Email| B[Espace Stagiaire]
+    A -->|Inscription + Vérification Email| C[Espace Entreprise]
+    B -->|Postule & Sauvegarde| D[(Offres & Candidatures)]
+    C -->|Publie Offres & Planifie Entretiens| D
+    E[Super Administrateur] -->|Supervision, Impersonation & Sécurité| B
+    E -->|Modération & Validation Comptes| C
+    E -->|Analytiques & Journal d'activité| D
+```
+
+---
+
+## 👥 Espaces & Fonctionnalités
+
+| Fonctionnalité | 🎓 Stagiaire | 🏢 Entreprise | 🛡️ Admin | 👑 Super Admin |
+| :--- | :---: | :---: | :---: | :---: |
+| Consultation & recherche avancée d'offres | ✅ | ✅ | ✅ | ✅ |
+| Sauvegarde d'offres favorites | ✅ | — | — | — |
+| Dépôt de candidatures (CV, lettre, statut) | ✅ | — | — | — |
+| Publication, édition & gestion des offres | — | ✅ | ✅ | ✅ |
+| Traitement des candidatures & entretiens | ✅ (suivi) | ✅ (gestion) | ✅ | ✅ |
+| Messagerie intégrée & notifications | ✅ | ✅ | ✅ | ✅ |
+| Tableau de bord analytique & statistiques | ✅ | ✅ | ✅ | ✅ |
+| Changement de mot de passe personnel | ✅ | ✅ | ✅ | ✅ |
+| Mode Nuit complet (haute lisibilité) | — | — | ✅ | ✅ |
+| Validation des demandes d'administrateurs | — | — | — | ✅ |
+| Impersonation (*Se connecter en tant que*) | — | — | — | ✅ |
+| Activation / Désactivation de comptes en 1 clic | — | — | — | ✅ |
+| Modification directe & réinitialisation email MDP | — | — | — | ✅ |
+
+---
+
+## 🚀 Améliorations & Optimisations majeures
+
+Toutes les améliorations ci-dessous ont été réalisées **dans le strict respect de la logique métier d'origine** :
+
+### 1. 🎨 Design classique professionnel & Identité visuelle
+- **Logos officiels des partenaires maliens** intégrés dans la bande de confiance, la section *Partenaires* et les cartes d'offres récentes sur l'accueil : **Orange Mali**, **Bramali**, **Moov Africa / Sotelma**, **BMS**, **EDM-SA**, **Afribone** et **UNICEF**.
+- **Refonte harmonisée de tout le parcours d'authentification** (`Connexion`, `Inscription`, `Vérification Email`) selon une charte graphique classique, claire et corporate (`#f4f7ff`, cartes blanches épurées, bleu royal `#1447e6`, logo officiel BamaStages).
+- **Nettoyage visuel global** : suppression du double cadre bleu autour du logo `favicon.png` dans tous les menus latéraux, pages d'authentification et pied de page.
+
+### 2. 📱 Ultra-responsivité Smartphone & Expérience Mobile
+- **Barre de navigation fixe en bas d'écran** dédiée aux smartphones dans les 3 espaces (**Stagiaire**, **Entreprise**, **Administration**).
+- **Champs de formulaire optimisés mobile** (`16px`, hauteur `48px`) pour empêcher le zoom automatique intempestif sur iOS et Android.
+- **Corrections UX critiques** : déblocage du scroll mobile sur la page de connexion, correction du bouton de fermeture inversé et des badges sur le menu latéral Admin mobile, correction des liens *« À propos »* (`#why`) et suppression d'un `id` dupliqué dans le footer.
+
+### 3. 🔐 Sécurité renforcée & Vérification Email Anti-Bots
+- **Vérification d'email obligatoire (`MustVerifyEmail`)** pour toute nouvelle inscription afin d'empêcher les faux comptes et bots malveillants.
+- **Envoi synchrone immédiat** de l'email de confirmation via SMTP sécurisé, avec bouton de renvoi muni d'un compteur anti-spam de 60 secondes.
+
+### 4. 👑 Pouvoirs complets du Super Administrateur
+- **Impersonation sécurisée** : connexion instantanée sur le compte de n'importe quel utilisateur (Stagiaire, Entreprise ou Admin) avec bandeau rouge persistant permettant de revenir en un clic à la session Super Admin.
+- **Contrôle total des comptes** : activation/désactivation instantanée, modification directe du mot de passe dans la fiche utilisateur, et réinitialisation avec envoi réel par email.
+- **Autonomie sécurité** : formulaire de changement de mot de passe personnel ajouté dans les *Paramètres de sécurité* de l'espace Admin.
+
+### 5. 🌙 Mode Nuit & Finitions Interface Admin
+- **Refonte complète du contraste en Mode Nuit** sur l'ensemble des vues d'administration (titres, cartes, tableaux, formulaires, modales, journal d'activité).
+- **Correction des icônes Bootstrap** manquantes dans le menu latéral (*Tableau de bord* et *Demandes admin*).
+
+### 6. 📊 Jeu de données réaliste pour démonstration & soutenance
+- Création du seeder `DemoSoutenanceSeeder` injectant un écosystème complet de démonstration à Bamako : **4 entreprises**, **5 stagiaires**, **8 offres de stage**, **10 candidatures** (acceptées, en attente, refusées), **3 entretiens programmés**, échanges de messages et notifications.
+
+### 7. ⚙️ Industrialisation & Déploiement Production
+- Correction de l'encodage UTF-16 LE → UTF-8 du modèle `Candidature.php` et élimination des caractères accentués corrompus.
+- Préparation complète au déploiement cPanel (`.htaccess`, `.cpanel.yml`, assets Vite précompilés).
+
+---
+
+## 💻 Installation & Déploiement
+
+### Installation en local
 
 ```bash
+# 1. Cloner le dépôt
+git clone https://github.com/mbalama-lgtm/Bama-Stages.git
+cd Bama-Stages
+
+# 2. Installer les dépendances PHP
 composer install
+
+# 3. Configurer l'environnement
 cp .env.example .env
 php artisan key:generate
+
+# 4. Créer le lien de stockage, migrer et injecter les données de démonstration
 php artisan storage:link
 php artisan migrate --seed
 php artisan db:seed --class=DemoSoutenanceSeeder
+
+# 5. Lancer le serveur local
 php artisan serve
 ```
+
+### Mise à jour en production (cPanel)
+
+```bash
+cd /home/vuxe8870/bama-stages.danayaplus.com
+git pull origin main
+php artisan migrate --force
+php artisan optimize:clear
+php artisan optimize
+```
+
+---
+
+## 📄 Licence
+
+Projet développé dans un cadre académique et professionnel — **BamaStages Mali** © 2026. Tous droits réservés.
