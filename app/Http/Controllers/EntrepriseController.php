@@ -148,6 +148,7 @@ class EntrepriseController extends Controller
         abort_if($offre->entreprise_id !== Auth::id(), 403);
 
         Candidature::where('offre_id', $id)->delete();
+        \App\Models\OffreSauvegardee::where('offre_id', $id)->delete();
 
         if ($offre->affiche_path) {
             \Storage::disk('public')->delete($offre->affiche_path);
@@ -205,6 +206,18 @@ class EntrepriseController extends Controller
                 'read'           => false,
             ]);
         }
+
+        try {
+            \App\Models\Notification::create([
+                'user_id' => $c->stagiaire_id,
+                'type'    => 'success',
+                'title'   => 'Candidature acceptée !',
+                'message' => 'Félicitations ! Votre candidature pour « ' . ($c->offre->titre_offre ?? 'le stage') . ' » chez ' . Auth::user()->name . ' a été acceptée.',
+                'read'    => false,
+            ]);
+        } catch (\Throwable $e) {
+            // Non bloquant
+        }
         
         return back()->with('success', 'Candidature acceptée !');
     }
@@ -215,6 +228,19 @@ class EntrepriseController extends Controller
         $c = Candidature::with('offre')->findOrFail($id);
         abort_if($c->offre->entreprise_id !== Auth::id(), 403);
         $c->update(['statut_cand' => 'rejetee']);
+
+        try {
+            \App\Models\Notification::create([
+                'user_id' => $c->stagiaire_id,
+                'type'    => 'warning',
+                'title'   => 'Mise à jour de candidature',
+                'message' => 'Votre candidature pour « ' . ($c->offre->titre_offre ?? 'le stage') . ' » chez ' . Auth::user()->name . ' n\'a pas été retenue.',
+                'read'    => false,
+            ]);
+        } catch (\Throwable $e) {
+            // Non bloquant
+        }
+
         return back()->with('success', 'Candidature refusée.');
     }
 

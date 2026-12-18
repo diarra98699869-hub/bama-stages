@@ -35,9 +35,8 @@ class StagiaireController extends Controller
             ->take(5)
             ->get();
 
-        // Offres récentes à explorer : uniquement celles publiées depuis l'inscription
+        // Offres récentes à explorer (toutes les offres publiées, les plus récentes en premier)
         $offresRecentes = Offre::with('entreprise:id,name')
-            ->where('created_at', '>=', $user->created_at)
             ->latest()
             ->take(4)
             ->get();
@@ -164,12 +163,8 @@ class StagiaireController extends Controller
     // ─── RECHERCHE ─────────────────────────────────────────────────────────────
     public function recherche(Request $request)
     {
-        // Un stagiaire ne voit que les offres publiées depuis son inscription
-        $inscritLe = Auth::user()->created_at;
-
-        $query = Offre::with('entreprise:id,name')
-            ->where('created_at', '>=', $inscritLe)
-            ->latest();
+        // Tous les stagiaires (y compris les nouveaux inscrits) voient toutes les offres disponibles
+        $query = Offre::with('entreprise:id,name')->latest();
 
         if ($request->filled('q')) {
             $q = $request->q;
@@ -183,6 +178,27 @@ class StagiaireController extends Controller
             $query->whereHas('entreprise', function ($b) use ($request) {
                 $b->where('name', 'like', "%{$request->entreprise}%");
             });
+        }
+
+        foreach (['domaine', 'ville', 'duree'] as $filter) {
+            if ($request->filled($filter)) {
+                $val = $request->input($filter);
+                $query->where(function ($builder) use ($val) {
+                    $builder->where('titre_offre', 'like', "%{$val}%")
+                            ->orWhere('desc_offre', 'like', "%{$val}%");
+                });
+            }
+        }
+
+        if ($request->filled('type') && is_array($request->type)) {
+            $types = array_filter($request->type);
+            if (!empty($types)) {
+                $query->where(function ($builder) use ($types) {
+                    foreach ($types as $t) {
+                        $builder->orWhere('desc_offre', 'like', "%{$t}%");
+                    }
+                });
+            }
         }
 
         $offres = $query->paginate(9)->withQueryString();
@@ -202,12 +218,17 @@ class StagiaireController extends Controller
     }
 
     // ─── MES CANDIDATURES ──────────────────────────────────────────────────────
-    public function candidatures()
+    public function candidatures(Request $request)
     {
-        $candidatures = Candidature::with('offre.entreprise')
+        $query = Candidature::with('offre.entreprise')
             ->where('stagiaire_id', Auth::id())
-            ->latest()
-            ->paginate(10);
+            ->latest();
+
+        if ($request->filled('statut') && in_array($request->statut, ['en_attente', 'acceptee', 'rejetee'], true)) {
+            $query->where('statut_cand', $request->statut);
+        }
+
+        $candidatures = $query->paginate(10)->withQueryString();
 
         return view('stagiaire.candidatures', compact('candidatures'));
     }
@@ -230,8 +251,22 @@ class StagiaireController extends Controller
             Candidature::create([
                 'stagiaire_id' => Auth::id(),
                 'offre_id'     => $offreId,
-                'statut_cand'  => 'en_attente',  // NOTE: Utiliser enum si possible
+                'statut_cand'  => 'en_attente',
             ]);
+
+            if ($offre->entreprise_id) {
+                try {
+                    \App\Models\Notification::create([
+                        'user_id' => $offre->entreprise_id,
+                        'type'    => 'info',
+                        'title'   => 'Nouvelle candidature reçue',
+                        'message' => Auth::user()->name . ' a postulé à votre offre « ' . $offre->titre_offre . ' ».',
+                        'read'    => false,
+                    ]);
+                } catch (\Throwable $e) {
+                    // Ne jamais bloquer la candidature si la notification échoue
+                }
+            }
         } catch (\Exception $e) {
             // Unique constraint violation ou autre erreur
             return back()->with('warning', 'Erreur lors de l\'envoi de la candidature. Veuillez réessayer.');

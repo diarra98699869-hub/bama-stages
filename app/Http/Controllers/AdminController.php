@@ -251,11 +251,12 @@ class AdminController extends Controller
         }
 
         User::create([
-            'name'         => $request->name,
-            'email'        => $request->email,
-            'role_user'    => $request->role_user,
-            'admin_status' => $adminStatus,
-            'password'     => Hash::make($request->password),
+            'name'              => $request->name,
+            'email'             => $request->email,
+            'email_verified_at' => now(),
+            'role_user'         => $request->role_user,
+            'admin_status'      => $adminStatus,
+            'password'          => Hash::make($request->password),
         ]);
 
         return redirect()->route('admin.utilisateurs')
@@ -457,6 +458,7 @@ class AdminController extends Controller
 
         $offre = Offre::findOrFail($id);
         Candidature::where('offre_id', $id)->delete();
+        \App\Models\OffreSauvegardee::where('offre_id', $id)->delete();
 
         if ($offre->affiche_path) {
             \Storage::disk('public')->delete($offre->affiche_path);
