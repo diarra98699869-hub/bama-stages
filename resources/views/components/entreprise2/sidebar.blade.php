@@ -30,9 +30,16 @@
     {{-- Mini profil --}}
     <div class="px-3 px-lg-4 py-3 d-flex align-items-center gap-3 flex-shrink-0"
          style="background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.07)">
+        @php $entLogo = Auth::user()?->partnerLogoUrl(); @endphp
+        @if($entLogo)
+        <div class="s-avatar-sm" style="background:#ffffff;padding:3px;border-radius:10px;overflow:hidden">
+            <img src="{{ $entLogo }}" alt="{{ Auth::user()->name ?? 'Entreprise' }}" style="width:100%;height:100%;object-fit:contain">
+        </div>
+        @else
         <div class="s-avatar-sm" style="background:linear-gradient(135deg,#f97316,#fb923c)">
             {{ strtoupper(substr(Auth::user()->name ?? 'E', 0, 2)) }}
         </div>
+        @endif
         <div style="min-width:0">
             <div style="font-weight:700;font-size:.88rem;color:#f1f5f9;
                         white-space:nowrap;overflow:hidden;text-overflow:ellipsis">

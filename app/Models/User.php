@@ -140,4 +140,31 @@ class User extends Authenticatable implements MustVerifyEmail
         }
         return $this->isSuperAdmin() || $this->isApprovedAdmin();
     }
+
+    /**
+     * Retourne l'URL du logo officiel si l'utilisateur correspond à une entreprise partenaire.
+     */
+    public function partnerLogoUrl(): ?string
+    {
+        $name = mb_strtolower($this->name ?? '');
+        $map = [
+            'orange'   => 'images/partners/orange.jpg',
+            'malitel'  => 'images/partners/sotelma.jpg',
+            'sotelma'  => 'images/partners/sotelma.jpg',
+            'moov'     => 'images/partners/sotelma.jpg',
+            'bms'      => 'images/partners/bms.png',
+            'edm'      => 'images/partners/edm.jpg',
+            'bramali'  => 'images/partners/bramali.jpg',
+            'afribone' => 'images/partners/afribone.png',
+            'unicef'   => 'images/partners/unicef.png',
+        ];
+
+        foreach ($map as $needle => $path) {
+            if (str_contains($name, $needle)) {
+                return asset($path);
+            }
+        }
+
+        return null;
+    }
 }

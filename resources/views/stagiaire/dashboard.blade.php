@@ -264,7 +264,7 @@
                     Aucune offre disponible pour l'instant.
                 </p>
             @else
-            <div class="row g-3">
+            <div class="row g-3 offre-grid-2">
                 @php
                 $palettes = [
                     ['#1447e6','#eff6ff'], ['#16a34a','#dcfce7'],
@@ -272,28 +272,37 @@
                 ];
                 @endphp
                 @foreach($offresRecentes as $idx => $offre)
-                @php [$ic, $bg] = $palettes[$idx % count($palettes)]; @endphp
-                <div class="col-sm-6 col-xl-3">
+                @php
+                    [$ic, $bg] = $palettes[$idx % count($palettes)];
+                    $partnerLogo = $offre->entreprise?->partnerLogoUrl();
+                @endphp
+                <div class="col-6 col-xl-3">
                     <div class="offre-search-card">
-                        <div class="d-flex align-items-start gap-3 mb-2">
+                        <div class="d-flex align-items-start gap-2 gap-md-3 mb-2">
+                            @if($partnerLogo)
+                            <div class="offre-logo" style="background:#ffffff;border:1px solid #e2e8f5;padding:4px;overflow:hidden">
+                                <img src="{{ $partnerLogo }}" alt="{{ $offre->entreprise->name ?? 'Entreprise' }}" style="width:100%;height:100%;object-fit:contain">
+                            </div>
+                            @else
                             <div class="offre-logo" style="background:{{ $ic }}">
                                 {{ strtoupper(substr($offre->entreprise->name ?? 'E', 0, 2)) }}
                             </div>
-                            <div style="min-width:0">
-                                <div style="font-weight:700;font-size:.88rem;color:#0f172a;
+                            @endif
+                            <div style="min-width:0;flex:1">
+                                <div class="offre-title-clamp" style="font-weight:700;font-size:.88rem;color:#0f172a;
                                             white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
                                     {{ $offre->titre_offre }}
                                 </div>
-                                <div style="font-size:.75rem;color:#64748b">
+                                <div class="offre-company-name" style="font-size:.75rem;color:#64748b">
                                     {{ $offre->entreprise->name ?? '—' }}
                                 </div>
                             </div>
                         </div>
-                        <p style="font-size:.8rem;color:#64748b;line-height:1.65;
+                        <p class="offre-desc-clamp" style="font-size:.8rem;color:#64748b;line-height:1.65;
                                   margin-bottom:.85rem;flex:1">
                             {{ Str::limit($offre->desc_offre, 80) }}
                         </p>
-                        <div class="d-flex gap-1 flex-wrap mb-3">
+                        <div class="d-flex gap-1 flex-wrap mb-3 offre-tags-row">
                             <span class="offre-tag" style="background:#f1f5f9;color:#64748b">
                                 <i class="bi bi-geo-alt"></i> Bamako
                             </span>
@@ -302,7 +311,7 @@
                                 {{ $offre->created_at->diffForHumans() }}
                             </span>
                         </div>
-                        <div class="d-flex gap-2 mt-auto">
+                        <div class="d-flex gap-2 mt-auto offre-actions-row">
                             <a href="{{ route('stagiaire.recherche') }}"
                                class="sp-btn sp-btn-outline sp-btn-sm flex-grow-1 justify-content-center">
                                 Voir

@@ -268,25 +268,36 @@
         ];
         @endphp
 
-        <div class="row g-3">
+        <div class="row g-3 offre-grid-2">
         @foreach($offres as $idx => $offre)
         @php
             [$ic, $bg] = $palettes[$idx % count($palettes)];
             $nom = $offre->entreprise->name ?? 'Entreprise';
             $init = strtoupper(substr($nom, 0, 2));
+            $partnerLogo = $offre->entreprise?->partnerLogoUrl();
         @endphp
-        <div class="col-md-6" data-sp-animate data-delay="{{ ($idx % 4) * 80 }}">
+        <div class="col-6 col-md-6" data-sp-animate data-delay="{{ ($idx % 4) * 80 }}">
             <div class="offre-search-card">
-                {{-- Image offre (si existe) ou image par défaut --}}
+                {{-- Image offre (si existe), sinon logo partenaire, sinon bannière par défaut --}}
                 @if($offre->affiche_path)
-                <div style="margin-bottom:1rem;border-radius:12px;overflow:hidden;
+                <div class="offre-banner" style="margin-bottom:1rem;border-radius:12px;overflow:hidden;
                             background:#f1f5f9;height:140px">
                     <img src="{{ route('offres.image', $offre) }}"
                          alt="{{ $offre->titre_offre }}"
                          style="width:100%;height:100%;object-fit:cover">
                 </div>
+                @elseif($partnerLogo)
+                <div class="offre-banner" style="margin-bottom:1rem;border-radius:12px;overflow:hidden;
+                            background:linear-gradient(135deg,#ffffff 0%,{{ $bg }} 100%);
+                            border:1px solid #e2e8f5;
+                            height:140px;display:flex;align-items:center;justify-content:center;padding:1rem">
+                    <img src="{{ $partnerLogo }}"
+                         alt="{{ $nom }}"
+                         loading="lazy"
+                         style="max-width:72%;max-height:78%;object-fit:contain">
+                </div>
                 @else
-                <div style="margin-bottom:1rem;border-radius:12px;overflow:hidden;
+                <div class="offre-banner" style="margin-bottom:1rem;border-radius:12px;overflow:hidden;
                             background:linear-gradient(135deg,{{ $ic }} 0%,{{ $bg }} 100%);
                             height:140px;display:flex;align-items:center;justify-content:center">
                     <i class="bi bi-briefcase-fill" style="font-size:2.5rem;color:rgba(255,255,255,.55)"></i>
@@ -294,19 +305,25 @@
                 @endif
 
                 {{-- Header --}}
-                <div class="d-flex align-items-start gap-3 mb-2">
+                <div class="d-flex align-items-start gap-2 gap-md-3 mb-2">
+                    @if($partnerLogo)
+                    <div class="offre-logo" style="background:#ffffff;border:1px solid #e2e8f5;padding:4px;overflow:hidden">
+                        <img src="{{ $partnerLogo }}" alt="{{ $nom }}" style="width:100%;height:100%;object-fit:contain">
+                    </div>
+                    @else
                     <div class="offre-logo" style="background:{{ $ic }}">{{ $init }}</div>
+                    @endif
                     <div style="min-width:0;flex:1">
-                        <h6 style="font-family:'Poppins',sans-serif;font-weight:700;
+                        <h6 class="offre-title-clamp" style="font-family:'Poppins',sans-serif;font-weight:700;
                                    font-size:.92rem;color:#0f172a;margin-bottom:.2rem;
                                    line-height:1.3">
                             {{ $offre->titre_offre }}
                         </h6>
-                        <div style="font-size:.78rem;color:#64748b">
+                        <div class="offre-company-name" style="font-size:.78rem;color:#64748b">
                             <i class="bi bi-building me-1"></i>{{ $nom }}
                         </div>
                     </div>
-                    <span style="background:{{ $bg }};color:{{ $ic }};font-size:.68rem;
+                    <span class="offre-new-badge" style="background:{{ $bg }};color:{{ $ic }};font-size:.68rem;
                                  font-weight:700;padding:.2rem .6rem;border-radius:99px;
                                  white-space:nowrap;flex-shrink:0">
                         Nouveau
@@ -314,13 +331,13 @@
                 </div>
 
                 {{-- Description --}}
-                <p style="font-size:.82rem;color:#64748b;line-height:1.7;
+                <p class="offre-desc-clamp" style="font-size:.82rem;color:#64748b;line-height:1.7;
                           margin-bottom:.85rem;flex:1">
                     {{ Str::limit($offre->desc_offre, 110) }}
                 </p>
 
                 {{-- Tags - AFFICHAGE RÉEL (pas de données fictives) --}}
-                <div class="d-flex flex-wrap gap-1 mb-3">
+                <div class="d-flex flex-wrap gap-1 mb-3 offre-tags-row">
                     <span class="offre-tag" style="background:#f1f5f9;color:#475569">
                         <i class="bi bi-building"></i>{{ $offre->entreprise->name ?? 'Entreprise' }}
                     </span>
@@ -335,13 +352,13 @@
                 </div>
 
                 {{-- Date + actions --}}
-                <div class="d-flex align-items-center justify-content-between pt-3"
+                <div class="d-flex align-items-center justify-content-between pt-3 offre-footer-row"
                      style="border-top:1px solid #f1f5f9;margin-top:auto">
-                    <span style="font-size:.72rem;color:#94a3b8">
+                    <span class="offre-date-meta" style="font-size:.72rem;color:#94a3b8">
                         <i class="bi bi-calendar3 me-1"></i>
                         {{ $offre->created_at->diffForHumans() }}
                     </span>
-                    <div class="d-flex gap-2">
+                    <div class="d-flex gap-2 offre-actions-row">
                         {{-- Sauvegarder (AJAX) --}}
                         <button title="Sauvegarder"
                                 data-offre-id="{{ $offre->id }}"

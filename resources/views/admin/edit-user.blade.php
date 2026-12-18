@@ -122,12 +122,21 @@
                     [$rb,$rc,$ri] = $roleMap[$user->role_user] ?? ['#f1f5f9','#64748b','bi-person-fill'];
                     @endphp
                     <div style="display:flex;align-items:center;gap:.85rem">
+                        @php $partnerLogo = $user->partnerLogoUrl(); @endphp
+                        @if($partnerLogo)
+                        <div style="width:48px;height:48px;border-radius:12px;
+                                    background:#ffffff;border:1px solid #e2e8f5;padding:4px;
+                                    display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden">
+                            <img src="{{ $partnerLogo }}" alt="{{ $user->name }}" style="width:100%;height:100%;object-fit:contain">
+                        </div>
+                        @else
                         <div style="width:48px;height:48px;border-radius:50%;
                                     background:{{ $rc }}20;color:{{ $rc }};
                                     font-weight:800;font-size:1rem;
                                     display:flex;align-items:center;justify-content:center;flex-shrink:0">
                             {{ strtoupper(substr($user->name, 0, 2)) }}
                         </div>
+                        @endif
                         <div>
                             <div style="font-weight:700;font-size:.9rem;color:var(--a-text)">{{ $user->name }}</div>
                             <div style="font-size:.75rem;color:var(--a-text-muted)">{{ $user->email }}</div>

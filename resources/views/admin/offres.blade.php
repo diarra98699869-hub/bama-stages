@@ -72,11 +72,20 @@
             <tr>
                 <td class="ps-4">
                     <div class="d-flex align-items-center gap-3">
+                        @php $partnerLogo = $offre->entreprise?->partnerLogoUrl(); @endphp
+                        @if($partnerLogo)
+                        <div style="width:38px;height:38px;border-radius:10px;background:#ffffff;
+                                    border:1px solid #e2e8f5;padding:3px;
+                                    display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden">
+                            <img src="{{ $partnerLogo }}" alt="{{ $nom }}" style="width:100%;height:100%;object-fit:contain">
+                        </div>
+                        @else
                         <div style="width:38px;height:38px;border-radius:10px;background:{{ $ic }}20;
                                     color:{{ $ic }};font-weight:700;font-size:.75rem;
                                     display:flex;align-items:center;justify-content:center;flex-shrink:0">
                             {{ strtoupper(substr($nom,0,2)) }}
                         </div>
+                        @endif
                         <div>
                             <div style="font-weight:600;color:#0f172a;font-size:.875rem;
                                         max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">

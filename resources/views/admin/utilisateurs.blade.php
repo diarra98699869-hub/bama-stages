@@ -128,10 +128,17 @@
             <tr>
                 <td class="ps-4">
                     <div class="d-flex align-items-center gap-3">
+                        @php $partnerLogo = $u->partnerLogoUrl(); @endphp
+                        @if($partnerLogo)
+                        <div class="u-avatar" style="background:#ffffff;border:1px solid #e2e8f5;padding:3px;overflow:hidden">
+                            <img src="{{ $partnerLogo }}" alt="{{ $u->name }}" style="width:100%;height:100%;object-fit:contain">
+                        </div>
+                        @else
                         <div class="u-avatar" style="background:{{ $rc }}1a;color:{{ $rc }};
                                     font-size:.75rem;font-weight:700">
                             {{ strtoupper(substr($u->name,0,2)) }}
                         </div>
+                        @endif
                         <div>
                             <div style="font-weight:600;color:#0f172a;font-size:.875rem">{{ $u->name }}</div>
                             <div style="font-size:.75rem;color:#94a3b8">{{ $u->email }}</div>
