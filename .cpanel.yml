@@ -1,0 +1,11 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/vuxe8870/bama-stages.danayaplus.com/
+    - /bin/rsync -a --exclude='.git' --exclude='node_modules' --exclude='.env' ./ $DEPLOYPATH
+    - chmod 755 $DEPLOYPATH
+    - find $DEPLOYPATH -type d -exec chmod 755 {} +
+    - find $DEPLOYPATH -type f -exec chmod 644 {} +
+    - cd $DEPLOYPATH
+    - php artisan optimize:clear
+    - php artisan optimize
