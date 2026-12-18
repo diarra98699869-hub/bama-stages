@@ -883,6 +883,16 @@
             ['#1447e6','#eff6ff'],['#16a34a','#dcfce7'],['#d97706','#fef3c7'],
             ['#9333ea','#fdf4ff'],['#0ea5e9','#e0f2fe'],['#ef4444','#fee2e2'],
         ];
+        $partnerLogoMap = [
+            'orange'   => 'images/partners/orange.jpg',
+            'malitel'  => 'images/partners/sotelma.jpg',
+            'sotelma'  => 'images/partners/sotelma.jpg',
+            'bms'      => 'images/partners/bms.png',
+            'edm'      => 'images/partners/edm.jpg',
+            'bramali'  => 'images/partners/bramali.jpg',
+            'afribone' => 'images/partners/afribone.png',
+            'unicef'   => 'images/partners/unicef.png',
+        ];
         $displayOffres = isset($offres) && $offres->count() ? $offres : collect([]);
         @endphp
 
@@ -893,11 +903,22 @@
                 [$ic, $bg] = $palettes[$idx % count($palettes)];
                 $nom = $offre->entreprise?->name ?? 'Entreprise';
                 $init = strtoupper(substr($nom, 0, 2));
+                $nomLower = strtolower($nom);
+                $matchedLogo = null;
+                foreach ($partnerLogoMap as $kw => $path) {
+                    if (str_contains($nomLower, $kw)) { $matchedLogo = $path; break; }
+                }
             @endphp
             <div class="col-md-6 col-xl-4" data-animate data-delay="{{ (($idx % 3)+1)*100 }}">
                 <div class="offre-card">
                     <div class="d-flex align-items-start gap-3 mb-3">
+                        @if($matchedLogo)
+                        <div class="co-logo" style="background:#fff;border:1px solid var(--border);padding:4px;overflow:hidden">
+                            <img src="{{ asset($matchedLogo) }}" alt="{{ $nom }}" loading="lazy" decoding="async" style="max-width:100%;max-height:100%;object-fit:contain">
+                        </div>
+                        @else
                         <div class="co-logo" style="background:{{ $ic }}">{{ $init }}</div>
+                        @endif
                         <div style="min-width:0">
                             <h6 style="font-family:'Poppins',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ $offre->titre_offre }}</h6>
                             <div style="font-size:.82rem;color:var(--text-soft)"><i class="bi bi-building me-1"></i>{{ $nom }}</div>
@@ -1047,7 +1068,7 @@
                 ['images/partners/edm.jpg',      '#f59e0b', 'EDM SA',           null],
                 ['images/partners/afribone.png', '#9333ea', 'Afribone Mali',    null],
                 [null,                           '#ef4444', 'Groupe Modibo',    'bi-shop-window'],
-                [null,                           '#06b6d4', 'Unicef Mali',      'bi-heart-fill'],
+                ['images/partners/unicef.png',   '#06b6d4', 'Unicef Mali',      null],
             ];
             @endphp
             @foreach($partners as $i => [$logoPath,$color,$name,$icon])
