@@ -80,12 +80,93 @@
     margin-bottom: 1.25rem;
     animation: fadeDown .7s .35s both;
 }
+.hero-container {
+    padding-top: 7rem;
+    padding-bottom: 6rem;
+}
+.sb-input-row {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    flex: 1;
+    min-width: 0;
+}
+.hero-mobile-cta {
+    display: none;
+    gap: .65rem;
+    margin-top: 1.25rem;
+    animation: fadeDown .7s .85s both;
+}
+.hero-cta-primary {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    height: 46px;
+    border-radius: 12px;
+    background: #ffffff;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: .88rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,.18);
+    transition: transform .18s;
+}
+.hero-cta-secondary {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.12);
+    border: 1.5px solid rgba(255,255,255,.45);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: .88rem;
+    backdrop-filter: blur(8px);
+    transition: background .18s;
+}
+.hero-cta-secondary:hover { background: rgba(255,255,255,.22); color: #ffffff; }
+.hero-cta-primary:hover { color: var(--primary-dark); transform: translateY(-1px); }
+
+@media (max-width: 991.98px) {
+    .hero-mobile-cta { display: flex; }
+}
 @media (max-width: 575.98px) {
-    #hero { padding-top: 5.5rem; padding-bottom: 3rem; min-height: auto; }
-    #hero .hero-desc { font-size: .95rem; margin-bottom: 1.5rem; }
-    .search-bar-wrap { flex-direction: column; align-items: stretch; padding: .75rem; gap: .6rem; }
-    .search-bar-wrap .sb-input { padding: .6rem .5rem; font-size: 16px; }
-    .search-bar-wrap button, .search-bar-wrap a { width: 100%; justify-content: center; min-height: 46px; }
+    #hero { min-height: auto; }
+    .hero-container { padding-top: 5.5rem; padding-bottom: 3rem; }
+    #hero .hero-eyebrow { font-size: .7rem; padding: .32rem .85rem; margin-bottom: 1rem; }
+    #hero .hero-title { font-size: 2.05rem; margin-bottom: .9rem; }
+    #hero .hero-desc { font-size: .94rem; line-height: 1.65; margin-bottom: 1.35rem; }
+    .search-bar-wrap {
+        flex-direction: column;
+        align-items: stretch;
+        padding: .65rem;
+        gap: .6rem;
+        border-radius: 14px;
+    }
+    .search-bar-wrap .sb-input-row {
+        background: #f8fafc;
+        border: 1px solid #e2e8f5;
+        border-radius: 10px;
+        padding: .15rem .8rem;
+        height: 46px;
+    }
+    .search-bar-wrap .sb-input {
+        padding: .4rem 0;
+        font-size: 16px;
+        text-align: left;
+    }
+    .search-bar-wrap .sb-btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 46px;
+        border-radius: 10px;
+        font-size: .92rem;
+    }
+    .scroll-cue { display: none; }
 }
 #hero .hero-title .highlight {
     background: linear-gradient(90deg, #60a5fa, #34d399);
@@ -556,7 +637,7 @@
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
 
-    <div class="container position-relative" style="padding-top:7rem;padding-bottom:6rem">
+    <div class="container position-relative hero-container">
         <div class="row align-items-center g-5">
 
             {{-- ── Texte + recherche ── --}}
@@ -580,8 +661,10 @@
 
                 {{-- Barre de recherche --}}
                 <div class="search-bar-wrap">
-                    <i class="bi bi-search" style="color:#94a3b8;flex-shrink:0;font-size:1.1rem"></i>
-                    <input class="sb-input" type="text" placeholder="Titre, compétence, secteur…">
+                    <div class="sb-input-row">
+                        <i class="bi bi-search" style="color:#94a3b8;flex-shrink:0;font-size:1.05rem"></i>
+                        <input class="sb-input" type="text" placeholder="Titre, compétence, secteur…">
+                    </div>
                     <div class="sb-divider d-none d-sm-block"></div>
                     <select class="sb-select d-none d-sm-block" aria-label="Ville">
                         <option>Toutes les villes</option>
@@ -593,8 +676,18 @@
                     </select>
                     <button class="sb-btn" onclick="window.location='{{ route('login') }}'">
                         <i class="bi bi-search"></i>
-                        <span class="d-none d-sm-inline">Rechercher</span>
+                        <span>Rechercher</span>
                     </button>
+                </div>
+
+                {{-- Actions rapides Connexion / Inscription sur mobile --}}
+                <div class="hero-mobile-cta">
+                    <a href="{{ route('register') }}" class="hero-cta-primary">
+                        <i class="bi bi-person-plus-fill"></i> S'inscrire
+                    </a>
+                    <a href="{{ route('login') }}" class="hero-cta-secondary">
+                        <i class="bi bi-box-arrow-in-right"></i> Se connecter
+                    </a>
                 </div>
 
                 {{-- Tags populaires --}}

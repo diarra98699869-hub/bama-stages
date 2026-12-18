@@ -45,13 +45,14 @@
     ════════════════════════════════════════════════ */
     *, *::before, *::after { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
 
     body {
         font-family: 'Inter', sans-serif;
         color: var(--text-dark);
         background: #fff;
         -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
     }
 
     h1,h2,h3,h4,h5,h6 { font-family: 'Poppins', sans-serif; }
@@ -100,10 +101,13 @@
         font-family: 'Poppins', sans-serif;
         font-weight: 800;
         font-size: 1.25rem;
-        color: var(--text-dark);
+        color: #ffffff;
         line-height: 1;
+        transition: color .25s ease;
     }
-    .brand-name span { color: var(--green); }
+    .brand-name span { color: #4ade80; }
+    #mainNav.nav-scrolled .brand-name { color: var(--text-dark); }
+    #mainNav.nav-scrolled .brand-name span { color: var(--green); }
 
     /* Nav links — blancs sur hero, sombres après scroll */
     .nav-link {
@@ -184,18 +188,92 @@
         background: var(--primary-dark);
     }
 
-    /* Mobile toggler */
-    .navbar-toggler { border: none; padding: .3rem .5rem; }
+    /* Mobile toggler & quick login */
+    .navbar-toggler {
+        border: 1px solid rgba(255,255,255,.25);
+        border-radius: 10px;
+        padding: .38rem .52rem;
+        background: rgba(255,255,255,.08);
+    }
     .navbar-toggler:focus { box-shadow: none; }
+    #mainNav.nav-scrolled .navbar-toggler {
+        border-color: var(--border);
+        background: #f8fafc;
+    }
     .toggler-bar {
         display: block;
-        width: 24px; height: 2px;
+        width: 22px; height: 2px;
         background: #fff;
         border-radius: 2px;
-        margin: 5px 0;
+        margin: 4px 0;
         transition: var(--transition);
     }
     #mainNav.nav-scrolled .toggler-bar { background: var(--text-dark); }
+
+    .btn-nav-mobile-login {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        font-weight: 700;
+        font-size: .8rem;
+        padding: .45rem .85rem;
+        border-radius: 10px;
+        background: #ffffff;
+        color: var(--primary) !important;
+        box-shadow: 0 4px 12px rgba(0,0,0,.15);
+        transition: var(--transition);
+        white-space: nowrap;
+    }
+    #mainNav.nav-scrolled .btn-nav-mobile-login {
+        background: var(--primary);
+        color: #ffffff !important;
+        box-shadow: 0 4px 12px rgba(20,71,230,.25);
+    }
+
+    @media (max-width: 991.98px) {
+        #mainNav { padding: .75rem 0; }
+        #navMenu {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1rem 1.1rem;
+            margin-top: .75rem;
+            box-shadow: 0 20px 50px rgba(15,23,42,.22);
+        }
+        #navMenu .nav-link {
+            color: var(--text-dark) !important;
+            padding: .65rem .85rem !important;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        #navMenu .nav-link:hover,
+        #navMenu .nav-link.active-link {
+            background: var(--primary-light);
+            color: var(--primary) !important;
+        }
+        #navMenu .nav-link::after { display: none; }
+        #navMenu .nav-mobile-actions {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr;
+            gap: .65rem;
+            padding-top: .85rem;
+            margin-top: .65rem !important;
+            border-top: 1px solid var(--border);
+        }
+        #navMenu .btn-nav-outline {
+            color: var(--primary) !important;
+            border-color: var(--primary);
+            text-align: center;
+            padding: .6rem .75rem;
+        }
+        #navMenu .btn-nav-solid {
+            background: var(--primary);
+            color: #ffffff !important;
+            text-align: center;
+            padding: .62rem .75rem;
+            box-shadow: 0 4px 12px rgba(20,71,230,.25);
+        }
+    }
 
     /* ════════════════════════════════════════════════
        HELPERS PARTAGÉS (accessibles depuis welcome)
@@ -390,18 +468,23 @@
             <span class="brand-name">Bama<span>Stages</span></span>
         </a>
 
-        {{-- Mobile toggler --}}
-        <button class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navMenu"
-                aria-controls="navMenu"
-                aria-expanded="false"
-                aria-label="Menu">
-            <span class="toggler-bar"></span>
-            <span class="toggler-bar"></span>
-            <span class="toggler-bar"></span>
-        </button>
+        {{-- Mobile quick login + toggler --}}
+        <div class="d-flex align-items-center gap-2 d-lg-none">
+            <a href="{{ route('login') }}" class="btn-nav-mobile-login">
+                <i class="bi bi-box-arrow-in-right"></i> Connexion
+            </a>
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navMenu"
+                    aria-controls="navMenu"
+                    aria-expanded="false"
+                    aria-label="Menu">
+                <span class="toggler-bar"></span>
+                <span class="toggler-bar"></span>
+                <span class="toggler-bar"></span>
+            </button>
+        </div>
 
         {{-- Menu --}}
         <div class="collapse navbar-collapse" id="navMenu">
@@ -413,7 +496,7 @@
                 <li class="nav-item"><a class="nav-link" href="#temoignages">Témoignages</a></li>
                 <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
             </ul>
-            <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+            <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0 nav-mobile-actions">
                 <a href="{{ route('login') }}" class="btn-nav-outline">Se connecter</a>
                 <a href="{{ route('register') }}" class="btn-nav-solid">S'inscrire</a>
             </div>
