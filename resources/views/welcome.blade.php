@@ -417,37 +417,103 @@
 
 /* ── SECTION : COMMENT ÇA MARCHE ─────────────────────────── */
 #how { background: #fff; }
-.step-connector {
+.step-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 1.85rem 1.5rem;
+    height: 100%;
     position: relative;
-}
-.step-connector::after {
-    content: '';
-    position: absolute;
-    top: 32px;
-    left: calc(50% + 40px);
-    right: calc(-50% + 40px);
-    height: 2px;
-    background: linear-gradient(90deg, var(--primary), #60a5fa);
-    opacity: .25;
-}
-.step-connector:last-child::after { display: none; }
-.step-num {
-    width: 64px; height: 64px;
-    border-radius: 50%;
-    background: var(--primary-light);
-    color: var(--primary);
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Poppins',sans-serif;
-    font-weight: 800; font-size: 1.3rem;
-    margin: 0 auto 1.25rem;
-    position: relative;
-    z-index: 1;
     transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
-.step-num:hover, .step-wrap:hover .step-num {
-    background: var(--primary);
+.step-card:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-5px);
+}
+.step-icon-wrap {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    margin-bottom: 1.15rem;
+    flex-shrink: 0;
+}
+.step-badge-num {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
     color: #fff;
-    transform: scale(1.1);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: .72rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    box-shadow: 0 3px 8px rgba(15,23,42,.15);
+}
+.step-eyebrow {
+    font-size: .68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: .35rem;
+}
+.step-body h5 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.08rem;
+    color: var(--text-dark);
+    margin-bottom: .5rem;
+}
+.step-body p {
+    font-size: .88rem;
+    color: var(--text-soft);
+    line-height: 1.65;
+    margin: 0;
+}
+@media (max-width: 767.98px) {
+    .step-card {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+        gap: 1rem;
+        padding: 1.15rem 1.1rem;
+        border-radius: 16px;
+    }
+    .step-icon-wrap {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        font-size: 1.25rem;
+        margin-bottom: 0;
+        margin-top: 2px;
+    }
+    .step-body {
+        flex: 1;
+        min-width: 0;
+    }
+    .step-body h5 {
+        font-size: .98rem;
+        margin-bottom: .3rem;
+    }
+    .step-body p {
+        font-size: .84rem;
+        line-height: 1.55;
+    }
 }
 
 /* ── SECTION : OFFRES ────────────────────────────────────── */
@@ -932,15 +998,16 @@
             ];
             @endphp
             @foreach($steps as $i => $step)
-            <div class="col-md-4" data-animate data-delay="{{ ($i+1)*150 }}">
-                <div class="step-connector">
-                    <div class="step-wrap text-center px-2">
-                        <div class="step-num" style="background:{{ $step['bg'] }};color:{{ $step['c'] }}">{{ $step['num'] }}</div>
-                        <div style="width:48px;height:48px;border-radius:14px;background:{{ $step['bg'] }};color:{{ $step['c'] }};display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto .9rem">
-                            <i class="bi {{ $step['icon'] }}"></i>
-                        </div>
-                        <h5 style="font-family:'Poppins',sans-serif;font-weight:700;margin-bottom:.6rem">{!! $step['title'] !!}</h5>
-                        <p style="font-size:.88rem;color:var(--text-soft);line-height:1.75;margin:0">{{ $step['desc'] }}</p>
+            <div class="col-md-4" data-animate data-delay="{{ ($i+1)*120 }}">
+                <div class="step-card">
+                    <div class="step-icon-wrap" style="background:{{ $step['bg'] }};color:{{ $step['c'] }}">
+                        <i class="bi {{ $step['icon'] }}"></i>
+                        <span class="step-badge-num" style="background:{{ $step['c'] }}">{{ $step['num'] }}</span>
+                    </div>
+                    <div class="step-body">
+                        <div class="step-eyebrow" style="color:{{ $step['c'] }}">Étape 0{{ $step['num'] }}</div>
+                        <h5>{!! $step['title'] !!}</h5>
+                        <p>{{ $step['desc'] }}</p>
                     </div>
                 </div>
             </div>
