@@ -159,11 +159,6 @@
             background: #eff6ff;
             box-shadow: 0 0 0 3px rgba(20, 71, 230, .12);
         }
-        .role-card.role-admin.selected {
-            border-color: #e11d48;
-            background: #fff1f2;
-            box-shadow: 0 0 0 3px rgba(225, 29, 72, .12);
-        }
         .role-icon {
             width: 36px;
             height: 36px;
@@ -185,35 +180,6 @@
             color: #64748b;
             margin-top: 2px;
         }
-        .role-badge {
-            margin-left: auto;
-            display: inline-flex;
-            align-items: center;
-            gap: .3rem;
-            background: #fef3c7;
-            border: 1px solid #fde68a;
-            color: #b45309;
-            border-radius: 99px;
-            padding: .18rem .6rem;
-            font-size: .68rem;
-            font-weight: 700;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .admin-notice {
-            display: none;
-            margin-top: .65rem;
-            padding: .75rem .9rem;
-            background: #fffbeb;
-            border: 1px solid #fde68a;
-            border-radius: 10px;
-            color: #92400e;
-            font-size: .79rem;
-            line-height: 1.55;
-            gap: .55rem;
-            align-items: flex-start;
-        }
-        .admin-notice.show { display: flex; }
 
         /* Inputs */
         .input-wrap { position: relative; }
@@ -416,7 +382,7 @@
                 @csrf
 
                 {{-- Choix du rôle --}}
-                @php $selectedRole = old('role_user', 'Stagiaire'); @endphp
+                @php $selectedRole = in_array(old('role_user'), ['Stagiaire', 'Entreprise'], true) ? old('role_user') : 'Stagiaire'; @endphp
                 <div class="form-group">
                     <label class="form-label">Je suis</label>
                     <input type="hidden" name="role_user" id="roleUserInput" value="{{ $selectedRole }}">
@@ -445,30 +411,6 @@
                                 <div class="role-desc">Publie des offres</div>
                             </div>
                         </button>
-                    </div>
-
-                    <button type="button"
-                            class="role-card role-admin {{ $selectedRole === 'Administrateur' ? 'selected' : '' }}"
-                            data-role="Administrateur">
-                        <div class="role-icon" style="background:#fff1f2;color:#e11d48">
-                            <i class="bi bi-shield-lock-fill"></i>
-                        </div>
-                        <div>
-                            <div class="role-title">Administrateur</div>
-                            <div class="role-desc">Gère la plateforme</div>
-                        </div>
-                        <span class="role-badge">
-                            <i class="bi bi-exclamation-triangle-fill"></i>
-                            Validation requise
-                        </span>
-                    </button>
-
-                    <div id="adminNotice" class="admin-notice {{ $selectedRole === 'Administrateur' ? 'show' : '' }}">
-                        <i class="bi bi-info-circle-fill" style="color:#d97706;font-size:1rem;flex-shrink:0;margin-top:1px"></i>
-                        <div>
-                            <strong>Demande en attente de validation :</strong>
-                            Votre compte sera créé mais l'accès au panneau d'administration nécessitera l'approbation du Super Administrateur.
-                        </div>
                     </div>
 
                     @error('role_user')
@@ -594,17 +536,12 @@
         (function () {
             // Sélection de rôle
             const roleInput = document.getElementById('roleUserInput');
-            const adminNotice = document.getElementById('adminNotice');
             const roleCards = document.querySelectorAll('.role-card[data-role]');
             roleCards.forEach(function (card) {
                 card.addEventListener('click', function () {
-                    const role = card.getAttribute('data-role');
-                    roleInput.value = role;
+                    roleInput.value = card.getAttribute('data-role');
                     roleCards.forEach(c => c.classList.remove('selected'));
                     card.classList.add('selected');
-                    if (adminNotice) {
-                        adminNotice.classList.toggle('show', role === 'Administrateur');
-                    }
                 });
             });
 

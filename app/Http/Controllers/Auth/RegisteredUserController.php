@@ -26,25 +26,11 @@ class RegisteredUserController extends Controller
             'name'      => ['required', 'string', 'max:255'],
             'email'     => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password'  => ['required', 'confirmed', Rules\Password::defaults()],
-            'role_user' => ['nullable', 'string', 'in:Stagiaire,Entreprise,Administrateur'],
+            'role_user' => ['nullable', 'string', 'in:Stagiaire,Entreprise'],
         ]);
 
         $selectedRole = $request->input('role_user', 'Stagiaire');
-
-        // Mapper 'Administrateur' (formulaire) → 'Admin' (BDD)
-        $roleMap = [
-            'Stagiaire'     => 'Stagiaire',
-            'Entreprise'    => 'Entreprise',
-            'Administrateur' => 'Admin',
-        ];
-        $role = $roleMap[$selectedRole] ?? 'Stagiaire';
-
-        // Définir admin_status uniquement pour les admins
-        // Stagiaires et Entreprises n'ont pas de statut admin (NULL)
-        $adminStatus = null;
-        if ($role === 'Admin') {
-            $adminStatus = User::ADMIN_PENDING; // En attente de validation
-        }
+        $role = in_array($selectedRole, ['Stagiaire', 'Entreprise'], true) ? $selectedRole : 'Stagiaire';
 
         $user = User::create([
             'name'              => $request->name,
@@ -52,8 +38,8 @@ class RegisteredUserController extends Controller
             'email_verified_at' => null,
             'password'          => Hash::make($request->password),
             'role_user'         => $role,
-            'admin_status'      => $adminStatus,
-            'is_super_admin'    => false, // Jamais super admin via inscription publique
+            'admin_status'      => null,
+            'is_super_admin'    => false, // Jamais admin via inscription publique
         ]);
 
         try {
