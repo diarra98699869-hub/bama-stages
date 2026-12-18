@@ -50,14 +50,10 @@
             width: 38px;
             height: 38px;
             border-radius: 10px;
-            background: #1447e6;
-            padding: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            overflow: hidden;
             flex-shrink: 0;
         }
-        .brand-icon img { width: 100%; height: 100%; object-fit: contain; }
+        .brand-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .brand-name {
             font-family: 'Poppins', sans-serif;
             font-weight: 800;
@@ -104,18 +100,14 @@
             margin-bottom: 1.75rem;
         }
         .auth-logo-lg {
-            width: 56px;
-            height: 56px;
+            width: 60px;
+            height: 60px;
             border-radius: 14px;
-            background: #1447e6;
-            padding: 7px;
             margin: 0 auto 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 6px 18px rgba(20, 71, 230, .2);
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, .12);
         }
-        .auth-logo-lg img { width: 100%; height: 100%; object-fit: contain; }
+        .auth-logo-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .auth-title {
             font-family: 'Poppins', sans-serif;
             font-size: 1.45rem;
