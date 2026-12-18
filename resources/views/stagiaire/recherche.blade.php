@@ -358,16 +358,16 @@
                         <i class="bi bi-calendar3 me-1"></i>
                         {{ $offre->created_at->diffForHumans() }}
                     </span>
-                    <div class="d-flex gap-2 offre-actions-row">
+                    <div class="d-flex align-items-center gap-2 offre-actions-row">
                         {{-- Sauvegarder (AJAX) --}}
                         <button title="Sauvegarder"
                                 data-offre-id="{{ $offre->id }}"
                                 class="btn-sauvegarder"
-                                style="width:32px;height:32px;border-radius:8px;
+                                style="width:36px;height:36px;border-radius:9px;
                                        background:#f1f5f9;border:1.5px solid #e2e8f5;
                                        color:#64748b;font-size:.85rem;cursor:pointer;
-                                       display:flex;align-items:center;justify-content:center;
-                                       transition:all .2s"
+                                       display:inline-flex;align-items:center;justify-content:center;
+                                       flex-shrink:0;transition:all .2s"
                                 onmouseover="this.style.background='#fdf4ff';this.style.color='#9333ea';this.style.borderColor='#9333ea'"
                                 onmouseout="this.style.background='#f1f5f9';this.style.color='{{ in_array($offre->id, $savedIds) ? '#9333ea' : '#64748b' }}';this.style.borderColor='{{ in_array($offre->id, $savedIds) ? '#9333ea' : '#e2e8f5' }}'">
                             <i class="bi {{ in_array($offre->id, $savedIds) ? 'bi-bookmark-fill' : 'bi-bookmark' }}"
@@ -375,20 +375,21 @@
                         </button>
 
                         {{-- Voir (modal) --}}
-                        <button onclick="showOffreDetail({{ $offre->id }}, {{ json_encode($offre->titre_offre) }}, {{ json_encode($offre->desc_offre) }}, {{ json_encode($offre->affiche_path) }}, {{ json_encode($offre->entreprise->name ?? 'Entreprise') }}, '{{ $offre->created_at->format('d M Y') }}')"
-                           style="background:#f1f5f9;color:#334155;border:1.5px solid #e2e8f5;
-                                   border-radius:8px;padding:.3rem .8rem;font-size:.78rem;
-                                   font-weight:600;cursor:pointer;transition:all .2s;
-                                   text-decoration:none;display:inline-flex;align-items:center"
-                           onmouseover="this.style.background='#eff6ff';this.style.color='#1447e6';this.style.borderColor='#1447e6'"
-                           onmouseout="this.style.background='#f1f5f9';this.style.color='#334155';this.style.borderColor='#e2e8f5'">
+                        <button class="btn-voir-offre"
+                                onclick="showOffreDetail({{ $offre->id }}, {{ json_encode($offre->titre_offre) }}, {{ json_encode($offre->desc_offre) }}, {{ json_encode($offre->affiche_path) }}, {{ json_encode($offre->entreprise->name ?? 'Entreprise') }}, '{{ $offre->created_at->format('d M Y') }}')"
+                                style="background:#f1f5f9;color:#334155;border:1.5px solid #e2e8f5;
+                                       border-radius:9px;height:36px;padding:0 .85rem;font-size:.78rem;
+                                       font-weight:600;cursor:pointer;transition:all .2s;
+                                       text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap"
+                                onmouseover="this.style.background='#eff6ff';this.style.color='#1447e6';this.style.borderColor='#1447e6'"
+                                onmouseout="this.style.background='#f1f5f9';this.style.color='#334155';this.style.borderColor='#e2e8f5'">
                             Voir
                         </button>
 
                         {{-- Postuler --}}
-                        <form method="POST" action="{{ route('stagiaire.postuler', $offre->id) }}">
+                        <form method="POST" action="{{ route('stagiaire.postuler', $offre->id) }}" style="margin:0">
                             @csrf
-                            <button type="submit" class="sp-btn sp-btn-primary sp-btn-sm">
+                            <button type="submit" class="sp-btn sp-btn-primary sp-btn-sm" style="height:36px;padding:0 .9rem;white-space:nowrap">
                                 <i class="bi bi-send-fill"></i> Postuler
                             </button>
                         </form>

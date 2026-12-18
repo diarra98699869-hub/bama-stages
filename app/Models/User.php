@@ -153,6 +153,7 @@ class User extends Authenticatable implements MustVerifyEmail
             'sotelma'  => 'images/partners/sotelma.jpg',
             'moov'     => 'images/partners/sotelma.jpg',
             'bms'      => 'images/partners/bms.png',
+            'bdm'      => 'images/partners/bms.png',
             'edm'      => 'images/partners/edm.jpg',
             'bramali'  => 'images/partners/bramali.jpg',
             'afribone' => 'images/partners/afribone.png',

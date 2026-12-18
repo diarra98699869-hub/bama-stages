@@ -420,14 +420,44 @@
         }
         .offre-grid-2 .offre-new-badge { display: none !important; }
         .offre-grid-2 .offre-tags-row { display: none !important; }
-        .offre-grid-2 .offre-footer-row { flex-direction: column !important; align-items: stretch !important; gap: .45rem !important; padding-top: .55rem !important; }
+        .offre-grid-2 .offre-footer-row { flex-direction: column !important; align-items: stretch !important; gap: .4rem !important; padding-top: .55rem !important; }
         .offre-grid-2 .offre-date-meta { display: none !important; }
-        .offre-grid-2 .offre-actions-row { width: 100%; justify-content: space-between; gap: .35rem !important; }
-        .offre-grid-2 .offre-actions-row .sp-btn,
-        .offre-grid-2 .offre-actions-row button,
-        .offre-grid-2 .offre-actions-row a { min-height: 34px !important; padding: .28rem .45rem !important; font-size: .72rem !important; }
-        .offre-grid-2 .offre-actions-row form { flex: 1; display: flex; }
-        .offre-grid-2 .offre-actions-row form button { width: 100%; justify-content: center; }
+        .offre-grid-2 .offre-actions-row {
+            width: 100%;
+            display: flex !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+            gap: .35rem !important;
+        }
+        .offre-grid-2 .offre-actions-row .btn-sauvegarder {
+            width: 34px !important;
+            height: 34px !important;
+            min-height: 34px !important;
+            padding: 0 !important;
+            flex: 0 0 34px !important;
+        }
+        .offre-grid-2 .offre-actions-row .btn-voir-offre {
+            flex: 1 1 auto !important;
+            height: 34px !important;
+            min-height: 34px !important;
+            padding: 0 .5rem !important;
+            justify-content: center !important;
+            font-size: .74rem !important;
+        }
+        .offre-grid-2 .offre-actions-row form {
+            flex: 1 0 100% !important;
+            width: 100% !important;
+            display: flex !important;
+            margin: 0 !important;
+        }
+        .offre-grid-2 .offre-actions-row form button {
+            width: 100% !important;
+            height: 36px !important;
+            min-height: 36px !important;
+            padding: 0 .6rem !important;
+            justify-content: center !important;
+            font-size: .76rem !important;
+        }
         .sp-search-hero { padding: 1.35rem 1.1rem !important; border-radius: 16px !important; }
         .sp-search-form > div,
         .sp-search-form > button,
