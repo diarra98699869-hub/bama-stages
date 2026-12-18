@@ -8,6 +8,7 @@
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    <x-pwa-head />
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -262,5 +263,6 @@ setTimeout(()=>{
 </script>
 
 @yield('page-scripts')
+<x-pwa-install />
 </body>
 </html>

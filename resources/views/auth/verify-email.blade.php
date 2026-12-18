@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Vérification par code OTP — BamaStages</title>
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    <x-pwa-head />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -532,5 +533,6 @@
         });
     @endif
     </script>
+    <x-pwa-install />
 </body>
 </html>

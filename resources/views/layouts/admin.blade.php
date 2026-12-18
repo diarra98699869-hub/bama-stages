@@ -8,6 +8,7 @@
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    <x-pwa-head />
 
     {{-- Fonts --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1020,5 +1021,6 @@ setTimeout(() => {
 </script>
 
 @yield('page-scripts')
+<x-pwa-install />
 </body>
 </html>
