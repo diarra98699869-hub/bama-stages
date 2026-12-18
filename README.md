@@ -82,35 +82,40 @@ flowchart LR
 
 Toutes les améliorations ci-dessous ont été réalisées **dans le strict respect de la logique métier d'origine** :
 
-### 1. 🎨 Design classique professionnel & Identité visuelle
+### 1. 🎨 Design classique professionnel, Logos officiels & Emails refondus
 - **Logos officiels des partenaires maliens** intégrés dans la bande de confiance, la section *Partenaires* et les cartes d'offres récentes sur l'accueil : **Orange Mali**, **Bramali**, **Moov Africa / Sotelma**, **BMS**, **EDM-SA**, **Afribone** et **UNICEF**.
 - **Refonte harmonisée de tout le parcours d'authentification** (`Connexion`, `Inscription`, `Vérification Email`) selon une charte graphique classique, claire et corporate (`#f4f7ff`, cartes blanches épurées, bleu royal `#1447e6`, logo officiel BamaStages).
-- **Nettoyage visuel global** : suppression du double cadre bleu autour du logo `favicon.png` dans tous les menus latéraux, pages d'authentification et pied de page.
+- **Refonte complète des 3 templates d'emails** (*Vérification email*, *Bienvenue*, *Annonces Admin*) avec le **vrai logo BamaStages**, un design épuré compatible Gmail/Outlook/Apple Mail et les adresses officielles `bama-stages.danayaplus.com`.
+- **Nettoyage visuel global** : suppression du double cadre bleu autour du logo `favicon.png` dans tous les layouts, menus latéraux, pages d'authentification et pied de page.
 
-### 2. 📱 Ultra-responsivité Smartphone & Expérience Mobile
-- **Barre de navigation fixe en bas d'écran** dédiée aux smartphones dans les 3 espaces (**Stagiaire**, **Entreprise**, **Administration**).
-- **Champs de formulaire optimisés mobile** (`16px`, hauteur `48px`) pour empêcher le zoom automatique intempestif sur iOS et Android.
-- **Corrections UX critiques** : déblocage du scroll mobile sur la page de connexion, correction du bouton de fermeture inversé et des badges sur le menu latéral Admin mobile, correction des liens *« À propos »* (`#why`) et suppression d'un `id` dupliqué dans le footer.
+### 2. 📱 Ultra-responsivité Smartphone (Accueil, Sidebars & Tous les modules)
+- **Page d'accueil mobile optimisée** : visibilité du logo blanc sur le hero, bouton **Connexion** direct dans la barre de navigation mobile, menu déroulant propre en carte blanche, barre de recherche structurée avec bouton *Rechercher*, boutons d'action *S'inscrire / Se connecter*, et refonte de la section *« Comment ça marche ? »* en cartes horizontales professionnelles.
+- **Sidebars mobiles `100dvh` & Navigation basse** : barre de navigation fixe en bas d'écran dans les 3 espaces (**Stagiaire**, **Entreprise**, **Admin**), tiroirs latéraux adaptatifs (`min(295px, 84vw)`) avec fond flouté, bouton fermer tactile et bouton **Déconnexion** toujours visible (`safe-area`).
+- **Optimisation complète des modules Stagiaire** : titre de page visible sur la topbar mobile, cartes KPI 2×2 aérées, recherche de stages et filtres pleine largeur, onglets Paramètres en barre horizontale défilable, aperçu PDF CV adapté mobile et champs `16px` anti-zoom iOS/Android.
 
 ### 3. 🔐 Sécurité renforcée & Vérification Email Anti-Bots
-- **Vérification d'email obligatoire (`MustVerifyEmail`)** pour toute nouvelle inscription afin d'empêcher les faux comptes et bots malveillants.
-- **Envoi synchrone immédiat** de l'email de confirmation via SMTP sécurisé, avec bouton de renvoi muni d'un compteur anti-spam de 60 secondes.
+- **Vérification d'email obligatoire (`MustVerifyEmail`)** pour toute nouvelle inscription afin d'empêcher les faux comptes et bots malveillants, avec envoi SMTP synchrone immédiat et compteur anti-spam de 60 secondes.
+- **Suppression de l'auto-inscription Administrateur** (côté formulaire et contrôleur) : seuls les comptes **Stagiaire** et **Entreprise** sont ouverts à l'inscription publique.
+- **Correction critique PHP 8** sur `VerifyEmailNotification::toMail()` (résolution de l'erreur serveur 500 à la création de compte).
 
-### 4. 👑 Pouvoirs complets du Super Administrateur
+### 4. 👑 Pouvoirs complets du Super Administrateur & Gestion enrichie
 - **Impersonation sécurisée** : connexion instantanée sur le compte de n'importe quel utilisateur (Stagiaire, Entreprise ou Admin) avec bandeau rouge persistant permettant de revenir en un clic à la session Super Admin.
-- **Contrôle total des comptes** : activation/désactivation instantanée, modification directe du mot de passe dans la fiche utilisateur, et réinitialisation avec envoi réel par email.
-- **Autonomie sécurité** : formulaire de changement de mot de passe personnel ajouté dans les *Paramètres de sécurité* de l'espace Admin.
+- **Contrôle total des comptes** : activation/désactivation instantanée, modification directe du mot de passe dans la fiche utilisateur, réinitialisation avec envoi réel par email, et changement de mot de passe personnel dans les *Paramètres Admin*.
+- **Vue détaillée Entreprises & Stagiaires en Admin** : onglets rapides (*Tous / Entreprises / Stagiaires* avec compteurs), recherche étendue (téléphone, ville, secteur, université), nombre d'offres/candidatures dans le tableau et fiche profil complète (secteur, téléphone, ville, adresse, effectif, site web, description, université, filière, compétences).
 
-### 5. 🌙 Mode Nuit & Finitions Interface Admin
+### 5. 🔄 Fiabilité du cycle des offres, Filtres & Notifications temps réel
+- **Visibilité immédiate des offres** : correction du filtre de date d'inscription qui masquait les offres existantes aux nouveaux stagiaires — toutes les offres sont désormais visibles immédiatement dans tous les comptes.
+- **Filtres 100 % fonctionnels** : branchement complet des filtres de recherche (*Domaine, Ville, Durée, Type*) et des filtres de statut dans *Mes candidatures*.
+- **Notifications in-app en temps réel** : notification automatique de l'entreprise lors d'une nouvelle candidature, et du stagiaire lors d'une acceptation ou d'un refus.
+- **Cohérence des données** : validation automatique de l'email pour les comptes créés par l'Admin et nettoyage des favoris (`OffreSauvegardee`) lors de la suppression d'une offre.
+
+### 6. 🌙 Mode Nuit & Finitions Interface Admin
 - **Refonte complète du contraste en Mode Nuit** sur l'ensemble des vues d'administration (titres, cartes, tableaux, formulaires, modales, journal d'activité).
 - **Correction des icônes Bootstrap** manquantes dans le menu latéral (*Tableau de bord* et *Demandes admin*).
 
-### 6. 📊 Jeu de données réaliste pour démonstration & soutenance
-- Création du seeder `DemoSoutenanceSeeder` injectant un écosystème complet de démonstration à Bamako : **4 entreprises**, **5 stagiaires**, **8 offres de stage**, **10 candidatures** (acceptées, en attente, refusées), **3 entretiens programmés**, échanges de messages et notifications.
-
-### 7. ⚙️ Industrialisation & Déploiement Production
-- Correction de l'encodage UTF-16 LE → UTF-8 du modèle `Candidature.php` et élimination des caractères accentués corrompus.
-- Préparation complète au déploiement cPanel (`.htaccess`, `.cpanel.yml`, assets Vite précompilés).
+### 7. 📊 Jeu de données Soutenance & Déploiement Production
+- Création du seeder `DemoSoutenanceSeeder` injectant un écosystème complet de démonstration à Bamako : **4 entreprises**, **5 stagiaires**, **8 offres de stage**, **10 candidatures**, **3 entretiens programmés**, échanges de messages et notifications.
+- Correction de l'encodage UTF-16 LE → UTF-8 de `Candidature.php` et préparation complète au déploiement cPanel (`.htaccess`, `.cpanel.yml`, assets Vite précompilés).
 
 ---
 
