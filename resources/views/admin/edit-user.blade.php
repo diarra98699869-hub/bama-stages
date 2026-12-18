@@ -70,7 +70,7 @@
                             @enderror
                         </div>
                     </div>
-                    <div class="mb-4">
+                    <div class="mb-3">
                         <label class="sp-form-label">Rôle *</label>
                         <select name="role_user" class="sp-form-control" required>
                             @foreach(['Stagiaire','Entreprise','Admin'] as $r)
@@ -81,6 +81,15 @@
                         <div style="font-size:.72rem;color:#dc2626;margin-top:.3rem">{{ $message }}</div>
                         @enderror
                     </div>
+                    @if(Auth::user()->isSuperAdmin())
+                    <div class="mb-4">
+                        <label class="sp-form-label">Nouveau mot de passe <span style="font-weight:400;text-transform:none;color:#94a3b8">(laisser vide pour ne pas changer)</span></label>
+                        <input type="password" name="password" class="sp-form-control" placeholder="Min. 8 caractères" autocomplete="new-password">
+                        @error('password')
+                        <div style="font-size:.72rem;color:#dc2626;margin-top:.3rem">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    @endif
                     <div class="d-flex gap-2 justify-content-end">
                         <a href="{{ route('admin.utilisateurs') }}" class="sp-btn sp-btn-ghost">
                             <i class="bi bi-arrow-left"></i> Annuler

@@ -44,6 +44,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::post('/impersonate/leave', [AdminController::class, 'leaveImpersonation'])->name('impersonate.leave');
 });
 
 // ═══════════════════════════════════════════════════════════════
@@ -242,6 +243,10 @@ Route::middleware(['auth', 'verified', 'admin.approved'])
              ->name('utilisateurs.delete');
         Route::post('/utilisateurs/{id}/reset-password', [AdminController::class, 'resetUserPassword'])
              ->name('utilisateurs.reset-password');
+        Route::post('/utilisateurs/{id}/toggle-active', [AdminController::class, 'toggleUserActive'])
+             ->name('utilisateurs.toggle-active');
+        Route::post('/utilisateurs/{id}/impersonate', [AdminController::class, 'impersonateUser'])
+             ->name('utilisateurs.impersonate');
 
         // ── Offres ────────────────────────────────────────────────
         Route::get('/offres',               [AdminController::class, 'offres'])

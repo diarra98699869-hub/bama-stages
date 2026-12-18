@@ -137,11 +137,30 @@
                            class="sp-btn sp-btn-ghost sp-btn-sm" title="Modifier">
                             <i class="bi bi-pencil-fill"></i>
                         </a>
+                        @if(Auth::user()->isSuperAdmin() && !$u->isSuperAdmin() && $u->id !== Auth::id())
+                        <form method="POST"
+                              action="{{ route('admin.utilisateurs.impersonate', $u->id) }}"
+                              onsubmit="return confirm('Se connecter en tant que {{ addslashes($u->name) }} ?')">
+                            @csrf
+                            <button type="submit" class="sp-btn sp-btn-primary sp-btn-sm" title="Se connecter en tant que cet utilisateur (Impersonnation)">
+                                <i class="bi bi-person-bounding-box"></i>
+                            </button>
+                        </form>
+                        @php $isActiveAcc = !is_null($u->email_verified_at) && !$u->isRejectedAdmin(); @endphp
+                        <form method="POST"
+                              action="{{ route('admin.utilisateurs.toggle-active', $u->id) }}"
+                              onsubmit="return confirm('{{ $isActiveAcc ? 'Désactiver' : 'Activer' }} le compte de {{ addslashes($u->name) }} ?')">
+                            @csrf
+                            <button type="submit" class="sp-btn {{ $isActiveAcc ? 'sp-btn-success' : 'sp-btn-ghost' }} sp-btn-sm" title="{{ $isActiveAcc ? 'Compte actif — Cliquer pour désactiver' : 'Compte inactif — Cliquer pour activer' }}">
+                                <i class="bi {{ $isActiveAcc ? 'bi-toggle-on' : 'bi-toggle-off' }}"></i>
+                            </button>
+                        </form>
+                        @endif
                         <form method="POST"
                               action="{{ route('admin.utilisateurs.reset-password', $u->id) }}"
                               onsubmit="return confirm('Réinitialiser le mot de passe de {{ addslashes($u->name) }} ?')">
                             @csrf
-                            <button type="submit" class="sp-btn sp-btn-amber sp-btn-sm" title="Réinitialiser mot de passe">
+                            <button type="submit" class="sp-btn sp-btn-amber sp-btn-sm" title="Réinitialiser mot de passe par email">
                                 <i class="bi bi-key-fill"></i>
                             </button>
                         </form>

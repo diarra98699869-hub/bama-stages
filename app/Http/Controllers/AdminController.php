@@ -289,12 +289,18 @@ class AdminController extends Controller
             'name'      => ['required', 'string', 'max:255'],
             'email'     => ['required', 'email', "unique:users,email,$id"],
             'role_user' => ['required', 'in:' . implode(',', $allowedRoles)],
+            'password'  => ['nullable', 'string', 'min:8'],
         ]);
 
-        $user->update($request->only('name', 'email', 'role_user'));
+        $data = $request->only('name', 'email', 'role_user');
+        if ($request->filled('password') && Auth::user()->isSuperAdmin()) {
+            $data['password'] = Hash::make($request->password);
+        }
+
+        $user->update($data);
 
         return redirect()->route('admin.utilisateurs')
-            ->with('success', 'Utilisateur modifié.');
+            ->with('success', 'Utilisateur modifié avec succès.');
     }
 
     public function deleteUser(int $id): \Illuminate\Http\RedirectResponse
@@ -332,13 +338,98 @@ class AdminController extends Controller
             return back()->with('error', 'Action non autorisée.');
         }
 
-        // Générer un mot de passe sécurisé aléatoire (14+ caractères)
-        $newPwd = \Illuminate\Support\Str::random(12) . '!@';
+        // Générer un mot de passe sécurisé aléatoire et l'envoyer par email
+        $newPwd = \Illuminate\Support\Str::random(10) . '!9';
         $user->update(['password' => Hash::make($newPwd)]);
 
-        // ⚠️ NE PAS afficher le mot de passe en clair. Envoyer par email uniquement.
-        // TODO: Implémenter envoi email avec mot de passe temporaire
-        return back()->with('success', "Mot de passe réinitialisé. Un email de confirmation a été envoyé à {$user->email}");
+        try {
+            \Illuminate\Support\Facades\Mail::raw(
+                "Bonjour {$user->name},\n\nVotre mot de passe BamaStages a été réinitialisé par un administrateur.\n\nNouveau mot de passe temporaire : {$newPwd}\n\nNous vous recommandons de le modifier dès votre prochaine connexion dans Paramètres.\n\nL'équipe BamaStages",
+                fn($m) => $m->to($user->email)->subject('Réinitialisation de votre mot de passe — BamaStages')
+            );
+            return back()->with('success', "Mot de passe réinitialisé et envoyé par email à {$user->email}.");
+        } catch (\Throwable $e) {
+            return back()->with('success', "Mot de passe réinitialisé pour {$user->email} (échec envoi email : vérifiez SMTP).");
+        }
+    }
+
+    /**
+     * Activer ou désactiver un compte utilisateur (Super Admin uniquement).
+     */
+    public function toggleUserActive(int $id): \Illuminate\Http\RedirectResponse
+    {
+        $this->requireSuperAdmin();
+
+        $user = User::findOrFail($id);
+        if ($user->id === Auth::id() || $user->isSuperAdmin()) {
+            return back()->with('error', 'Impossible de désactiver le Super Administrateur.');
+        }
+
+        $currentlyActive = ! is_null($user->email_verified_at) && ! $user->isRejectedAdmin();
+
+        if ($currentlyActive) {
+            $updates = ['email_verified_at' => null];
+            if ($user->isAdmin()) {
+                $updates['admin_status'] = User::ADMIN_REJECTED;
+            }
+            $user->update($updates);
+            return back()->with('success', "Le compte de {$user->name} a été désactivé.");
+        }
+
+        $updates = ['email_verified_at' => now()];
+        if ($user->isAdmin()) {
+            $updates['admin_status'] = User::ADMIN_APPROVED;
+        }
+        $user->update($updates);
+        return back()->with('success', "Le compte de {$user->name} a été activé.");
+    }
+
+    /**
+     * Impersonnation : se connecter en tant qu'un autre utilisateur (Super Admin uniquement).
+     */
+    public function impersonateUser(int $id): \Illuminate\Http\RedirectResponse
+    {
+        $this->requireSuperAdmin();
+
+        $target = User::findOrFail($id);
+        if ($target->id === Auth::id() || $target->isSuperAdmin()) {
+            return back()->with('error', 'Vous êtes déjà connecté en tant que Super Administrateur.');
+        }
+
+        session(['impersonator_id' => Auth::id()]);
+        Auth::login($target);
+
+        if ($target->isStagiaire()) {
+            return redirect()->route('stagiaire.dashboard')
+                ->with('info', "Mode impersonnation actif : connecté en tant que {$target->name}.");
+        }
+        if ($target->isEntreprise()) {
+            return redirect()->route('entreprise.dashboard')
+                ->with('info', "Mode impersonnation actif : connecté en tant que {$target->name}.");
+        }
+        return redirect()->route('admin.dashboard')
+            ->with('info', "Mode impersonnation actif : connecté en tant que {$target->name}.");
+    }
+
+    /**
+     * Quitter le mode impersonnation et revenir en Super Administrateur.
+     */
+    public function leaveImpersonation(): \Illuminate\Http\RedirectResponse
+    {
+        $impersonatorId = session()->pull('impersonator_id');
+        if (! $impersonatorId) {
+            return redirect('/');
+        }
+
+        $superAdmin = User::find($impersonatorId);
+        if (! $superAdmin || ! $superAdmin->isSuperAdmin()) {
+            return redirect('/');
+        }
+
+        Auth::login($superAdmin);
+
+        return redirect()->route('admin.utilisateurs')
+            ->with('success', 'Retour au compte Super Administrateur.');
     }
 
     // ══════════════════════════════════════════════════════════════════════════

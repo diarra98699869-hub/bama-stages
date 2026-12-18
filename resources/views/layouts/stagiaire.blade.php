@@ -387,6 +387,18 @@
 </head>
 <body>
 
+@if(session()->has('impersonator_id'))
+<div style="background:#b91c1c;color:#fff;padding:.55rem 1rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.75rem;font-size:.82rem;font-weight:600;position:sticky;top:0;z-index:2000;box-shadow:0 4px 12px rgba(0,0,0,.2)">
+    <span><i class="bi bi-person-bounding-box me-1"></i> Mode Impersonnation : connecté en tant que <strong>{{ Auth::user()->name }}</strong> ({{ Auth::user()->role_user }})</span>
+    <form method="POST" action="{{ route('impersonate.leave') }}" style="margin:0">
+        @csrf
+        <button type="submit" style="background:#fff;color:#b91c1c;border:none;border-radius:8px;padding:.3rem .85rem;font-size:.78rem;font-weight:700;cursor:pointer">
+            <i class="bi bi-box-arrow-left me-1"></i> Revenir en Super Admin
+        </button>
+    </form>
+</div>
+@endif
+
 <div class="sp-wrapper">
 
     {{-- ── Sidebar ──────────────────────────────────────── --}}
