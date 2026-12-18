@@ -44,7 +44,38 @@
     .sp-wrapper{display:flex;min-height:100vh}
     .sp-main{flex:1;min-width:0;display:flex;flex-direction:column}
     .sp-content{flex:1;padding:2rem 1.75rem}
-    @media(max-width:767.98px){.sp-content{padding:1.25rem 1rem}}
+    @media(max-width:991.98px){.sp-content{padding:1.1rem .85rem 5.5rem}}
+    @media(max-width:767.98px){
+        html,body{overflow-x:clip!important;-webkit-tap-highlight-color:transparent}
+        input:not([type="checkbox"]):not([type="radio"]),select,textarea{font-size:16px!important}
+        .sp-card-header{flex-wrap:wrap;padding:.9rem 1rem;gap:.6rem}
+        .sp-card-body{padding:1rem}
+        .sp-stat-card{padding:1rem;gap:.9rem}
+        .sp-stat-card .icon-wrap{width:44px;height:44px;font-size:1.15rem}
+        .sp-stat-card .stat-num{font-size:1.5rem}
+        .sp-btn{min-height:40px}
+        .sp-toast{left:.75rem;right:.75rem;bottom:4.75rem;min-width:0}
+        .msg-bubble{max-width:86%}
+        table.table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    }
+    .bs-mobile-nav{display:none}
+    @media(max-width:991.98px){
+        .bs-mobile-nav{
+            display:grid;grid-template-columns:repeat(5,1fr);
+            position:fixed;bottom:0;left:0;right:0;z-index:1030;
+            background:rgba(13,27,42,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+            border-top:1px solid rgba(255,255,255,.08);
+            padding:.35rem .25rem max(.35rem,env(safe-area-inset-bottom,0px));
+            box-shadow:0 -8px 28px rgba(0,0,0,.22);
+        }
+        .bs-mobile-nav a,.bs-mobile-nav button{
+            display:flex;flex-direction:column;align-items:center;justify-content:center;
+            gap:2px;padding:.35rem .2rem;border:none;background:none;
+            color:#94a3b8;font-size:.64rem;font-weight:700;text-decoration:none;cursor:pointer;
+        }
+        .bs-mobile-nav a i,.bs-mobile-nav button i{font-size:1.15rem;line-height:1}
+        .bs-mobile-nav a.active{color:#60a5fa}
+    }
 
     /* Stat cards */
     .sp-stat-card{background:#fff;border-radius:var(--sp-radius-lg);border:1.5px solid var(--sp-border);
@@ -149,6 +180,26 @@
         </main>
     </div>
 </div>
+
+{{-- Mobile Bottom Nav (Entreprise) --}}
+@php $entCur = Route::currentRouteName(); @endphp
+<nav class="bs-mobile-nav" aria-label="Navigation entreprise mobile">
+    <a href="{{ route('entreprise.dashboard') }}" class="{{ $entCur === 'entreprise.dashboard' ? 'active' : '' }}">
+        <i class="bi bi-grid-1x2-fill"></i><span>Accueil</span>
+    </a>
+    <a href="{{ route('entreprise.offres') }}" class="{{ str_starts_with($entCur ?? '', 'entreprise.offres') ? 'active' : '' }}">
+        <i class="bi bi-briefcase-fill"></i><span>Offres</span>
+    </a>
+    <a href="{{ route('entreprise.candidatures') }}" class="{{ $entCur === 'entreprise.candidatures' ? 'active' : '' }}">
+        <i class="bi bi-people-fill"></i><span>Candidats</span>
+    </a>
+    <a href="{{ route('entreprise.messages') }}" class="{{ $entCur === 'entreprise.messages' ? 'active' : '' }}">
+        <i class="bi bi-chat-dots-fill"></i><span>Messages</span>
+    </a>
+    <button type="button" onclick="openEntSidebar()">
+        <i class="bi bi-list"></i><span>Menu</span>
+    </button>
+</nav>
 
 {{-- Toasts --}}
 @foreach(['success'=>['#dcfce7','#16a34a','bi-check-circle-fill','Succès'],

@@ -25,7 +25,8 @@
 
         /* ── Reset minimal ───────────────────────────── */
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-        html,body{height:100%;overflow:hidden}
+        html,body{min-height:100dvh;overflow-x:clip;overflow-y:auto;-webkit-overflow-scrolling:touch}
+        @media(max-width:767px){input,select,textarea{font-size:16px!important}}
 
         /* ── Fond animé ──────────────────────────────── */
         #bs-bg {
@@ -94,7 +95,7 @@
                 0 32px 64px rgba(0,0,0,.45),
                 0 4px 24px rgba(0,0,0,.3);
         }
-        @media(max-width:479px){.bs-card{padding:32px 24px;border-radius:20px}}
+        @media(max-width:479px){.bs-card{padding:26px 18px;border-radius:18px}}
 
         /* ── Logo ────────────────────────────────────── */
         .bs-logo-box {

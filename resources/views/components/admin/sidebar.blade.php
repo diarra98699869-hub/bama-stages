@@ -47,12 +47,12 @@
             </div>
         </a>
 
-        <button onclick="closeAdminSidebar()" class="hide-md"
+        <button onclick="closeAdminSidebar()" class="show-mobile-only" aria-label="Fermer le menu"
                 style="background:none;border:none;cursor:pointer;
-                       color:#475569;font-size:1rem;padding:4px;
-                       border-radius:6px;transition:color .2s"
+                       color:#94a3b8;font-size:1.15rem;padding:6px 8px;
+                       border-radius:8px;transition:color .2s"
                 onmouseover="this.style.color='#f1f5f9'"
-                onmouseout="this.style.color='#475569'">
+                onmouseout="this.style.color='#94a3b8'">
             <i class="bi bi-x-lg"></i>
         </button>
     </div>
@@ -164,12 +164,14 @@
 
                 @if($hasBadge)
                 @php
-                    $notificationCount = \App\Models\Notification::count();
+                    $badgeVal = is_int($hasBadge) ? $hasBadge : \App\Models\Notification::count();
                 @endphp
+                @if($badgeVal > 0)
                 <span style="background:#e11d48;color:#fff;font-size:.6rem;font-weight:800;
                              padding:.1rem .45rem;border-radius:99px;flex-shrink:0">
-                    {{ $notificationCount }}
+                    {{ $badgeVal }}
                 </span>
+                @endif
                 @endif
 
                 @if($active)
@@ -216,11 +218,15 @@
 </aside>
 
 <style>
+.show-mobile-only{display:none!important}
 @media(max-width:1023px){
+    .show-mobile-only{display:inline-flex!important;align-items:center;justify-content:center}
     #adm-sidebar{
         position:fixed!important;top:0;left:0;
         transform:translateX(-100%);
-        height:100vh!important;
+        height:100dvh!important;
+        width:min(280px, 84vw)!important;
+        min-width:0!important;
         box-shadow:8px 0 40px rgba(0,0,0,.5);
     }
     #adm-sidebar.open{transform:translateX(0)!important}

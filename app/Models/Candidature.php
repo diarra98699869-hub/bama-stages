@@ -20,7 +20,7 @@ class Candidature extends Model
     const STATUT_REJETEE = 'rejetee';
 
     /**
-     * La candidature appartient ├á un stagiaire (User)
+     * La candidature appartient à un stagiaire (User)
      */
     public function stagiaire(): BelongsTo
     {
@@ -28,7 +28,7 @@ class Candidature extends Model
     }
 
     /**
-     * La candidature concerne une offre sp├⌐cifique
+     * La candidature concerne une offre spécifique
      */
     public function offre(): BelongsTo
     {
@@ -42,8 +42,8 @@ class Candidature extends Model
     {
         return match($this->statut_cand) {
             self::STATUT_EN_ATTENTE => 'En attente',
-            self::STATUT_ACCEPTEE => 'Accept├⌐e',
-            self::STATUT_REJETEE => 'Rejet├⌐e',
+            self::STATUT_ACCEPTEE => 'Acceptée',
+            self::STATUT_REJETEE => 'Rejetée',
             default => 'Inconnu',
         };
     }

@@ -345,9 +345,40 @@
     .msg-bubble-in  { background: #f1f5f9; color: var(--sp-text); border-bottom-left-radius: 4px; }
     .msg-bubble-out { background: var(--sp-primary); color: #fff; border-bottom-right-radius: 4px; }
 
-    /* ── Responsive ──────────────────────── */
+    /* ── Responsive & Ultra-Responsive Smartphone Polish ── */
+    @media (max-width: 991.98px) {
+        .sp-content { padding: 1.1rem .85rem 5.5rem; }
+    }
     @media (max-width: 767.98px) {
-        .sp-content { padding: 1.25rem 1rem; }
+        html, body { overflow-x: clip !important; -webkit-tap-highlight-color: transparent; }
+        input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+        .sp-card-header { flex-wrap: wrap; padding: .9rem 1rem; gap: .6rem; }
+        .sp-card-body { padding: 1rem; }
+        .sp-stat-card { padding: 1rem; gap: .9rem; }
+        .sp-stat-card .icon-wrap { width: 44px; height: 44px; font-size: 1.15rem; }
+        .sp-stat-card .stat-num { font-size: 1.5rem; }
+        .sp-btn { min-height: 40px; }
+        .sp-toast { left: .75rem; right: .75rem; bottom: 4.75rem; min-width: 0; }
+        .msg-bubble { max-width: 86%; }
+        table.table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    }
+    .bs-mobile-nav { display: none; }
+    @media (max-width: 991.98px) {
+        .bs-mobile-nav {
+            display: grid; grid-template-columns: repeat(5, 1fr);
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 1030;
+            background: rgba(13, 27, 42, .96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255,255,255,.08);
+            padding: .35rem .25rem max(.35rem, env(safe-area-inset-bottom, 0px));
+            box-shadow: 0 -8px 28px rgba(0,0,0,.22);
+        }
+        .bs-mobile-nav a, .bs-mobile-nav button {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 2px; padding: .35rem .2rem; border: none; background: none;
+            color: #94a3b8; font-size: .64rem; font-weight: 700; text-decoration: none; cursor: pointer;
+        }
+        .bs-mobile-nav a i, .bs-mobile-nav button i { font-size: 1.15rem; line-height: 1; }
+        .bs-mobile-nav a.active { color: #4ade80; }
     }
 
     /* ── Styles additionnels injectés par la vue ──────── */
@@ -374,6 +405,26 @@
 
     </div>
 </div>
+
+{{-- Mobile Bottom Nav (Stagiaire) --}}
+@php $stagCur = Route::currentRouteName(); @endphp
+<nav class="bs-mobile-nav" aria-label="Navigation stagiaire mobile">
+    <a href="{{ route('stagiaire.dashboard') }}" class="{{ $stagCur === 'stagiaire.dashboard' ? 'active' : '' }}">
+        <i class="bi bi-grid-1x2-fill"></i><span>Accueil</span>
+    </a>
+    <a href="{{ route('stagiaire.recherche') }}" class="{{ $stagCur === 'stagiaire.recherche' ? 'active' : '' }}">
+        <i class="bi bi-search"></i><span>Stages</span>
+    </a>
+    <a href="{{ route('stagiaire.candidatures') }}" class="{{ $stagCur === 'stagiaire.candidatures' ? 'active' : '' }}">
+        <i class="bi bi-send-fill"></i><span>Suivi</span>
+    </a>
+    <a href="{{ route('stagiaire.messages') }}" class="{{ $stagCur === 'stagiaire.messages' ? 'active' : '' }}">
+        <i class="bi bi-chat-dots-fill"></i><span>Messages</span>
+    </a>
+    <button type="button" onclick="openSidebar()">
+        <i class="bi bi-list"></i><span>Menu</span>
+    </button>
+</nav>
 
 {{-- ── Toasts flash ──────────────────────────────────────── --}}
 @if(session('success'))

@@ -451,12 +451,48 @@
         padding-left: 2.2rem !important;
     }
 
-    /* ── Responsive helpers ── */
+    /* ── Responsive helpers & Ultra-Responsive Smartphone Polish ── */
     @media(max-width:1023px) {
         .hide-md { display: none !important }
+        .adm-page { padding: 1rem .85rem 5.5rem !important }
     }
     @media(max-width:767px) {
         .hide-sm { display: none !important }
+        html, body { overflow-x: clip !important; -webkit-tap-highlight-color: transparent }
+        input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important }
+        .adm-card-header, .sp-card-header { flex-wrap: wrap; padding: .85rem 1rem; gap: .6rem }
+        .adm-card-body, .sp-card-body { padding: 1rem }
+        .kpi-card, .sp-stat-card { padding: 1rem; gap: .85rem }
+        .kpi-num, .sp-stat-card .stat-num { font-size: 1.45rem }
+        .adm-tbl, .adm-table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch }
+        .adm-toast { left: .75rem; right: .75rem; bottom: 4.75rem; min-width: 0; max-width: none }
+        .adm-btn, .sp-btn { min-height: 40px }
+    }
+    .bs-mobile-nav {
+        display: none;
+    }
+    @media(max-width:1023px) {
+        .bs-mobile-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            z-index: 1030;
+            background: rgba(15, 23, 42, .96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255,255,255,.08);
+            padding: .35rem .25rem max(.35rem, env(safe-area-inset-bottom, 0px));
+            box-shadow: 0 -8px 28px rgba(0,0,0,.22);
+        }
+        .bs-mobile-nav a, .bs-mobile-nav button {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 2px; padding: .35rem .2rem; border: none; background: none;
+            color: #94a3b8; font-size: .64rem; font-weight: 700; text-decoration: none;
+            cursor: pointer; border-radius: 10px; transition: color .15s;
+        }
+        .bs-mobile-nav a i, .bs-mobile-nav button i { font-size: 1.15rem; line-height: 1 }
+        .bs-mobile-nav a.active { color: #f43f5e }
     }
 
     /* ── Dark mode scrollbar ── */
@@ -780,6 +816,26 @@
     </div>
 
 </div>
+
+{{-- ═══ MOBILE BOTTOM NAV (ADMIN) ════════════════════════════ --}}
+@php $admCur = Route::currentRouteName(); @endphp
+<nav class="bs-mobile-nav" aria-label="Navigation admin mobile">
+    <a href="{{ route('admin.dashboard') }}" class="{{ $admCur === 'admin.dashboard' ? 'active' : '' }}">
+        <i class="bi bi-grid-1x2-fill"></i><span>Accueil</span>
+    </a>
+    <a href="{{ route('admin.utilisateurs') }}" class="{{ str_starts_with($admCur ?? '', 'admin.utilisateurs') ? 'active' : '' }}">
+        <i class="bi bi-people-fill"></i><span>Comptes</span>
+    </a>
+    <a href="{{ route('admin.offres') }}" class="{{ $admCur === 'admin.offres' ? 'active' : '' }}">
+        <i class="bi bi-briefcase-fill"></i><span>Offres</span>
+    </a>
+    <a href="{{ route('admin.candidatures') }}" class="{{ $admCur === 'admin.candidatures' ? 'active' : '' }}">
+        <i class="bi bi-send-fill"></i><span>Suivi</span>
+    </a>
+    <button type="button" onclick="openAdminSidebar()">
+        <i class="bi bi-list"></i><span>Menu</span>
+    </button>
+</nav>
 
 {{-- ═══ TOASTS ════════════════════════════════════════════════ --}}
 @php

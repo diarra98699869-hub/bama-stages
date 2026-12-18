@@ -74,11 +74,18 @@
 #hero .hero-title {
     font-family: 'Poppins', sans-serif;
     font-weight: 900;
-    font-size: clamp(2.4rem, 5.5vw, 4rem);
-    line-height: 1.1;
+    font-size: clamp(1.85rem, 6vw, 4rem);
+    line-height: 1.12;
     color: #fff;
     margin-bottom: 1.25rem;
     animation: fadeDown .7s .35s both;
+}
+@media (max-width: 575.98px) {
+    #hero { padding-top: 5.5rem; padding-bottom: 3rem; min-height: auto; }
+    #hero .hero-desc { font-size: .95rem; margin-bottom: 1.5rem; }
+    .search-bar-wrap { flex-direction: column; align-items: stretch; padding: .75rem; gap: .6rem; }
+    .search-bar-wrap .sb-input { padding: .6rem .5rem; font-size: 16px; }
+    .search-bar-wrap button, .search-bar-wrap a { width: 100%; justify-content: center; min-height: 46px; }
 }
 #hero .hero-title .highlight {
     background: linear-gradient(90deg, #60a5fa, #34d399);
