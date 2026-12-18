@@ -60,12 +60,12 @@ class MessageController extends Controller
     /**
      * Envoyer un message
      */
-    public function store(Request $request, User $receiver)
+    public function store(Request $request, User $user)
     {
         $sender = Auth::user();
         
         // Vérifier que les utilisateurs peuvent communiquer
-        if (!$this->canCommunicate($sender, $receiver)) {
+        if (!$this->canCommunicate($sender, $user)) {
             throw ValidationException::withMessages([
                 'content' => 'Vous ne pouvez pas communiquer avec cet utilisateur.',
             ]);
@@ -76,12 +76,12 @@ class MessageController extends Controller
         ]);
         
         // Trouver la candidature associée (si elle existe)
-        $candidatureId = $this->findRelatedCandidature($sender, $receiver);
+        $candidatureId = $this->findRelatedCandidature($sender, $user);
         
         // Créer le message
         $message = Message::create([
             'sender_id' => $sender->id,
-            'receiver_id' => $receiver->id,
+            'receiver_id' => $user->id,
             'candidature_id' => $candidatureId,
             'content' => $request->content,
             'read' => false,

@@ -1,43 +1,26 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 
+/**
+ * Cette migration ne crée plus de données.
+ *
+ * La création du compte Super Administrateur se fait via :
+ *   php artisan db:seed --class=SuperAdminSeeder
+ *
+ * Les variables d'environnement SUPER_ADMIN_EMAIL et SUPER_ADMIN_PASSWORD
+ * doivent être définies dans .env avant d'exécuter le seeder.
+ */
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        // Créer un super admin s'il n'existe pas déjà
-        $superAdminExists = DB::table('users')
-            ->where('email', 'admin@bamaistages.ml')
-            ->exists();
-
-        if (!$superAdminExists) {
-            DB::table('users')->insert([
-                'name' => 'Super Admin',
-                'email' => 'admin@bamaistages.ml',
-                'email_verified_at' => now(),
-                'password' => Hash::make('BamaStages2026!'),
-                'role_user' => 'Admin',
-                'admin_status' => 'approved',
-                'is_super_admin' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
-        }
+        // Aucune insertion : le compte Super Admin est créé via le Seeder.
+        // Voir database/seeders/SuperAdminSeeder.php
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        DB::table('users')
-            ->where('email', 'admin@bamaistages.ml')
-            ->delete();
+        // Rien à annuler.
     }
 };

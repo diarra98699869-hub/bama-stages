@@ -77,9 +77,12 @@ $palettes = [
                 {{ Str::limit($offre->desc_offre, 100) }}
             </p>
             <div class="d-flex gap-2 mt-auto pt-2" style="border-top:1px solid #f1f5f9">
-                <button class="sp-btn sp-btn-danger sp-btn-sm">
-                    <i class="bi bi-bookmark-x-fill"></i> Retirer
-                </button>
+                <form method="POST" action="{{ route('stagiaire.sauvegarder', $offre->id) }}" style="display:inline">
+                    @csrf
+                    <button type="submit" class="sp-btn sp-btn-danger sp-btn-sm">
+                        <i class="bi bi-bookmark-x-fill"></i> Retirer
+                    </button>
+                </form>
                 <a href="{{ route('stagiaire.recherche') }}"
                    class="sp-btn sp-btn-ghost sp-btn-sm flex-grow-1 justify-content-center">
                     Voir l'offre

@@ -490,9 +490,10 @@
                 </div>
                 <ul class="ft-links" style="gap:.5rem">
                     <li>
-                        <a href="mailto:bamastages@gmail.com">
+                        <a href="mailto:bamastages2@gmail.com">
+
                             <i class="bi bi-envelope-fill" style="color:var(--primary);width:18px"></i>
-                            bamastages@gmail.com
+                            bamastages2@gmail.com
                         </a>
                     </li>
                     <li>

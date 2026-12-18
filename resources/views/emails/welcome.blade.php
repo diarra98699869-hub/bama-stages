@@ -175,7 +175,7 @@ Accéder à mon espace →
 </p>
 
 <p style="font-family:Arial,sans-serif;font-size:0.78rem;color:#94a3b8;margin:14px 0 0 0;">
-    <a href="mailto:bamastages@gmail.com" style="color:#2563eb;text-decoration:none;">bamastages@gmail.com</a>
+    <a href="mailto:bamastages2@gmail.com" style="color:#2563eb;text-decoration:none;">bamastages2@gmail.com</a>
     &nbsp;·&nbsp;
     <a href="{{ url('/') }}" style="color:#2563eb;text-decoration:none;">bamastages.ml</a>
 </p>

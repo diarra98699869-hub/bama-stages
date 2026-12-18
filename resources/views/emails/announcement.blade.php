@@ -75,7 +75,7 @@ Accéder à BamaStages →
 
 <p style="font-family:Arial,sans-serif;font-size:.73rem;color:#94a3b8;margin:0;line-height:1.6;">
     Cet email a été envoyé par l'équipe administrative de BamaStages.<br>
-    <a href="mailto:bamastages@gmail.com" style="color:#2563eb;text-decoration:none;">bamastages@gmail.com</a>
+    <a href="mailto:bamastages2@gmail.com" style="color:#2563eb;text-decoration:none;">bamastages2@gmail.com</a>
     &nbsp;·&nbsp;
     <a href="{{ url('/') }}" style="color:#2563eb;text-decoration:none;">bamastages.ml</a>
 </p>

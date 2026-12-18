@@ -20,7 +20,7 @@ return new class extends Migration
         // Clé étrangère reliée à l'offre (table offres)
         $table->foreignId('offre_id')->constrained('offres')->onDelete('cascade');
         
-        $table->string('statut_cand', 30)->default('En attente'); // En attente, Sélectionné, Rejeté
+        $table->string('statut_cand', 30)->default('en_attente'); // en_attente, acceptee, rejetee
         
         $table->timestamps(); // created_at fera office de date_postulation
         });

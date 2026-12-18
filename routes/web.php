@@ -83,16 +83,20 @@ Route::middleware(['auth', 'verified', 'stagiaire.only'])
              ->name('recherche');
 
         // ── Postuler à une offre (POST) ───────────────────────────
-        Route::post('/offres/{offre}/postuler', [StagiaireController::class, 'postuler'])
+        Route::post('/offres/{offreId}/postuler', [StagiaireController::class, 'postuler'])
              ->name('postuler');
 
         // ── Mes candidatures ──────────────────────────────────────
         Route::get('/candidatures',   [StagiaireController::class, 'candidatures'])
              ->name('candidatures');
 
-        // ── Offres sauvegardées ───────────────────────────────────
+        // ── Offres savegardées ───────────────────────────────────
         Route::get('/sauvegardes',    [StagiaireController::class, 'sauvegardes'])
              ->name('sauvegardes');
+
+        // ── Sauvegarder / Retirer une offre (AJAX) ───────────────
+        Route::post('/offres/{offreId}/sauvegarder', [StagiaireController::class, 'toggleSauvegarde'])
+             ->name('sauvegarder');
 
         // ── Notifications ─────────────────────────────────────────
         Route::get('/notifications',  [StagiaireController::class, 'notifications'])
@@ -151,6 +155,12 @@ Route::middleware(['auth', 'verified', 'entreprise.only'])
         Route::post('/candidatures/{id}/rejeter',  [EntrepriseController::class, 'rejeterCandidature'])
              ->name('candidatures.rejeter');
 
+        // ── CV d'un candidat (consultation sécurisée) ─────────────
+        Route::get('/candidats/{stagiaireId}/cv/voir',         [EntrepriseController::class, 'voirCvCandidat'])
+             ->name('candidats.cv.voir');
+        Route::get('/candidats/{stagiaireId}/cv/telecharger',  [EntrepriseController::class, 'telechargerCvCandidat'])
+             ->name('candidats.cv.telecharger');
+
         // ── Recherche stagiaires ──────────────────────────────────
         Route::get('/stagiaires',           [EntrepriseController::class, 'stagiaires'])
              ->name('stagiaires');
@@ -158,6 +168,8 @@ Route::middleware(['auth', 'verified', 'entreprise.only'])
         // ── Entretiens ────────────────────────────────────────────
         Route::get('/entretiens',           [EntrepriseController::class, 'entretiens'])
              ->name('entretiens');
+        Route::post('/entretiens',          [EntrepriseController::class, 'storeEntretien'])
+             ->name('entretiens.store');
 
         // ── Messages ──────────────────────────────────────────────
         Route::get('/messages',             [EntrepriseController::class, 'messages'])

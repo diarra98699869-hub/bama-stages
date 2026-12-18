@@ -273,6 +273,7 @@
 <script>
 const chartLabels = @json($chartData['labels']);
 const chartData   = @json($chartData['data']);
+const chartOffresData = @json($chartOffres['data']);
 
 /* ── Palette commune ─────────────────── */
 const blue   = '#1447e6';
@@ -316,9 +317,9 @@ new Chart(document.getElementById('chartStatuts'), {
         labels: ['En attente', 'Acceptées', 'Refusées'],
         datasets: [{
             data: [
-                {{ $stats['candidatures'] - $stats['recrutes'] }},
-                {{ $stats['recrutes'] }},
-                0
+                {{ ($stats['candidatures'] ?? 0) - ($stats['recrutes'] ?? 0) - ($stats['rejetees'] ?? 0) }},
+                {{ $stats['recrutes'] ?? 0 }},
+                {{ $stats['rejetees'] ?? 0 }}
             ],
             backgroundColor: ['#fef3c7','#dcfce7','#fee2e2'],
             borderColor:     ['#b45309','#15803d','#dc2626'],
@@ -341,7 +342,7 @@ new Chart(document.getElementById('chartOffres'), {
         labels: chartLabels,
         datasets: [{
             label: 'Offres',
-            data: [1,0,1,2,1,{{ $stats['offres_total'] }}],
+            data: chartOffresData,
             backgroundColor: 'rgba(249,115,22,.15)',
             borderColor: orange,
             borderWidth: 2,

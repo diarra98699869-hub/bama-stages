@@ -76,7 +76,7 @@
                             </p>
                             <input type="file" 
                                    id="affiche" 
-                                   name="affiche_file" 
+                                   name="affiche" 
                                    accept="image/*"
                                    style="display:none">
                             <button type="button" 

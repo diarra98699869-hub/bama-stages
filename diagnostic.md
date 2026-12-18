@@ -7,11 +7,11 @@
 - Aucune modification de structure de base de données n'a été faite dans cette reprise.
 
 ## Vérification Super Admin
-- Compte existant : balamamamadou254@gmail.com
+- Compte existant : [email défini dans SUPER_ADMIN_EMAIL]
 - Rôle : Admin
 - Statut : approved
 - Super admin : true
-- Mot de passe initial connu lors du seed : Mopti223
+- Mot de passe : [défini dans SUPER_ADMIN_PASSWORD — ne jamais stocker en clair]
 - La vérification côté application a été contrôlée sans modifier la structure de la base.
 
 ## Problèmes corrigés

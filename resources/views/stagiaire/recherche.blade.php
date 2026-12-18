@@ -221,6 +221,8 @@
         {{-- État vide --}}
         <div class="sp-card">
             <div class="sp-card-body text-center py-5">
+                @if(request()->hasAny(['q', 'entreprise', 'domaine', 'ville', 'duree', 'type']))
+                {{-- Recherche active sans résultat --}}
                 <div style="font-size:3.5rem;margin-bottom:1rem">🔍</div>
                 <h5 style="font-family:'Poppins',sans-serif;font-weight:700;
                            color:#0f172a;margin-bottom:.5rem">
@@ -233,6 +235,26 @@
                    class="sp-btn sp-btn-primary">
                     <i class="bi bi-arrow-counterclockwise"></i> Réinitialiser
                 </a>
+                @else
+                {{-- Catalogue vide : aucune offre publiée pour le moment --}}
+                <div style="font-size:3.5rem;margin-bottom:1rem">📋</div>
+                <h5 style="font-family:'Poppins',sans-serif;font-weight:700;
+                           color:#0f172a;margin-bottom:.5rem">
+                    Aucune offre disponible pour le moment
+                </h5>
+                <p style="color:#94a3b8;font-size:.9rem;max-width:400px;margin:0 auto 1.5rem;line-height:1.65">
+                    Aucune offre de stage n'a encore été publiée sur la plateforme.
+                    Revenez prochainement pour découvrir de nouvelles opportunités.
+                </p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <span style="display:inline-flex;align-items:center;gap:.45rem;
+                                 font-size:.8rem;color:#64748b;background:#f8fafc;
+                                 border:1px solid #e2e8f5;padding:.4rem 1rem;border-radius:99px">
+                        <i class="bi bi-bell" style="color:#1447e6"></i>
+                        Les nouvelles offres apparaîtront ici automatiquement
+                    </span>
+                </div>
+                @endif
             </div>
         </div>
         @else
@@ -255,13 +277,19 @@
         @endphp
         <div class="col-md-6" data-sp-animate data-delay="{{ ($idx % 4) * 80 }}">
             <div class="offre-search-card">
-                {{-- Image offre (si existe) --}}
+                {{-- Image offre (si existe) ou image par défaut --}}
                 @if($offre->affiche_path)
                 <div style="margin-bottom:1rem;border-radius:12px;overflow:hidden;
                             background:#f1f5f9;height:140px">
                     <img src="{{ route('offres.image', $offre) }}"
                          alt="{{ $offre->titre_offre }}"
                          style="width:100%;height:100%;object-fit:cover">
+                </div>
+                @else
+                <div style="margin-bottom:1rem;border-radius:12px;overflow:hidden;
+                            background:linear-gradient(135deg,{{ $ic }} 0%,{{ $bg }} 100%);
+                            height:140px;display:flex;align-items:center;justify-content:center">
+                    <i class="bi bi-briefcase-fill" style="font-size:2.5rem;color:rgba(255,255,255,.55)"></i>
                 </div>
                 @endif
 
@@ -314,21 +342,23 @@
                         {{ $offre->created_at->diffForHumans() }}
                     </span>
                     <div class="d-flex gap-2">
-                        {{-- Sauvegarder --}}
+                        {{-- Sauvegarder (AJAX) --}}
                         <button title="Sauvegarder"
+                                data-offre-id="{{ $offre->id }}"
+                                class="btn-sauvegarder"
                                 style="width:32px;height:32px;border-radius:8px;
                                        background:#f1f5f9;border:1.5px solid #e2e8f5;
                                        color:#64748b;font-size:.85rem;cursor:pointer;
                                        display:flex;align-items:center;justify-content:center;
                                        transition:all .2s"
                                 onmouseover="this.style.background='#fdf4ff';this.style.color='#9333ea';this.style.borderColor='#9333ea'"
-                                onmouseout="this.style.background='#f1f5f9';this.style.color='#64748b';this.style.borderColor='#e2e8f5'">
-                            <i class="bi bi-bookmark"></i>
+                                onmouseout="this.style.background='#f1f5f9';this.style.color='{{ in_array($offre->id, $savedIds) ? '#9333ea' : '#64748b' }}';this.style.borderColor='{{ in_array($offre->id, $savedIds) ? '#9333ea' : '#e2e8f5' }}'">
+                            <i class="bi {{ in_array($offre->id, $savedIds) ? 'bi-bookmark-fill' : 'bi-bookmark' }}"
+                               style="color:{{ in_array($offre->id, $savedIds) ? '#9333ea' : '' }}"></i>
                         </button>
 
-                        {{-- Voir --}}
-                        <a href="#" 
-                           onclick="alert('{{ addslashes($offre->desc_offre) }}'); return false;"
+                        {{-- Voir (modal) --}}
+                        <button onclick="showOffreDetail({{ $offre->id }}, {{ json_encode($offre->titre_offre) }}, {{ json_encode($offre->desc_offre) }}, {{ json_encode($offre->affiche_path) }}, {{ json_encode($offre->entreprise->name ?? 'Entreprise') }}, '{{ $offre->created_at->format('d M Y') }}')"
                            style="background:#f1f5f9;color:#334155;border:1.5px solid #e2e8f5;
                                    border-radius:8px;padding:.3rem .8rem;font-size:.78rem;
                                    font-weight:600;cursor:pointer;transition:all .2s;
@@ -336,7 +366,7 @@
                            onmouseover="this.style.background='#eff6ff';this.style.color='#1447e6';this.style.borderColor='#1447e6'"
                            onmouseout="this.style.background='#f1f5f9';this.style.color='#334155';this.style.borderColor='#e2e8f5'">
                             Voir
-                        </a>
+                        </button>
 
                         {{-- Postuler --}}
                         <form method="POST" action="{{ route('stagiaire.postuler', $offre->id) }}">
@@ -363,4 +393,114 @@
     </div>
 </div>
 
+@endsection
+
+{{-- ═══ MODAL : Détail d'une offre ═════════════════════════════════ --}}
+<div id="offreDetailModal" style="display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:rgba(0,0,0,.5);backdrop-filter:blur(4px)">
+    <div style="background:#fff;border-radius:20px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.3)">
+        {{-- Image --}}
+        <div id="modalImage" style="width:100%;height:200px;border-radius:20px 20px 0 0;overflow:hidden;background:#f1f5f9">
+            <img id="modalImg" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:none">
+            <div id="modalImgPlaceholder" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1447e6,#eff6ff)">
+                <i class="bi bi-briefcase-fill" style="font-size:3rem;color:rgba(255,255,255,.5)"></i>
+            </div>
+        </div>
+
+        <div style="padding:1.75rem">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <h5 id="modalTitre" style="font-family:'Poppins',sans-serif;font-weight:800;font-size:1.2rem;color:#0f172a;margin-bottom:.25rem"></h5>
+                    <div id="modalEntreprise" style="font-size:.82rem;color:#64748b"></div>
+                </div>
+                <button type="button" onclick="closeOffreDetail()"
+                        style="background:none;border:none;font-size:1.4rem;color:#94a3b8;cursor:pointer;padding:.25rem .5rem">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div id="modalDate" style="font-size:.75rem;color:#94a3b8;margin-bottom:.75rem"></div>
+
+            <p id="modalDesc" style="font-size:.88rem;color:#475569;line-height:1.7;margin-bottom:1.5rem;white-space:pre-wrap"></p>
+
+            <div class="d-flex gap-2 justify-content-end">
+                <button type="button" class="sp-btn sp-btn-ghost" onclick="closeOffreDetail()">
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section('page-scripts')
+<script>
+const csrfToken = '{{ csrf_token() }}';
+
+// ── Bouton Sauvegarder (AJAX) ─────────────────────────────────
+document.querySelectorAll('.btn-sauvegarder').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const offreId = this.dataset.offreId;
+        const icon = this.querySelector('i');
+
+        fetch('/stagiaire/offres/' + offreId + '/sauvegarder', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': csrfToken,
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({})
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.saved) {
+                icon.className = 'bi bi-bookmark-fill';
+                icon.style.color = '#9333ea';
+                this.style.color = '#9333ea';
+                this.style.borderColor = '#9333ea';
+            } else {
+                icon.className = 'bi bi-bookmark';
+                icon.style.color = '';
+                this.style.color = '#64748b';
+                this.style.borderColor = '#e2e8f5';
+            }
+        })
+        .catch(err => console.error('Erreur sauvegarde:', err));
+    });
+});
+
+// ── Modal détail offre ───────────────────────────────────────
+function showOffreDetail(id, titre, desc, affichePath, entreprise, date) {
+    document.getElementById('modalTitre').textContent = titre;
+    document.getElementById('modalEntreprise').innerHTML = '<i class="bi bi-building me-1"></i>' + entreprise;
+    document.getElementById('modalDesc').textContent = desc;
+    document.getElementById('modalDate').innerHTML = '<i class="bi bi-calendar3 me-1"></i> Publié le ' + date;
+
+    const img = document.getElementById('modalImg');
+    const placeholder = document.getElementById('modalImgPlaceholder');
+
+    if (affichePath) {
+        img.src = '/offres/' + id + '/image';
+        img.alt = titre;
+        img.style.display = 'block';
+        placeholder.style.display = 'none';
+        img.onerror = function() {
+            this.style.display = 'none';
+            placeholder.style.display = 'flex';
+        };
+    } else {
+        img.style.display = 'none';
+        placeholder.style.display = 'flex';
+    }
+
+    document.getElementById('offreDetailModal').style.display = 'flex';
+}
+
+function closeOffreDetail() {
+    document.getElementById('offreDetailModal').style.display = 'none';
+}
+
+document.getElementById('offreDetailModal').addEventListener('click', function(e) {
+    if (e.target === this) this.style.display = 'none';
+});
+</script>
 @endsection

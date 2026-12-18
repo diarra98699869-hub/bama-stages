@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Candidature;
 use App\Models\Offre;
+use App\Models\OffreSauvegardee;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -24,7 +25,7 @@ class StagiaireController extends Controller
                             ->where('statut_cand', 'acceptee')->count(),
             'attente'  => Candidature::where('stagiaire_id', $user->id)
                             ->where('statut_cand', 'en_attente')->count(),
-            'sauv'     => 0, // À relier à une table favoris quand elle existera
+            'sauv'     => OffreSauvegardee::where('stagiaire_id', $user->id)->count(),
         ];
 
         // 5 candidatures récentes pour l'aperçu du dashboard
@@ -34,13 +35,20 @@ class StagiaireController extends Controller
             ->take(5)
             ->get();
 
-        // Offres récentes à explorer
+        // Offres récentes à explorer : uniquement celles publiées depuis l'inscription
         $offresRecentes = Offre::with('entreprise:id,name')
+            ->where('created_at', '>=', $user->created_at)
             ->latest()
             ->take(4)
             ->get();
 
-        return view('stagiaire.dashboard', compact('stats', 'recentCandidatures', 'offresRecentes'));
+        // Complétion du profil (champs remplis sur total des champs attendus)
+        $profilFields = ['name', 'email', 'telephone', 'ville', 'universite',
+                         'filiere', 'niveau', 'disponibilite', 'competences', 'cv_path'];
+        $remplis = count(array_filter($profilFields, fn($f) => !empty($user->$f)));
+        $completion = (int) round($remplis / count($profilFields) * 100);
+
+        return view('stagiaire.dashboard', compact('stats', 'recentCandidatures', 'offresRecentes', 'completion'));
     }
 
     // ─── PROFIL ────────────────────────────────────────────────────────────────
@@ -156,7 +164,12 @@ class StagiaireController extends Controller
     // ─── RECHERCHE ─────────────────────────────────────────────────────────────
     public function recherche(Request $request)
     {
-        $query = Offre::with('entreprise:id,name')->latest();
+        // Un stagiaire ne voit que les offres publiées depuis son inscription
+        $inscritLe = Auth::user()->created_at;
+
+        $query = Offre::with('entreprise:id,name')
+            ->where('created_at', '>=', $inscritLe)
+            ->latest();
 
         if ($request->filled('q')) {
             $q = $request->q;
@@ -181,7 +194,11 @@ class StagiaireController extends Controller
         $domaines = ['Informatique','Finance','Marketing','Ressources Humaines',
                      'Génie civil','Communication','Santé','Juridique','Commerce'];
 
-        return view('stagiaire.recherche', compact('offres', 'villes', 'durees', 'domaines'));
+        // IDs des offres sauvegardées par le stagiaire connecté
+        $savedIds = OffreSauvegardee::where('stagiaire_id', Auth::id())
+                        ->pluck('offre_id')->toArray();
+
+        return view('stagiaire.recherche', compact('offres', 'villes', 'durees', 'domaines', 'savedIds'));
     }
 
     // ─── MES CANDIDATURES ──────────────────────────────────────────────────────
@@ -226,9 +243,37 @@ class StagiaireController extends Controller
     // ─── OFFRES SAUVEGARDÉES ───────────────────────────────────────────────────
     public function sauvegardes()
     {
-        // Placeholder — à implémenter avec une table pivots stagiaire_offre_sauv
-        $offres = collect([]);
+        $savedIds = OffreSauvegardee::where('stagiaire_id', Auth::id())->pluck('offre_id');
+        $offres = Offre::with('entreprise:id,name')
+            ->whereIn('id', $savedIds)
+            ->latest()
+            ->paginate(9);
+
         return view('stagiaire.sauvegardes', compact('offres'));
+    }
+
+    /**
+     * Sauvegarder ou retirer une offre des favoris (AJAX)
+     */
+    public function toggleSauvegarde(Request $request, int $offreId)
+    {
+        $offre = Offre::findOrFail($offreId);
+
+        $existing = OffreSauvegardee::where('stagiaire_id', Auth::id())
+                                    ->where('offre_id', $offreId)
+                                    ->first();
+
+        if ($existing) {
+            $existing->delete();
+            return response()->json(['saved' => false]);
+        }
+
+        OffreSauvegardee::create([
+            'stagiaire_id' => Auth::id(),
+            'offre_id'     => $offreId,
+        ]);
+
+        return response()->json(['saved' => true]);
     }
 
     // ─── NOTIFICATIONS ─────────────────────────────────────────────────────────

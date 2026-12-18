@@ -116,8 +116,12 @@ $color = $colors[$colorIdx];
     border-radius: 12px;
     font-size: .875rem;
     line-height: 1.5;
-    max-width: 70%;
-    word-wrap: break-word;
+    width: fit-content;
+    max-width: 75%;
+    min-width: 60px;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: anywhere;
 }
 .msg-bubble-in {
     background: #e2e8f5;

@@ -205,10 +205,10 @@
                 <div class="text-start mb-1">
                     <div class="d-flex justify-content-between mb-1">
                         <span style="font-size:.75rem;font-weight:600;color:#64748b">Complétion du profil</span>
-                        <span style="font-size:.75rem;font-weight:700;color:#1447e6">60%</span>
+                        <span style="font-size:.75rem;font-weight:700;color:#1447e6">{{ $completion }}%</span>
                     </div>
                     <div style="height:6px;background:#e2e8f5;border-radius:99px;overflow:hidden">
-                        <div style="width:60%;height:100%;background:linear-gradient(90deg,#1447e6,#60a5fa);
+                        <div style="width:{{ $completion }}%;height:100%;background:linear-gradient(90deg,#1447e6,#60a5fa);
                                     border-radius:99px;transition:width .8s ease"></div>
                     </div>
                 </div>
