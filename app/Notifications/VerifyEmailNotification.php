@@ -18,7 +18,7 @@ class VerifyEmailNotification extends VerifyEmail
 {
     use Queueable;
 
-    public function toMail(object $notifiable): MailMessage
+    public function toMail($notifiable): MailMessage
     {
         $verificationUrl = $this->verificationUrl($notifiable);
 
@@ -33,7 +33,7 @@ class VerifyEmailNotification extends VerifyEmail
     /**
      * Génère l'URL de vérification signée (valable 60 minutes).
      */
-    protected function verificationUrl(mixed $notifiable): string
+    protected function verificationUrl($notifiable): string
     {
         return URL::temporarySignedRoute(
             'verification.verify',
