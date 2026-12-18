@@ -25,22 +25,23 @@
 
 {{-- Titre & message --}}
 <h1 style="font-family:Arial,Helvetica,sans-serif;font-size:21px;font-weight:700;color:#0f172a;text-align:center;margin:0 0 12px 0;line-height:1.3;">
-    Confirmez votre adresse email
+    Votre code de vérification (OTP)
 </h1>
 
 <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#334155;line-height:1.7;margin:0 0 24px 0;text-align:center;">
     Bonjour <strong style="color:#0f172a;">{{ $user->name }}</strong>,<br>
-    Merci pour votre inscription sur <strong style="color:#1447e6;">BamaStages</strong>.
-    Cliquez sur le bouton ci-dessous pour vérifier votre adresse email et activer votre compte.
+    Saisissez le code à <strong>6 chiffres</strong> ci-dessous sur <strong style="color:#1447e6;">BamaStages</strong> pour confirmer votre adresse email et activer votre compte.
 </p>
 
-{{-- Bouton CTA principal --}}
+{{-- Boîte Code OTP 6 chiffres --}}
 <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 26px 0;">
     <tr>
         <td align="center">
-            <a href="{{ $verificationUrl }}" target="_blank" style="display:inline-block;background-color:#1447e6;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;text-decoration:none;padding:14px 32px;border-radius:10px;">
-                Vérifier mon adresse email
-            </a>
+            <div style="display:inline-block;background-color:#eff6ff;border:2px dashed #93c5fd;border-radius:14px;padding:18px 34px;">
+                <span style="font-family:'Courier New',Courier,monospace,Arial;font-size:34px;font-weight:800;letter-spacing:10px;color:#1447e6;display:inline-block;padding-left:10px;">
+                    {{ $otp }}
+                </span>
+            </div>
         </td>
     </tr>
 </table>
@@ -50,17 +51,11 @@
     <tr>
         <td style="padding:14px 18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#475569;line-height:1.6;">
             <strong style="color:#0f172a;">Information de sécurité :</strong>
-            ce lien de vérification est valable pendant <strong>60 minutes</strong>.
-            Si vous n'êtes pas à l'origine de cette inscription, vous pouvez ignorer cet email en toute sécurité.
+            ce code OTP est valable pendant <strong>15 minutes</strong> et ne doit être partagé avec personne.
+            Si vous n'êtes pas à l'origine de cette inscription, ignorez simplement cet email.
         </td>
     </tr>
 </table>
-
-{{-- Lien de secours --}}
-<p style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#64748b;line-height:1.6;margin:0 0 20px 0;word-break:break-all;">
-    Si le bouton ne fonctionne pas, copiez et collez ce lien dans votre navigateur :<br>
-    <a href="{{ $verificationUrl }}" style="color:#1447e6;text-decoration:underline;">{{ $verificationUrl }}</a>
-</p>
 
 {{-- Pied de page --}}
 <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-top:1px solid #e2e8f5;padding-top:18px;margin-top:8px;">

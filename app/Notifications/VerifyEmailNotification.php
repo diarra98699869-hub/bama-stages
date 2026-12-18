@@ -3,45 +3,26 @@
 namespace App\Notifications;
 
 use Illuminate\Auth\Notifications\VerifyEmail;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\URL;
 
 /**
- * Notification de vérification d'email personnalisée pour BamaStages.
- * Surcharge la notification native Laravel pour utiliser notre template.
+ * Notification de vérification d'email par code OTP à 6 chiffres — BamaStages.
  */
 class VerifyEmailNotification extends VerifyEmail
 {
-    use Queueable;
+    public function __construct(
+        public readonly ?string $otp = null
+    ) {}
 
     public function toMail($notifiable): MailMessage
     {
-        $verificationUrl = $this->verificationUrl($notifiable);
+        $code = $this->otp ?? '000000';
 
         return (new MailMessage)
-            ->subject('Vérifiez votre adresse email — BamaStages')
+            ->subject("Votre code de vérification ({$code}) — BamaStages")
             ->markdown('emails.verify-email', [
-                'user'            => $notifiable,
-                'verificationUrl' => $verificationUrl,
+                'user' => $notifiable,
+                'otp'  => $code,
             ]);
-    }
-
-    /**
-     * Génère l'URL de vérification signée (valable 60 minutes).
-     */
-    protected function verificationUrl($notifiable): string
-    {
-        return URL::temporarySignedRoute(
-            'verification.verify',
-            Carbon::now()->addMinutes(Config::get('auth.verification.expire', 60)),
-            [
-                'id'   => $notifiable->getKey(),
-                'hash' => sha1($notifiable->getEmailForVerification()),
-            ]
-        );
     }
 }

@@ -15,7 +15,18 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function sendEmailVerificationNotification(): void
     {
-        $this->notify(new \App\Notifications\VerifyEmailNotification());
+        $otp = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+
+        \Illuminate\Support\Facades\Cache::put(
+            'email_otp_' . $this->id,
+            [
+                'hash'     => \Illuminate\Support\Facades\Hash::make($otp),
+                'attempts' => 0,
+            ],
+            now()->addMinutes(15)
+        );
+
+        $this->notify(new \App\Notifications\VerifyEmailNotification($otp));
     }
 
     // ── Constantes des statuts admin ──────────────────────────────────────────

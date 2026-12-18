@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vérifiez votre email — BamaStages</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Vérification par code OTP — BamaStages</title>
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -87,7 +88,7 @@
         }
         .auth-card {
             width: 100%;
-            max-width: 490px;
+            max-width: 470px;
             background: #ffffff;
             border: 1px solid #e2e8f5;
             border-radius: 16px;
@@ -96,17 +97,17 @@
         }
 
         .email-icon {
-            width: 68px;
-            height: 68px;
-            border-radius: 50%;
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
             background: #eff6ff;
             border: 1px solid #bfdbfe;
             color: #1447e6;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.85rem;
-            margin: 0 auto 1.25rem;
+            font-size: 1.75rem;
+            margin: 0 auto 1.15rem;
         }
 
         h1 {
@@ -115,14 +116,14 @@
             font-size: 1.4rem;
             color: #0f172a;
             text-align: center;
-            margin-bottom: .5rem;
+            margin-bottom: .45rem;
         }
         .subtitle {
             font-size: .88rem;
             color: #64748b;
             text-align: center;
             line-height: 1.6;
-            margin-bottom: 1.35rem;
+            margin-bottom: 1.25rem;
         }
 
         .user-info {
@@ -132,17 +133,17 @@
             background: #f8fafc;
             border: 1px solid #e2e8f5;
             border-radius: 12px;
-            padding: .85rem 1rem;
-            margin-bottom: 1.25rem;
+            padding: .8rem 1rem;
+            margin-bottom: 1.35rem;
         }
         .user-avatar {
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             background: #1447e6;
             color: #fff;
             font-weight: 700;
-            font-size: .85rem;
+            font-size: .82rem;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -154,8 +155,8 @@
             background: #eff6ff;
             border: 1px solid #bfdbfe;
             border-radius: 6px;
-            padding: .15rem .55rem;
-            font-size: .8rem;
+            padding: .12rem .5rem;
+            font-size: .78rem;
             font-weight: 600;
             color: #1447e6;
             word-break: break-all;
@@ -165,62 +166,73 @@
             background: #f0fdf4;
             border: 1px solid #bbf7d0;
             border-radius: 10px;
-            padding: .75rem 1rem;
-            margin-bottom: 1.25rem;
-            font-size: .83rem;
+            padding: .75rem .95rem;
+            margin-bottom: 1.15rem;
+            font-size: .82rem;
             color: #15803d;
             display: flex;
             align-items: center;
-            gap: .6rem;
+            gap: .55rem;
         }
-
-        .steps {
-            background: #f8fafc;
-            border: 1px solid #e2e8f5;
-            border-radius: 12px;
-            padding: 1rem 1.15rem;
-            margin-bottom: 1.35rem;
-        }
-        .steps-title {
-            font-size: .7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: .08em;
-            color: #64748b;
-            margin-bottom: .5rem;
-        }
-        .step {
-            display: flex;
-            align-items: flex-start;
-            gap: .7rem;
-            padding: .45rem 0;
-            border-bottom: 1px solid #e2e8f5;
-        }
-        .step:last-child { border-bottom: none; padding-bottom: 0; }
-        .step-n {
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            flex-shrink: 0;
-            background: #eff6ff;
-            color: #1447e6;
-            font-size: .7rem;
-            font-weight: 700;
+        .toast-error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            padding: .75rem .95rem;
+            margin-bottom: 1.15rem;
+            font-size: .82rem;
+            color: #dc2626;
             display: flex;
             align-items: center;
-            justify-content: center;
-            margin-top: 1px;
+            gap: .55rem;
         }
-        .step-t { font-size: .82rem; color: #334155; line-height: 1.5; }
 
-        .btn-resend {
+        /* 6 cases OTP */
+        .otp-label {
+            display: block;
+            text-align: center;
+            font-size: .8rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: .7rem;
+        }
+        .otp-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: .5rem;
+            margin-bottom: 1.25rem;
+        }
+        .otp-box {
+            width: 100%;
+            height: 54px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 11px;
+            text-align: center;
+            font-family: 'Poppins', monospace;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #0f172a;
+            background: #ffffff;
+            outline: none;
+            transition: border-color .18s, box-shadow .18s, background .18s;
+        }
+        .otp-box:focus {
+            border-color: #1447e6;
+            background: #eff6ff;
+            box-shadow: 0 0 0 3px rgba(20, 71, 230, .14);
+        }
+        .otp-box.is-invalid {
+            border-color: #ef4444;
+        }
+
+        .btn-verify {
             width: 100%;
             height: 48px;
             background: #1447e6;
             color: #ffffff;
             font-family: 'Poppins', sans-serif;
             font-weight: 700;
-            font-size: .92rem;
+            font-size: .95rem;
             border: none;
             border-radius: 10px;
             cursor: pointer;
@@ -230,15 +242,36 @@
             align-items: center;
             justify-content: center;
             gap: .5rem;
+            margin-bottom: .75rem;
         }
-        .btn-resend:hover { background: #0f35b3; }
-        .btn-resend:disabled { opacity: .65; cursor: not-allowed; }
+        .btn-verify:hover { background: #0f35b3; }
+        .btn-verify:disabled { opacity: .65; cursor: not-allowed; }
+
+        .btn-resend {
+            width: 100%;
+            height: 44px;
+            background: #f8fafc;
+            color: #1447e6;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: .86rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all .18s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+        }
+        .btn-resend:hover { background: #eff6ff; border-color: #1447e6; }
+        .btn-resend:disabled { opacity: .6; cursor: not-allowed; }
 
         .resend-timer {
             font-size: .78rem;
             color: #64748b;
             text-align: center;
-            margin-top: .5rem;
+            margin-top: .45rem;
             min-height: 1.15rem;
         }
 
@@ -246,7 +279,7 @@
             display: flex;
             align-items: center;
             gap: .75rem;
-            margin: 1rem 0;
+            margin: .9rem 0;
         }
         .auth-divider::before, .auth-divider::after {
             content: '';
@@ -258,12 +291,12 @@
 
         .btn-logout {
             width: 100%;
-            height: 44px;
+            height: 42px;
             background: #fff1f2;
             color: #be123c;
             font-family: inherit;
             font-weight: 600;
-            font-size: .86rem;
+            font-size: .84rem;
             border: 1px solid #fecdd3;
             border-radius: 10px;
             cursor: pointer;
@@ -277,9 +310,9 @@
 
         .support-note {
             text-align: center;
-            font-size: .78rem;
+            font-size: .76rem;
             color: #64748b;
-            margin-top: 1.25rem;
+            margin-top: 1.15rem;
             line-height: 1.6;
         }
         .support-note a { color: #1447e6; font-weight: 600; text-decoration: none; }
@@ -294,7 +327,9 @@
 
         @media (max-width: 575.98px) {
             .auth-main { padding: 1.25rem .85rem; align-items: flex-start; }
-            .auth-card { padding: 1.5rem 1.2rem; border-radius: 14px; }
+            .auth-card { padding: 1.5rem 1.15rem; border-radius: 14px; }
+            .otp-grid { gap: .38rem; }
+            .otp-box { height: 50px; font-size: 1.35rem; }
             .back-link span { display: none; }
         }
     </style>
@@ -319,14 +354,13 @@
     <main class="auth-main">
         <div class="auth-card">
             <div class="email-icon">
-                <i class="bi bi-envelope-check-fill"></i>
+                <i class="bi bi-shield-lock-fill"></i>
             </div>
 
-            <h1>Vérifiez votre adresse email</h1>
+            <h1>Vérifiez votre email</h1>
 
             <p class="subtitle">
-                Nous avons envoyé un lien de vérification à votre adresse email.
-                Cliquez sur ce lien pour activer votre compte et accéder à votre espace.
+                Entrez le <strong>code OTP à 6 chiffres</strong> envoyé à votre adresse email (valable 15 minutes).
             </p>
 
             <div class="user-info">
@@ -334,7 +368,7 @@
                     {{ strtoupper(substr(Auth::user()->name ?? 'U', 0, 2)) }}
                 </div>
                 <div style="min-width:0">
-                    <div style="font-weight:700;font-size:.88rem;color:#0f172a">
+                    <div style="font-weight:700;font-size:.86rem;color:#0f172a">
                         {{ Auth::user()->name }}
                     </div>
                     <div class="email-highlight">{{ Auth::user()->email }}</div>
@@ -345,32 +379,50 @@
                 <div class="toast-success" role="alert">
                     <i class="bi bi-check-circle-fill"></i>
                     <span>
-                        <strong>Email envoyé !</strong> Vérifiez votre boîte de réception
-                        et vos spams si vous ne le trouvez pas.
+                        <strong>Nouveau code OTP envoyé !</strong> Vérifiez votre boîte de réception et vos spams.
                     </span>
                 </div>
             @endif
 
-            <div class="steps">
-                <div class="steps-title">Comment vérifier ?</div>
-                @foreach([
-                    ['Ouvrez votre boîte email sur', '<strong>' . e(Auth::user()->email) . '</strong>'],
-                    ['Cherchez l\'email de BamaStages', 'Objet : "Vérifiez votre adresse email"'],
-                    ['Cliquez sur le bouton', '<strong>Vérifier mon adresse email</strong>'],
-                    ['Vous serez redirigé', 'vers votre tableau de bord automatiquement'],
-                ] as [$title, $desc])
-                <div class="step">
-                    <div class="step-n">{{ $loop->index + 1 }}</div>
-                    <div class="step-t">{{ $title }} — {!! $desc !!}</div>
+            @error('otp')
+                <div class="toast-error" role="alert">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    <span>{{ $message }}</span>
                 </div>
-                @endforeach
-            </div>
+            @enderror
 
+            {{-- Formulaire de vérification OTP --}}
+            <form method="POST" action="{{ route('verification.verify.otp') }}" id="otpForm">
+                @csrf
+                <input type="hidden" name="otp" id="otpFull">
+
+                <label class="otp-label" for="otp-0">Code de vérification à 6 chiffres</label>
+                <div class="otp-grid" id="otpGrid">
+                    @for($i = 0; $i < 6; $i++)
+                    <input type="text"
+                           id="otp-{{ $i }}"
+                           class="otp-box @error('otp') is-invalid @enderror"
+                           inputmode="numeric"
+                           pattern="[0-9]*"
+                           maxlength="1"
+                           autocomplete="{{ $i === 0 ? 'one-time-code' : 'off' }}"
+                           aria-label="Chiffre {{ $i + 1 }} du code OTP"
+                           {{ $i === 0 ? 'autofocus' : '' }}>
+                    @endfor
+                </div>
+
+                <button type="submit" class="btn-verify" id="verifyBtn">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Vérifier mon compte</span>
+                </button>
+            </form>
+
+            {{-- Renvoyer un nouveau code OTP --}}
             <form method="POST" action="{{ route('verification.send') }}" id="resend-form">
                 @csrf
                 <button type="submit" class="btn-resend" id="resend-btn">
-                    <i class="bi bi-send-fill"></i>
-                    Renvoyer le lien de vérification
+                    <i class="bi bi-arrow-clockwise"></i>
+                    Renvoyer un nouveau code OTP
                 </button>
             </form>
             <div class="resend-timer" id="timer-msg"></div>
@@ -397,21 +449,78 @@
     </footer>
 
     <script>
+    (function () {
+        const boxes = Array.from(document.querySelectorAll('.otp-box'));
+        const otpFull = document.getElementById('otpFull');
+        const form = document.getElementById('otpForm');
+        const verifyBtn = document.getElementById('verifyBtn');
+
+        function syncOtp() {
+            otpFull.value = boxes.map(b => b.value).join('');
+        }
+
+        boxes.forEach((box, idx) => {
+            box.addEventListener('input', (e) => {
+                const digits = e.target.value.replace(/\D/g, '');
+                if (digits.length > 1) {
+                    digits.slice(0, 6).split('').forEach((d, i) => {
+                        if (boxes[i]) boxes[i].value = d;
+                    });
+                    syncOtp();
+                    const nextIdx = Math.min(digits.length, 5);
+                    boxes[nextIdx].focus();
+                    return;
+                }
+                e.target.value = digits;
+                syncOtp();
+                if (digits && idx < boxes.length - 1) {
+                    boxes[idx + 1].focus();
+                }
+            });
+
+            box.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !box.value && idx > 0) {
+                    boxes[idx - 1].focus();
+                    boxes[idx - 1].value = '';
+                    syncOtp();
+                }
+            });
+
+            box.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const text = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+                text.split('').forEach((d, i) => {
+                    if (boxes[i]) boxes[i].value = d;
+                });
+                syncOtp();
+                if (text.length > 0) {
+                    boxes[Math.min(text.length - 1, 5)].focus();
+                }
+            });
+        });
+
+        form.addEventListener('submit', () => {
+            syncOtp();
+            verifyBtn.disabled = true;
+            verifyBtn.innerHTML = '<span>Vérification en cours...</span>';
+        });
+    })();
+
     function startTimer(btn) {
         const timerEl = document.getElementById('timer-msg');
         let seconds = 60;
 
         btn.disabled = true;
-        btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Email envoyé…';
+        btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Nouveau code envoyé…';
 
         const interval = setInterval(() => {
             seconds--;
-            timerEl.textContent = `Vous pourrez renvoyer un lien dans ${seconds}s`;
+            timerEl.textContent = `Vous pourrez demander un nouveau code dans ${seconds}s`;
 
             if (seconds <= 0) {
                 clearInterval(interval);
                 btn.disabled = false;
-                btn.innerHTML = '<i class="bi bi-send-fill"></i> Renvoyer le lien de vérification';
+                btn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Renvoyer un nouveau code OTP';
                 timerEl.textContent = '';
             }
         }, 1000);
