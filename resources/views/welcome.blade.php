@@ -702,17 +702,19 @@
             <div style="width:1px;height:20px;background:var(--border)" class="d-none d-md-block"></div>
             @php
             $trustLogos = [
-                ['OM', '#f97316', 'Orange Mali'],
-                ['BR', '#1447e6', 'BRAMALI'],
-                ['ST', '#16a34a', 'Sotelma'],
-                ['BM', '#0ea5e9', 'BMS-SA'],
-                ['ED', '#f59e0b', 'EDM SA'],
-                ['AF', '#9333ea', 'Afribone'],
+                ['images/partners/orange.jpg',   'Orange Mali'],
+                ['images/partners/bramali.jpg',  'BRAMALI'],
+                ['images/partners/sotelma.jpg',  'Sotelma'],
+                ['images/partners/bms.png',      'BMS-SA'],
+                ['images/partners/edm.jpg',      'EDM SA'],
+                ['images/partners/afribone.png', 'Afribone'],
             ];
             @endphp
-            @foreach($trustLogos as [$init, $color, $name])
-            <div class="trust-logo">
-                <div style="width:28px;height:28px;border-radius:7px;background:{{ $color }};display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:800;font-size:.65rem;color:#fff;flex-shrink:0">{{ $init }}</div>
+            @foreach($trustLogos as [$logoPath, $name])
+            <div class="trust-logo" style="display:inline-flex;align-items:center;gap:.55rem">
+                <div style="width:36px;height:36px;border-radius:9px;background:#fff;border:1px solid var(--border);padding:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.04);overflow:hidden">
+                    <img src="{{ asset($logoPath) }}" alt="{{ $name }}" loading="lazy" decoding="async" style="max-width:100%;max-height:100%;object-fit:contain">
+                </div>
                 <span>{{ $name }}</span>
             </div>
             @endforeach
@@ -1038,22 +1040,28 @@
         <div class="row g-3 justify-content-center">
             @php
             $partners = [
-                ['OM','#f97316','Orange Mali',     'bi-phone-fill'],
-                ['BR','#1447e6','BRAMALI',          'bi-building-fill'],
-                ['ST','#16a34a','Sotelma Malitel',  'bi-wifi'],
-                ['BM','#0ea5e9','BMS-SA',           'bi-bank2'],
-                ['ED','#f59e0b','EDM SA',           'bi-lightning-charge-fill'],
-                ['AF','#9333ea','Afribone Mali',    'bi-globe'],
-                ['GM','#ef4444','Groupe Modibo',    'bi-shop-window'],
-                ['UN','#06b6d4','Unicef Mali',      'bi-heart-fill'],
+                ['images/partners/orange.jpg',   '#f97316', 'Orange Mali',     null],
+                ['images/partners/bramali.jpg',  '#1447e6', 'BRAMALI',          null],
+                ['images/partners/sotelma.jpg',  '#16a34a', 'Sotelma Malitel',  null],
+                ['images/partners/bms.png',      '#0ea5e9', 'BMS-SA',           null],
+                ['images/partners/edm.jpg',      '#f59e0b', 'EDM SA',           null],
+                ['images/partners/afribone.png', '#9333ea', 'Afribone Mali',    null],
+                [null,                           '#ef4444', 'Groupe Modibo',    'bi-shop-window'],
+                [null,                           '#06b6d4', 'Unicef Mali',      'bi-heart-fill'],
             ];
             @endphp
-            @foreach($partners as $i => [$init,$color,$name,$icon])
+            @foreach($partners as $i => [$logoPath,$color,$name,$icon])
             <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-animate data-delay="{{ ($i % 4 + 1)*80 }}">
                 <div class="partner-tile">
-                    <div style="width:36px;height:36px;border-radius:10px;background:{{ $color }};display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;flex-shrink:0">
+                    @if($logoPath)
+                    <div style="width:44px;height:44px;border-radius:11px;background:#fff;border:1px solid var(--border);padding:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden">
+                        <img src="{{ asset($logoPath) }}" alt="{{ $name }}" loading="lazy" decoding="async" style="max-width:100%;max-height:100%;object-fit:contain">
+                    </div>
+                    @else
+                    <div style="width:44px;height:44px;border-radius:11px;background:{{ $color }};display:flex;align-items:center;justify-content:center;font-size:1.15rem;color:#fff;flex-shrink:0">
                         <i class="bi {{ $icon }}"></i>
                     </div>
+                    @endif
                     <span>{{ $name }}</span>
                 </div>
             </div>

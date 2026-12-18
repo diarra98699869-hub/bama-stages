@@ -5,22 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Connexion — BamaStages</title>
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     {{-- Tailwind CSS --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
-        /* ── Tokens ──────────────────────────────────── */
+        /* ── Tokens (Charte BamaStages : Bleu #1447e6 + Vert #16a34a + Navy #060e24) ── */
         :root {
-            --c-bg:       #05070f;
-            --c-card:     rgba(255,255,255,.045);
-            --c-border:   rgba(255,255,255,.09);
-            --c-border-f: rgba(99,102,241,.7);
+            --c-bg:       #060e24;
+            --c-card:     rgba(255,255,255,.055);
+            --c-border:   rgba(255,255,255,.11);
+            --c-border-f: rgba(20,71,230,.85);
             --c-text:     #f1f5f9;
-            --c-muted:    #64748b;
-            --c-primary:  #6366f1;
-            --c-pdk:      #4f46e5;
-            --c-glow:     rgba(99,102,241,.35);
+            --c-muted:    #94a3b8;
+            --c-primary:  #1447e6;
+            --c-pdk:      #0f35b3;
+            --c-green:    #16a34a;
+            --c-glow:     rgba(20,71,230,.38);
         }
 
         /* ── Reset minimal ───────────────────────────── */
@@ -28,10 +32,10 @@
         html,body{min-height:100dvh;overflow-x:clip;overflow-y:auto;-webkit-overflow-scrolling:touch}
         @media(max-width:767px){input,select,textarea{font-size:16px!important}}
 
-        /* ── Fond animé ──────────────────────────────── */
+        /* ── Fond animé (Charte Accueil BamaStages) ──── */
         #bs-bg {
             position: fixed; inset: 0; z-index: 0;
-            background: radial-gradient(ellipse 80% 60% at 50% -10%, #1e1b4b 0%, #05070f 55%);
+            background: radial-gradient(ellipse 85% 65% at 50% -10%, #102a7a 0%, #060e24 60%);
         }
 
         /* Orbes flottants */
@@ -39,12 +43,12 @@
             position: absolute;
             border-radius: 50%;
             filter: blur(80px);
-            opacity: .55;
+            opacity: .42;
             animation: drift linear infinite;
         }
-        .orb-1{ width:520px;height:520px;background:#312e81;top:-160px;left:-140px;animation-duration:26s }
-        .orb-2{ width:380px;height:380px;background:#1e3a5f;bottom:-120px;right:-80px;animation-duration:22s;animation-delay:-9s }
-        .orb-3{ width:280px;height:280px;background:#4c1d95;top:35%;left:55%;animation-duration:18s;animation-delay:-14s }
+        .orb-1{ width:520px;height:520px;background:#1447e6;top:-160px;left:-140px;animation-duration:26s }
+        .orb-2{ width:380px;height:380px;background:#16a34a;bottom:-120px;right:-80px;animation-duration:22s;animation-delay:-9s }
+        .orb-3{ width:280px;height:280px;background:#0ea5e9;top:35%;left:55%;animation-duration:18s;animation-delay:-14s }
 
         @keyframes drift {
             0%,100%{ transform: translateY(0)   rotate(0deg) }
@@ -99,12 +103,13 @@
 
         /* ── Logo ────────────────────────────────────── */
         .bs-logo-box {
-            width:48px;height:48px;border-radius:14px;
-            background:linear-gradient(135deg,#6366f1,#8b5cf6);
+            width:52px;height:52px;border-radius:14px;
+            background:linear-gradient(135deg,#1447e6,#2563eb);
             display:flex;align-items:center;justify-content:center;
-            font-weight:900;font-size:1.15rem;color:#fff;letter-spacing:-1px;
-            box-shadow:0 8px 24px rgba(99,102,241,.4);
+            padding:6px;
+            box-shadow:0 8px 24px rgba(20,71,230,.45);
             flex-shrink:0;
+            overflow:hidden;
         }
 
         /* ── Champ de formulaire ─────────────────────── */
@@ -126,36 +131,36 @@
             color:var(--c-text);
             outline:none;
             transition:border-color .25s, box-shadow .25s, background .25s;
-            caret-color:#818cf8;
+            caret-color:#60a5fa;
         }
-        .bs-input::placeholder{color:#4b5563}
-        .bs-input:hover{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.07)}
+        .bs-input::placeholder{color:#64748b}
+        .bs-input:hover{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.075)}
         .bs-input:focus{
             border-color:var(--c-border-f);
-            background:rgba(99,102,241,.06);
-            box-shadow:0 0 0 3px rgba(99,102,241,.18);
+            background:rgba(20,71,230,.09);
+            box-shadow:0 0 0 3px rgba(20,71,230,.24);
         }
-        .bs-input:focus ~ .bs-field-icon { color:#818cf8 }
+        .bs-input:focus ~ .bs-field-icon { color:#60a5fa }
         .bs-input.bs-error{border-color:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.18)}
 
         /* Toggle mot de passe */
         .bs-eye-btn {
             position:absolute;right:14px;top:50%;transform:translateY(-50%);
             background:none;border:none;cursor:pointer;
-            color:#4b5563;font-size:15px;padding:4px;
+            color:#64748b;font-size:15px;padding:4px;
             border-radius:6px;transition:color .2s;line-height:1;
         }
-        .bs-eye-btn:hover{color:#a5b4fc}
-        .bs-eye-btn:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+        .bs-eye-btn:hover{color:#60a5fa}
+        .bs-eye-btn:focus-visible{outline:2px solid #1447e6;outline-offset:2px}
 
         /* ── Bouton principal ────────────────────────── */
         .bs-btn {
             position:relative;overflow:hidden;
             width:100%;padding:13px;
             border:none;border-radius:12px;cursor:pointer;
-            background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%);
-            color:#fff;font-weight:700;font-size:.95rem;letter-spacing:.01em;
-            box-shadow:0 4px 24px rgba(99,102,241,.45);
+            background:linear-gradient(135deg,#1447e6 0%,#0f35b3 100%);
+            color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.01em;
+            box-shadow:0 6px 24px rgba(20,71,230,.45);
             transition:transform .2s,box-shadow .2s;
         }
         .bs-btn::before {
@@ -164,22 +169,22 @@
             background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
             transition:left .5s ease;
         }
-        .bs-btn:hover{transform:translateY(-1px);box-shadow:0 8px 32px rgba(99,102,241,.55)}
+        .bs-btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(20,71,230,.58)}
         .bs-btn:hover::before{left:160%}
-        .bs-btn:active{transform:translateY(0);box-shadow:0 4px 16px rgba(99,102,241,.4)}
+        .bs-btn:active{transform:translateY(0);box-shadow:0 4px 16px rgba(20,71,230,.4)}
         .bs-btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
-        .bs-btn:focus-visible{outline:2px solid #a5b4fc;outline-offset:3px}
+        .bs-btn:focus-visible{outline:2px solid #60a5fa;outline-offset:3px}
 
         /* ── Checkbox ────────────────────────────────── */
         .bs-checkbox {
             width:16px;height:16px;border-radius:5px;flex-shrink:0;
-            accent-color:#6366f1;cursor:pointer;
+            accent-color:#1447e6;cursor:pointer;
         }
 
         /* ── Lien ────────────────────────────────────── */
-        .bs-link{color:#818cf8;font-size:.8rem;transition:color .2s;text-decoration:none}
-        .bs-link:hover{color:#a5b4fc}
-        .bs-link:focus-visible{outline:2px solid #6366f1;outline-offset:2px;border-radius:4px}
+        .bs-link{color:#60a5fa;font-size:.82rem;font-weight:600;transition:color .2s;text-decoration:none}
+        .bs-link:hover{color:#4ade80}
+        .bs-link:focus-visible{outline:2px solid #1447e6;outline-offset:2px;border-radius:4px}
 
         /* ── Divider ─────────────────────────────────── */
         .bs-divider{display:flex;align-items:center;gap:12px;margin:20px 0}
@@ -258,20 +263,22 @@
 
             {{-- Logo + titre ------------------------------------------ --}}
             <div class="flex flex-col items-center text-center mb-8" data-fade>
-                <div class="flex items-center gap-3 mb-5">
-                    <div class="bs-logo-box" aria-hidden="true">BS</div>
+                <a href="{{ url('/') }}" class="flex items-center gap-3 mb-5" style="text-decoration:none">
+                    <div class="bs-logo-box">
+                        <img src="{{ asset('favicon.png') }}" alt="BamaStages" style="width:100%;height:100%;object-fit:contain">
+                    </div>
                     <div class="text-left">
-                        <div style="font-family:'Inter',sans-serif;font-weight:800;font-size:1.25rem;color:#f1f5f9;letter-spacing:-.3px">
-                            Bama<span style="color:#818cf8">Stages</span>
+                        <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:1.35rem;color:#f1f5f9;letter-spacing:-.4px;line-height:1.1">
+                            Bama<span style="color:#4ade80">Stages</span>
                         </div>
-                        <div class="bs-badge">
+                        <div class="bs-badge" style="margin-top:4px">
                             <span>🇲🇱</span>
                             <span>Mali · Plateforme de stages</span>
                         </div>
                     </div>
-                </div>
+                </a>
 
-                <h1 style="font-weight:700;font-size:1.55rem;color:#f1f5f9;line-height:1.25;margin-bottom:.45rem">
+                <h1 style="font-family:'Poppins',sans-serif;font-weight:800;font-size:1.5rem;color:#f1f5f9;line-height:1.25;margin-bottom:.45rem">
                     Bon retour parmi nous
                 </h1>
                 <p style="font-size:.85rem;color:var(--c-muted);line-height:1.6">
