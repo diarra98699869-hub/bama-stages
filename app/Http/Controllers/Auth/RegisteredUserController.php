@@ -47,16 +47,24 @@ class RegisteredUserController extends Controller
         }
 
         $user = User::create([
-            'name'             => $request->name,
-            'email'            => $request->email,
-            'email_verified_at' => now(),
-            'password'         => Hash::make($request->password),
-            'role_user'        => $role,
-            'admin_status'     => $adminStatus,
-            'is_super_admin'   => false, // Jamais super admin via inscription publique
+            'name'              => $request->name,
+            'email'             => $request->email,
+            'email_verified_at' => null,
+            'password'          => Hash::make($request->password),
+            'role_user'         => $role,
+            'admin_status'      => $adminStatus,
+            'is_super_admin'    => false, // Jamais super admin via inscription publique
         ]);
 
-        event(new Registered($user));
+        try {
+            event(new Registered($user));
+        } catch (\Throwable $e) {
+            \Log::error('[BamaStages] Échec envoi email de vérification', [
+                'user_id' => $user->id,
+                'email'   => $user->email,
+                'error'   => $e->getMessage(),
+            ]);
+        }
 
         // Envoyer l'email de bienvenue uniquement pour Stagiaires et Entreprises.
         // Le Super Admin utilise un circuit d'authentification séparé.
@@ -79,21 +87,7 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        // Redirection selon le rôle
-        if ($user->isStagiaire()) {
-            return redirect()->route('stagiaire.dashboard');
-        }
-
-        if ($user->isEntreprise()) {
-            return redirect()->route('entreprise.dashboard');
-        }
-
-        // Admin : toujours en attente après inscription → page d'attente
-        if ($user->isAdmin()) {
-            return redirect()->route('admin.pending');
-        }
-
-        // Fallback
-        return redirect()->route('dashboard');
+        // Rediriger vers la page de vérification email obligatoire (anti-bots)
+        return redirect()->route('verification.notice');
     }
 }

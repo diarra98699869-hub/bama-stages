@@ -157,10 +157,10 @@
 
     {{-- Logo --}}
     <div style="text-align:center;margin-bottom:1.5rem">
-        <div style="display:inline-flex;align-items:center;gap:.6rem">
-            <div style="width:36px;height:36px;background:linear-gradient(135deg,#e11d48,#f43f5e);border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;color:#fff">BS</div>
-            <span style="font-family:'Poppins',sans-serif;font-weight:800;font-size:1.1rem;color:#f1f5f9">Bama<span style="color:#f43f5e">Stages</span></span>
-        </div>
+        <a href="{{ url('/') }}" style="display:inline-flex;align-items:center;gap:.6rem;text-decoration:none">
+            <img src="{{ asset('favicon.png') }}" alt="BamaStages" style="width:36px;height:36px;border-radius:9px;object-fit:cover;display:block">
+            <span style="font-family:'Poppins',sans-serif;font-weight:800;font-size:1.15rem;color:#f1f5f9">Bama<span style="color:#4ade80">Stages</span></span>
+        </a>
     </div>
 
     {{-- Icône --}}
@@ -223,8 +223,7 @@
         @csrf
         <button type="submit"
                 class="btn-resend"
-                id="resend-btn"
-                onclick="startTimer(this)">
+                id="resend-btn">
             <i class="bi bi-send-fill"></i>
             Renvoyer le lien de vérification
         </button>
@@ -250,7 +249,7 @@
     {{-- Pied de page --}}
     <p style="text-align:center;font-size:.72rem;color:#334155;margin-top:1.5rem;line-height:1.6">
         Un problème ? Contactez-nous à
-        <a href="mailto:bamastages2@gmail.com" style="color:#60a5fa;text-decoration:none">bamastages2@gmail.com</a><br>
+        <a href="mailto:assistant@bama-stages.danayaplus.com" style="color:#60a5fa;text-decoration:none">assistant@bama-stages.danayaplus.com</a><br>
         © {{ date('Y') }} BamaStages · Tous droits réservés
     </p>
 

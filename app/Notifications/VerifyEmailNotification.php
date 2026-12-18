@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\URL;
  * Notification de vérification d'email personnalisée pour BamaStages.
  * Surcharge la notification native Laravel pour utiliser notre template.
  */
-class VerifyEmailNotification extends VerifyEmail implements ShouldQueue
+class VerifyEmailNotification extends VerifyEmail
 {
     use Queueable;
 
