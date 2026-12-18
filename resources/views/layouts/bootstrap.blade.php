@@ -435,7 +435,7 @@
                 <div class="d-flex align-items-center gap-2 mb-1">
                     <img src="{{ asset('favicon.png') }}" 
                          alt="BamaStages" 
-                         style="width:40px;height:40px;border-radius:10px;background:var(--primary);padding:4px;object-fit:contain">
+                         style="width:40px;height:40px;border-radius:10px;object-fit:cover;display:block">
                     <span class="ft-logo-name">Bama<span>Stages</span></span>
                 </div>
                 <div class="ft-badge-country">

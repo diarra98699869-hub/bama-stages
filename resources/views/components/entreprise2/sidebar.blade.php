@@ -17,8 +17,7 @@
            class="d-flex align-items-center gap-2 text-decoration-none">
             <img src="{{ asset('favicon.png') }}" 
                  alt="BamaStages" 
-                 style="width:38px;height:38px;border-radius:10px;object-fit:contain;
-                        background:#1447e6;padding:4px;flex-shrink:0">
+                 style="width:38px;height:38px;border-radius:10px;object-fit:cover;display:block;flex-shrink:0">
             <span style="font-family:'Poppins',sans-serif;font-weight:800;
                          font-size:1.1rem;color:#f1f5f9;letter-spacing:-.3px">
                 Bama<span style="color:#4ade80">Stages</span>
