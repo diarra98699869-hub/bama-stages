@@ -97,6 +97,12 @@
                     onmouseover="this.style.borderColor='#1447e6'"
                     onmouseout="this.style.borderColor='#e2e8f5'">
                 {{-- Avatar --}}
+                @php $navAv = Auth::user()?->avatarUrl(); @endphp
+                @if($navAv)
+                <div style="width:32px;height:32px;border-radius:50%;overflow:hidden;flex-shrink:0;background:#fff">
+                    <img src="{{ $navAv }}" alt="{{ Auth::user()->name ?? 'Stagiaire' }}" style="width:100%;height:100%;object-fit:cover;display:block">
+                </div>
+                @else
                 <div style="
                     width:32px;height:32px;
                     border-radius:50%;
@@ -107,6 +113,7 @@
                     flex-shrink:0">
                     {{ strtoupper(substr(Auth::user()->name ?? 'S', 0, 2)) }}
                 </div>
+                @endif
                 <span class="d-none d-sm-block"
                       style="font-size:.85rem;font-weight:600;color:#334155;max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
                     {{ Auth::user()->name ?? 'Stagiaire' }}

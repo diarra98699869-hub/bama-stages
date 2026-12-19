@@ -77,6 +77,42 @@ class EntrepriseController extends Controller
         return back()->with('success', 'Profil mis à jour avec succès !');
     }
 
+    public function uploadAvatar(Request $request)
+    {
+        $request->validate([
+            'avatar' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+        ], [
+            'avatar.required' => 'Veuillez sélectionner une image.',
+            'avatar.image'    => 'Le fichier doit être une image valide.',
+            'avatar.mimes'    => 'Formats acceptés : JPG, PNG ou WebP.',
+            'avatar.max'      => 'L\'image ne doit pas dépasser 3 Mo.',
+        ]);
+
+        $user = Auth::user();
+
+        if ($user->avatar_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($user->avatar_path)) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($user->avatar_path);
+        }
+
+        $path = $request->file('avatar')->store('avatars', 'public');
+        $user->update(['avatar_path' => $path]);
+
+        return back()->with('success', 'Logo / photo de profil mis à jour avec succès !');
+    }
+
+    public function deleteAvatar()
+    {
+        $user = Auth::user();
+
+        if ($user->avatar_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($user->avatar_path)) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($user->avatar_path);
+        }
+
+        $user->update(['avatar_path' => null]);
+
+        return back()->with('success', 'Photo de profil supprimée.');
+    }
+
     // ─── OFFRES : CRÉER ───────────────────────────────────────────────────────
     public function createOffre()
     {

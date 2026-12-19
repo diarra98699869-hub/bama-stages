@@ -28,25 +28,52 @@
         {{-- Carte identité --}}
         <div class="sp-card mb-3">
             <div class="sp-card-body text-center">
-                {{-- Avatar --}}
-                <div style="position:relative;display:inline-block;margin-bottom:1rem">
-                    <div style="width:90px;height:90px;border-radius:50%;
-                                background:linear-gradient(135deg,#1447e6,#60a5fa);
-                                color:#fff;font-family:'Poppins',sans-serif;
-                                font-weight:800;font-size:2rem;
-                                display:flex;align-items:center;justify-content:center;
-                                margin:0 auto;border:4px solid #eff6ff">
-                        {{ strtoupper(substr($user->name ?? 'S', 0, 2)) }}
+                {{-- Avatar + Upload photo --}}
+                @php $avatarUrl = $user->avatarUrl(); @endphp
+                <form method="POST" action="{{ route('stagiaire.profil.avatar') }}" enctype="multipart/form-data" id="stagAvatarForm">
+                    @csrf
+                    <input type="file" name="avatar" id="stagAvatarInput" accept="image/png,image/jpeg,image/webp" style="display:none"
+                           onchange="if(this.files.length){ document.getElementById('stagAvatarForm').submit(); }">
+                    <div style="position:relative;display:inline-block;margin-bottom:.75rem">
+                        @if($avatarUrl)
+                        <div style="width:94px;height:94px;border-radius:50%;overflow:hidden;margin:0 auto;border:4px solid #eff6ff;box-shadow:0 6px 18px rgba(20,71,230,.15);background:#fff">
+                            <img src="{{ $avatarUrl }}" alt="{{ $user->name }}" style="width:100%;height:100%;object-fit:cover;display:block">
+                        </div>
+                        @else
+                        <div style="width:94px;height:94px;border-radius:50%;
+                                    background:linear-gradient(135deg,#1447e6,#60a5fa);
+                                    color:#fff;font-family:'Poppins',sans-serif;
+                                    font-weight:800;font-size:2rem;
+                                    display:flex;align-items:center;justify-content:center;
+                                    margin:0 auto;border:4px solid #eff6ff">
+                            {{ strtoupper(substr($user->name ?? 'S', 0, 2)) }}
+                        </div>
+                        @endif
+                        <button type="button"
+                                onclick="document.getElementById('stagAvatarInput').click()"
+                                style="position:absolute;bottom:0;right:0;
+                                       width:32px;height:32px;border-radius:50%;
+                                       background:#1447e6;color:#fff;border:2.5px solid #fff;
+                                       font-size:.78rem;cursor:pointer;display:flex;
+                                       align-items:center;justify-content:center;
+                                       box-shadow:0 3px 10px rgba(20,71,230,.35)"
+                                title="Changer la photo de profil">
+                            <i class="bi bi-camera-fill"></i>
+                        </button>
                     </div>
-                    <button style="position:absolute;bottom:0;right:0;
-                                   width:28px;height:28px;border-radius:50%;
-                                   background:#1447e6;color:#fff;border:2px solid #fff;
-                                   font-size:.7rem;cursor:pointer;display:flex;
-                                   align-items:center;justify-content:center"
-                            title="Changer la photo">
-                        <i class="bi bi-camera-fill"></i>
+                </form>
+                @error('avatar')
+                <div style="color:#dc2626;font-size:.76rem;font-weight:600;margin-bottom:.5rem">{{ $message }}</div>
+                @enderror
+                @if($user->avatar_path)
+                <form method="POST" action="{{ route('stagiaire.profil.avatar.delete') }}" class="mb-2"
+                      onsubmit="return confirm('Supprimer votre photo de profil ?')">
+                    @csrf @method('DELETE')
+                    <button type="submit" style="background:none;border:none;color:#ef4444;font-size:.74rem;font-weight:600;cursor:pointer;padding:0">
+                        <i class="bi bi-trash3 me-1"></i>Supprimer la photo
                     </button>
-                </div>
+                </form>
+                @endif
 
                 <h5 style="font-family:'Poppins',sans-serif;font-weight:700;
                            font-size:1.05rem;color:#0f172a;margin-bottom:.2rem">

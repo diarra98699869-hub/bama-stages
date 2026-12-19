@@ -48,9 +48,16 @@
     {{-- ── Profil mini ────────────────────────────────────────────── --}}
     <div class="px-3 px-lg-4 py-3 d-flex align-items-center gap-3 flex-shrink-0"
          style="background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.07)">
+        @php $stagAv = Auth::user()?->avatarUrl(); @endphp
+        @if($stagAv)
+        <div class="s-avatar-sm" style="overflow:hidden;padding:0;background:#fff">
+            <img src="{{ $stagAv }}" alt="{{ Auth::user()->name ?? 'Stagiaire' }}" style="width:100%;height:100%;object-fit:cover;display:block">
+        </div>
+        @else
         <div class="s-avatar-sm">
             {{ strtoupper(substr(Auth::user()->name ?? 'S', 0, 2)) }}
         </div>
+        @endif
         <div style="min-width:0">
             <div style="font-weight:700;font-size:.88rem;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
                 {{ Auth::user()->name ?? 'Stagiaire' }}

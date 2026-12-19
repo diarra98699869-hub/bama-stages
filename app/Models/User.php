@@ -44,6 +44,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'admin_status',
         'is_super_admin',
         'cv_path',
+        'avatar_path',
         'telephone',
         'ville',
         'universite',
@@ -153,10 +154,26 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
-     * Retourne l'URL du logo officiel si l'utilisateur correspond à une entreprise partenaire.
+     * Retourne l'URL de la photo de profil / logo (upload personnalisé en priorité, puis logo partenaire).
+     */
+    public function avatarUrl(): ?string
+    {
+        if (!empty($this->avatar_path)) {
+            return asset('storage/' . $this->avatar_path);
+        }
+
+        return $this->partnerLogoUrl();
+    }
+
+    /**
+     * Retourne l'URL du logo officiel (ou du logo personnalisé uploadé par l'entreprise).
      */
     public function partnerLogoUrl(): ?string
     {
+        if (!empty($this->avatar_path)) {
+            return asset('storage/' . $this->avatar_path);
+        }
+
         $name = mb_strtolower($this->name ?? '');
         $map = [
             'orange'   => 'images/partners/orange.jpg',

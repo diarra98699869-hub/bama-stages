@@ -185,6 +185,12 @@
             </div>
             <div class="sp-card-body text-center">
                 {{-- Avatar --}}
+                @php $dashAv = Auth::user()?->avatarUrl(); @endphp
+                @if($dashAv)
+                <div style="width:72px;height:72px;border-radius:50%;overflow:hidden;margin:0 auto .85rem;border:3px solid #eff6ff;background:#fff">
+                    <img src="{{ $dashAv }}" alt="{{ Auth::user()->name }}" style="width:100%;height:100%;object-fit:cover;display:block">
+                </div>
+                @else
                 <div style="width:72px;height:72px;border-radius:50%;
                             background:linear-gradient(135deg,#1447e6,#60a5fa);
                             color:#fff;font-family:'Poppins',sans-serif;
@@ -193,6 +199,7 @@
                             margin:0 auto .85rem">
                     {{ strtoupper(substr(Auth::user()->name ?? 'S', 0, 2)) }}
                 </div>
+                @endif
                 <div style="font-family:'Poppins',sans-serif;font-weight:700;
                             font-size:.95rem;color:#0f172a">
                     {{ Auth::user()->name }}

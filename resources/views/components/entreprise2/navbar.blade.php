@@ -67,12 +67,19 @@
                     type="button" data-bs-toggle="dropdown"
                     onmouseover="this.style.borderColor='#f97316'"
                     onmouseout="this.style.borderColor='#e2e8f5'">
+                @php $entNavAv = Auth::user()?->avatarUrl(); @endphp
+                @if($entNavAv)
+                <div style="width:32px;height:32px;border-radius:8px;overflow:hidden;flex-shrink:0;background:#fff;border:1px solid #e2e8f5;padding:2px;display:flex;align-items:center;justify-content:center">
+                    <img src="{{ $entNavAv }}" alt="{{ Auth::user()->name ?? 'Entreprise' }}" style="width:100%;height:100%;object-fit:contain;display:block">
+                </div>
+                @else
                 <div style="width:32px;height:32px;border-radius:50%;
                             background:linear-gradient(135deg,#f97316,#fb923c);
                             color:#fff;font-weight:700;font-size:.78rem;
                             display:flex;align-items:center;justify-content:center;flex-shrink:0">
                     {{ strtoupper(substr(Auth::user()->name ?? 'E', 0, 2)) }}
                 </div>
+                @endif
                 <span class="d-none d-sm-block"
                       style="font-size:.85rem;font-weight:600;color:#334155;
                              max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">

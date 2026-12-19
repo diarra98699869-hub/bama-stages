@@ -25,23 +25,53 @@
 
         <div class="sp-card mb-4">
             <div class="sp-card-body text-center">
-                {{-- Logo entreprise --}}
-                <div style="position:relative;display:inline-block;margin-bottom:1rem">
-                    <div style="width:90px;height:90px;border-radius:20px;
-                                background:linear-gradient(135deg,#f97316,#fb923c);
-                                color:#fff;font-family:'Poppins',sans-serif;
-                                font-weight:900;font-size:2rem;
-                                display:flex;align-items:center;justify-content:center;
-                                margin:0 auto;box-shadow:0 8px 24px rgba(249,115,22,.25)">
-                        {{ strtoupper(substr(Auth::user()->name ?? 'E', 0, 2)) }}
+                {{-- Logo / photo entreprise + Upload --}}
+                @php $entAvatarUrl = Auth::user()->avatarUrl(); @endphp
+                <form method="POST" action="{{ route('entreprise.profil.avatar') }}" enctype="multipart/form-data" id="entAvatarForm">
+                    @csrf
+                    <input type="file" name="avatar" id="entAvatarInput" accept="image/png,image/jpeg,image/webp" style="display:none"
+                           onchange="if(this.files.length){ document.getElementById('entAvatarForm').submit(); }">
+                    <div style="position:relative;display:inline-block;margin-bottom:.75rem">
+                        @if($entAvatarUrl)
+                        <div style="width:94px;height:94px;border-radius:20px;overflow:hidden;margin:0 auto;
+                                    background:#ffffff;border:2px solid #e2e8f5;padding:4px;
+                                    display:flex;align-items:center;justify-content:center;
+                                    box-shadow:0 8px 24px rgba(15,23,42,.1)">
+                            <img src="{{ $entAvatarUrl }}" alt="{{ Auth::user()->name }}" style="width:100%;height:100%;object-fit:contain;display:block">
+                        </div>
+                        @else
+                        <div style="width:94px;height:94px;border-radius:20px;
+                                    background:linear-gradient(135deg,#f97316,#fb923c);
+                                    color:#fff;font-family:'Poppins',sans-serif;
+                                    font-weight:900;font-size:2rem;
+                                    display:flex;align-items:center;justify-content:center;
+                                    margin:0 auto;box-shadow:0 8px 24px rgba(249,115,22,.25)">
+                            {{ strtoupper(substr(Auth::user()->name ?? 'E', 0, 2)) }}
+                        </div>
+                        @endif
+                        <button type="button"
+                                onclick="document.getElementById('entAvatarInput').click()"
+                                style="position:absolute;bottom:-6px;right:-6px;width:32px;height:32px;
+                                       border-radius:50%;background:#1447e6;color:#fff;border:2.5px solid #fff;
+                                       font-size:.78rem;cursor:pointer;display:flex;align-items:center;
+                                       justify-content:center;box-shadow:0 3px 10px rgba(20,71,230,.35)"
+                                title="Changer le logo / la photo">
+                            <i class="bi bi-camera-fill"></i>
+                        </button>
                     </div>
-                    <button style="position:absolute;bottom:-6px;right:-6px;width:28px;height:28px;
-                                   border-radius:50%;background:#1447e6;color:#fff;border:2px solid #fff;
-                                   font-size:.7rem;cursor:pointer;display:flex;align-items:center;
-                                   justify-content:center" title="Changer le logo">
-                        <i class="bi bi-camera-fill"></i>
+                </form>
+                @error('avatar')
+                <div style="color:#dc2626;font-size:.76rem;font-weight:600;margin-bottom:.5rem">{{ $message }}</div>
+                @enderror
+                @if(Auth::user()->avatar_path)
+                <form method="POST" action="{{ route('entreprise.profil.avatar.delete') }}" class="mb-2"
+                      onsubmit="return confirm('Supprimer votre logo / photo de profil ?')">
+                    @csrf @method('DELETE')
+                    <button type="submit" style="background:none;border:none;color:#ef4444;font-size:.74rem;font-weight:600;cursor:pointer;padding:0">
+                        <i class="bi bi-trash3 me-1"></i>Supprimer la photo
                     </button>
-                </div>
+                </form>
+                @endif
 
                 <h5 style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1.05rem;
                            color:#0f172a;margin-bottom:.2rem">

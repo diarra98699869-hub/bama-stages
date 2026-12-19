@@ -66,6 +66,10 @@ Route::middleware(['auth', 'verified', 'stagiaire.only'])
              ->name('profil');
         Route::patch('/profil',       [StagiaireController::class, 'updateProfil'])
              ->name('profil.update');
+        Route::post('/profil/avatar', [StagiaireController::class, 'uploadAvatar'])
+             ->name('profil.avatar');
+        Route::delete('/profil/avatar', [StagiaireController::class, 'deleteAvatar'])
+             ->name('profil.avatar.delete');
 
         // ── CV ────────────────────────────────────────────────────
         Route::get('/cv',             [StagiaireController::class, 'cv'])
@@ -137,6 +141,10 @@ Route::middleware(['auth', 'verified', 'entreprise.only'])
              ->name('profil');
         Route::patch('/profil',             [EntrepriseController::class, 'updateProfil'])
              ->name('profil.update');
+        Route::post('/profil/avatar',       [EntrepriseController::class, 'uploadAvatar'])
+             ->name('profil.avatar');
+        Route::delete('/profil/avatar',     [EntrepriseController::class, 'deleteAvatar'])
+             ->name('profil.avatar.delete');
 
         // ── Offres ────────────────────────────────────────────────
         Route::get('/offres',               [EntrepriseController::class, 'offres'])
